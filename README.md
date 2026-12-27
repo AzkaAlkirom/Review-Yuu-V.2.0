@@ -67,8 +67,8 @@
 ## 🚀 Menjalankan di komputer
 
 ```bash
-git clone https://github.com/USERNAME/NAMA-REPO.git
-cd NAMA-REPO
+git clone https://azkaalkirom.github.io/Review-Yuu-V.2.0/
+cd Review-Yuu-V.2.0
 python -m http.server 8000
 ```
 

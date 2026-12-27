@@ -11,7 +11,7 @@
 ![PWA](https://img.shields.io/badge/PWA-installable-0f766e)
 ![Offline](https://img.shields.io/badge/offline-ready-15803d)
 
-[**Coba aplikasinya →**](https://USERNAME.github.io/NAMA-REPO/)
+[**Coba aplikasinya →**](https://azkaalkirom.github.io/Review-Yuu-V.2.0/)
 
 </div>
 

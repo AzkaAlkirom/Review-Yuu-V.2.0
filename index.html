@@ -851,7 +851,7 @@
   /* Penguasaan per Tema: buka tutup */
   #catDetails summary { cursor: pointer; min-height: 32px; }
   #catDetails[open] summary { margin-bottom: 12px; }
-  #catDetails[open] + #catTotalBar { display: none; }
+  #catTotalBar { font-size: 1rem; font-weight: 400; }
   #catTotalBar { margin-top: 10px; }
 
   /* Heatmap 12 minggu: kotak sama besar dan memenuhi kartu */
@@ -948,6 +948,140 @@
   .cal-cell.today::after { content: "📍"; position: absolute; bottom: 2px; right: 2px; font-size: 1.15rem; line-height: 1; }
   [data-theme] .cal-cell.today, [data-theme] .cal-cell.selected { box-shadow: none; }
   [data-theme] .cal-cell.selected:not(.today) { border-color: transparent; }
+
+  /* Palet biru "Nebo": Lv0 (<5m) paling terang */
+  [data-theme] { --hm-0: #E1F2FA; --hm-1: #9BD5EE; --hm-2: #4FB3DA; --hm-3: #1786B4; --hm-4: #0F5E83; }
+  [data-theme] .cal-cell:is(.hm-lv-0, .hm-lv-1, .hm-lv-2) span { color: #04202E; }
+  [data-theme] .cal-cell:is(.hm-lv-3, .hm-lv-4) span { color: #fff !important; }
+  [data-theme="dark"] :is(.cal-cell, .gh-cell, .hm-swatch):is(.hm-lv-3, .hm-lv-4) { box-shadow: none; }
+
+  /* Tanggal lebih besar, pin hari ini lebih kecil */
+  .cal-day-num { font-size: 1.15rem; line-height: 1.1; }
+  .cal-cell.today::after { font-size: 0.7rem; bottom: auto; top: 2px; right: 2px; }
+  @media (max-width: 760px) {
+    .calendar-grid, .calendar-weekdays { gap: 4px; }
+    .cal-cell { aspect-ratio: 1; padding: 2px; justify-content: center; align-items: center; min-width: 0; }
+    .cal-day-num { font-size: 1.15rem; }
+  }
+
+  /* Kalender bulanan: gaya sama dengan 12 Minggu */
+  .calendar-weekdays, .calendar-grid { max-width: 520px; margin-left: auto; margin-right: auto; gap: 5px; }
+  [data-theme] .calendar-grid .cal-cell { aspect-ratio: 1; padding: 0; border: 0; border-radius: 6px; justify-content: center; align-items: center; min-width: 0; }
+  .calendar-grid .cal-day-num { font-size: 0.78rem; font-weight: 700; }
+  .calendar-grid .cal-day-min, .calendar-grid .cal-cell.today::after { display: none; }
+  /* Hari ini: outline oranye, tanpa pin */
+  [data-theme] :is(.cal-cell, .gh-cell).today { outline: 2.5px solid #f97316; outline-offset: 1px; }
+
+  /* Animasi halus */
+  @keyframes naik { from { opacity: 0; transform: translateY(10px); } }
+  @keyframes muncul { from { opacity: 0; transform: scale(0.96) translateY(8px); } }
+  @keyframes pudar { from { opacity: 0; } }
+  .tab-panel.active .card, .sub-panel:not(.hidden) .card { animation: naik 0.34s cubic-bezier(.2,.7,.2,1) backwards; }
+  .tab-panel.active .card:nth-child(2) { animation-delay: 0.05s; }
+  .tab-panel.active .card:nth-child(3) { animation-delay: 0.1s; }
+  .tab-panel.active .card:nth-child(n+4) { animation-delay: 0.14s; }
+  #hmMonthContainer:not(.hidden), #hmRollingContainer:not(.hidden) { animation: pudar 0.3s ease-out; }
+  .modal-backdrop.open { animation: pudar 0.2s ease-out; }
+  .modal-backdrop.open .modal { animation: muncul 0.26s cubic-bezier(.2,.7,.2,1); }
+  .btn, .chip, .subtab, .nav-btn, .icon-btn, .option-btn { transition: transform 0.15s ease, background-color 0.2s, border-color 0.2s, color 0.2s, box-shadow 0.2s; }
+  :is(.btn, .chip, .subtab, .nav-btn, .icon-btn, .option-btn):active:not(:disabled) { transform: scale(0.96); }
+  .calendar-grid .cal-cell, .gh-cell { transition: transform 0.15s ease, background-color 0.25s; }
+  .nav-btn.active::after { animation: garis 0.25s ease-out; }
+  @keyframes garis { from { transform: scaleX(0); } }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+
+  /* Kerapian di HP */
+  @media (max-width: 760px) {
+    .card { min-width: 0; }
+    #sub-export .grid, #sub-import .grid { grid-template-columns: minmax(0, 1fr); }
+    #sub-export code, #sub-import code { overflow-wrap: anywhere; white-space: normal; }
+    #sub-export .row-gap { grid-template-columns: minmax(0, 1fr); }
+    .week-grid > :last-child:nth-child(odd) { grid-column: 1 / -1; }
+    #wordSearchInput { max-width: none !important; }
+    .typing-input { font-size: 1.15rem; }
+
+    /* Tabel kotoba jadi kartu, tidak perlu geser ke samping */
+    .table-wrap:has(#wordTableBody), .table-wrap:has(#weakWordsBody) { border: 0; overflow: visible; }
+    table:has(> #wordTableBody) thead, table:has(> #weakWordsBody) thead { display: none; }
+    table:has(> #wordTableBody), table:has(> #weakWordsBody), #wordTableBody, #weakWordsBody { display: block; width: 100%; }
+    :is(#wordTableBody, #weakWordsBody) tr { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; padding: 12px; margin-bottom: 8px; border: 1px solid var(--border); border-radius: var(--radius-sm); }
+    :is(#wordTableBody, #weakWordsBody) td { display: block; border: 0; padding: 0; min-width: 0; overflow-wrap: anywhere; }
+    :is(#wordTableBody, #weakWordsBody) td:nth-child(1) { font-size: 1.2rem; }
+    :is(#wordTableBody, #weakWordsBody) td:nth-child(3) { flex-basis: 100%; }
+    #wordTableBody td:nth-child(7)::before { content: "Streak "; }
+    #wordTableBody td:nth-child(8) { margin-left: auto; }
+    #weakWordsBody td:nth-child(5)::before { content: "Salah "; }
+    #weakWordsBody td:nth-child(6)::before { content: "Slow "; }
+    #weakWordsBody td:nth-child(7)::before { content: "Rata² "; }
+    #weakWordsBody td:nth-child(8)::before { content: "Ketemu "; }
+    #wordTableBody td[colspan], #weakWordsBody td[colspan] { flex-basis: 100%; font-size: 0.85rem; }
+    #wordTableBody td[colspan]::before { content: none; }
+  }
+  @media (max-width: 420px) {
+    #tab-beranda #quickStartTyping ~ .btn:last-child { grid-column: 1 / -1; }
+  }
+
+  /* Pengaturan ringkas */
+  [hidden]#setForm, [hidden]#setSummary, [hidden]#setHint { display: none !important; }
+  .set-ringkas { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 4px; }
+  .set-ringkas > div { display: flex; flex-direction: column; gap: 2px; padding: 10px; border-radius: var(--radius-sm); background: var(--surface-2); }
+  .set-ringkas span { font-size: 0.72rem; color: var(--muted); }
+  .set-ringkas strong { font-size: 0.95rem; }
+  @media (max-width: 420px) { .set-ringkas { grid-template-columns: 1fr; } .set-ringkas > div { flex-direction: row; justify-content: space-between; align-items: center; } }
+
+  /* Penanda hari ini di rotasi mingguan */
+  [data-theme] .day-card.today { border: 2.5px solid #f97316; background: color-mix(in srgb, #f97316 14%, var(--surface)); box-shadow: 0 4px 14px rgba(249,115,22,0.28); }
+  .pill-hariini { background: #c2410c; color: #fff; font-weight: 800; }
+
+  .aturan { margin-top: 14px; padding: 14px; border-radius: var(--radius); background: var(--surface-2); font-size: 0.82rem; line-height: 1.5; }
+  .aturan h3 { font-size: 0.95rem; }
+  .aturan h4 { margin: 12px 0 6px; font-size: 0.72rem; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
+  .aturan table { width: 100%; border-collapse: collapse; background: var(--surface); border-radius: 8px; overflow: hidden; }
+  .aturan :is(th, td) { padding: 7px 6px; font-size: 0.76rem; text-align: center; border-bottom: 1px solid var(--border); text-transform: none; letter-spacing: 0; white-space: normal; }
+  .aturan tbody th { text-align: left; background: none; color: var(--text); }
+  .aturan ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 4px; }
+  #weakMoreBtn { display: none; }
+
+  @media (max-width: 760px) {
+    #weakWordsBody tr { display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto; gap: 0 8px; align-items: baseline; padding: 8px 2px; margin: 0; border: 0; border-bottom: 1px solid var(--border); border-radius: 0; }
+    #weakWordsBody td:nth-child(1) { font-size: 1.05rem; grid-area: 1 / 1; }
+    #weakWordsBody td:nth-child(2) { grid-area: 1 / 2; font-size: 0.8rem; color: var(--muted); }
+    #weakWordsBody td:nth-child(3) { grid-area: 2 / 1 / 3 / -1; font-size: 0.82rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    #weakWordsBody td:nth-child(5) { grid-area: 1 / 3; font-size: 0.74rem; }
+    #weakWordsBody td:nth-child(6) { grid-area: 1 / 4; font-size: 0.74rem; }
+    #weakWordsBody td:is(:nth-child(4), :nth-child(7), :nth-child(8), .nol) { display: none; }
+    #weakWordsBody td[colspan] { grid-area: 1 / 1 / 2 / -1; white-space: normal; }
+    #weakMoreBtn:not([hidden]) { display: block; width: 100%; margin-top: 8px; }
+    .card:has(#weakMoreBtn[aria-expanded="false"]) #weakWordsBody tr:nth-child(n+6) { display: none; }
+  }
+
+  /* Label hari ini tidak keluar kotak */
+  .day-card { min-width: 0; }
+  .day-card-head { flex-wrap: wrap; gap: 4px 6px; }
+  .day-card-head .pill { white-space: nowrap; }
+
+  /* Filter mengambang */
+  #wordFilterPanel { position: fixed; z-index: 60; right: 24px; bottom: 24px; width: min(560px, calc(100vw - 24px)); max-height: 60vh; overflow-y: auto; margin: 0; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px; box-shadow: 0 12px 40px rgba(0,0,0,0.25); }
+  #wordFilterPanel:not(.hidden) { animation: naik 0.22s ease-out; }
+  body:has(#wordFilterPanel:not(.hidden)) .mass-bar { display: none; }
+
+  /* Edit banyak kata */
+  .pilih-kata { display: inline-flex; align-items: center; gap: 8px; cursor: pointer; font-size: inherit; }
+  .pilih-kata input { width: 18px; height: 18px; accent-color: var(--primary); flex-shrink: 0; }
+  .mass-bar { position: fixed; z-index: 55; left: 50%; transform: translateX(-50%); bottom: 20px; display: flex; align-items: center; gap: 8px; width: max-content; max-width: calc(100vw - 24px); padding: 10px 12px; background: var(--surface); border: 2px solid var(--primary); border-radius: var(--radius); box-shadow: 0 12px 40px rgba(0,0,0,0.25); }
+  .mass-bar[hidden], .mass-bar.sembunyi { display: none; }
+  .mass-bar .select { width: auto; }
+  @media (max-width: 1010px) {
+    #wordFilterPanel { right: 12px; bottom: 84px; }
+    .mass-bar { bottom: 80px; }
+    body:has(.mass-bar:not([hidden]):not(.sembunyi)) #tab-set { padding-bottom: 150px; }
+  }
+  @media (max-width: 760px) {
+    .mass-bar { display: grid; grid-template-columns: 1fr 1fr; width: calc(100vw - 24px); }
+    .mass-bar strong { grid-column: 1 / -1; }
+    .mass-bar .select { width: 100%; }
+    .mass-bar[hidden], .mass-bar.sembunyi { display: none; }
+  }
 </style>
 </head>
 <body>
@@ -1054,7 +1188,7 @@
       <div class="card-header">
         <div>
           <h2 class="card-title">🗓️ Heatmap Waktu Belajar Aktif</h2>
-          <p class="card-sub">Dihitung dari waktu aktif per soal (dibatasi maksimal 15 detik/soal agar akurat).</p>
+          <p class="card-sub">Waktu aktif, maks. 15 detik per soal.</p>
         </div>
         <div class="row-gap">
           <div class="chip-group">
@@ -1089,7 +1223,7 @@
         <span><i class="hm-swatch hm-lv-3"></i>26–45m</span>
         <span><i class="hm-swatch hm-lv-4"></i>&gt;45m</span>
       </div>
-      <div class="text-muted hm-hint">Klik tanggal untuk detail</div>
+      <div class="text-muted hm-hint">Pencet tanggal untuk detail</div>
 
       <div class="day-detail" id="dayDetailPanel">
         <span>Pilih tanggal pada kalender untuk melihat rincian latihan hari itu.</span>
@@ -1111,7 +1245,7 @@
     <div id="quizConfigView" class="quiz-wrap">
       <div class="card">
         <h1 class="section-title">🎯 Mulai Kuis Kotoba</h1>
-        <p class="section-sub">Pilih mode, tema, dan ukuran sesi (kelipatan 7). Semua aturan timer adaptif &amp; <em>fastStreak</em> langsung aktif.</p>
+        <p class="section-sub">Pilih mode, tema, dan jumlah kata.</p>
 
         <div class="mb-2">
           <label class="label">🎮 Mode Latihan</label>
@@ -1186,15 +1320,24 @@
           <button class="chip" data-size="all">Semua</button>
         </div>
 
-        <div class="card" style="background:var(--surface-2); box-shadow:none; padding:13px 15px; margin-top:14px;">
-          <div style="font-size:0.82rem; font-weight:700; margin-bottom:4px;">⏱️ Aturan Timer Adaptif &amp; Mastery</div>
-          <div class="text-muted" style="font-size:0.8rem; line-height:1.55;">
-            • <strong>Pilihan Ganda:</strong> Fast ≤ 2.5s · Medium ≤ 5.0s · Slow &gt; 5.0s<br>
-            • <strong>Ketik Hiragana:</strong> Fast ≤ 2.0s + 0.4s × jumlah kana · Medium ≤ 1.8× Fast · Slow di atasnya<br>
-            • <strong>Batas waktu:</strong> petunjuk muncul di 10s; di 15s dicatat <em>Tidak terjawab</em> (bukan Salah) dan masuk Kata Lemah.<br>
-            • <strong>Ulasan:</strong> kata <em>Mastered</em> muncul lagi di Prioritas Cerdas setelah 7 hari, lalu tiap 30 hari.<br>
-            • <strong>Mastery:</strong> 2× <em>Fast</em> pada <strong>hari berbeda</strong> → <em>Mastered</em>. Jawaban <em>Slow</em> atau <em>Salah</em> mereset <em>fastStreak</em> ke 0 &amp; masuk Kata Lemah.
-          </div>
+        <div class="aturan">
+          <h3>⏱️ Aturan Main</h3>
+          <h4>Kecepatan jawab</h4>
+          <table>
+            <thead><tr><th></th><th>⚡ Fast</th><th>👍 Medium</th><th>🐢 Slow</th></tr></thead>
+            <tbody>
+              <tr><th>Pilihan Ganda</th><td>≤ 2,5s</td><td>≤ 5s</td><td>&gt; 5s</td></tr>
+              <tr><th>Ketik Hiragana</th><td>≤ 2s + 0,4s per kana</td><td>≤ 1,8× Fast</td><td>&gt; 1,8× Fast</td></tr>
+            </tbody>
+          </table>
+          <h4>Batas waktu</h4>
+          <ul><li><b>10s</b>: petunjuk muncul</li><li><b>15s</b>: Tidak terjawab (bukan Salah), masuk Kata Lemah</li></ul>
+          <h4>Status kata</h4>
+          <ul>
+            <li>🎓 <b>Mastered</b>: 2× Fast di hari berbeda</li>
+            <li>💪 <b>Slow / Salah</b>: hitungan Fast jadi 0, masuk Kata Lemah</li>
+            <li>🔁 <b>Ulangan</b> (Prioritas Cerdas): 7 hari setelah Mastered, lalu tiap 30 hari</li>
+          </ul>
         </div>
 
         <div class="row-between mt-3">
@@ -1311,7 +1454,7 @@
   <!-- ================= TAB 3: SET & JADWAL MINGGUAN ================= -->
   <section id="tab-set" class="tab-panel">
     <h1 class="section-title">📅 Set &amp; Jadwal Mingguan</h1>
-    <p class="section-sub">Kelola 140+ kosakata, atur rotasi harian kelipatan 7, impor CSV/TXT fleksibel, atau ekspor cadangan offline.</p>
+    <p class="section-sub">Atur jadwal, kosakata, dan cadangan.</p>
 
     <div class="subtabs">
       <button class="subtab active" data-sub="jadwal">📅 Jadwal Mingguan</button>
@@ -1326,9 +1469,13 @@
         <div class="card-header">
           <div>
             <h2 class="card-title">⚙️ Pengaturan Target &amp; Jendela Belajar</h2>
-            <p class="card-sub">Sesuaikan target kata harian (kelipatan 7) dan jam fokus utama. Pengingat Jam Fokus muncul saat aplikasi dibuka.</p>
+            <p class="card-sub" id="setHint" hidden>Target harian kelipatan 7.</p>
           </div>
-          <div class="row-gap">
+          <button type="button" class="btn btn-outline btn-sm" id="setEditBtn" aria-expanded="false">✏️ Edit</button>
+        </div>
+
+        <div class="set-ringkas" id="setSummary"></div>
+        <div class="row-gap set-form mt-2" id="setForm" hidden>
             <label class="label" style="margin:0;">Target/Hari:</label>
             <select class="select" id="dailyTargetSelect" style="width:auto;">
               <option value="7">7 kata</option>
@@ -1343,7 +1490,6 @@
             <input type="number" class="input" id="weeklyGoalInput" min="1" max="999" style="width:84px;">
             <button class="btn btn-primary btn-sm" id="saveGlobalScheduleBtn">Simpan</button>
           </div>
-        </div>
 
         <div class="mt-2">
           <div class="row-between" style="font-size:0.84rem;margin-bottom:6px;">
@@ -1360,7 +1506,7 @@
           <button class="btn btn-soft btn-sm" id="startTodayScheduleBtn">🎯 Mulai Target Hari Ini</button>
         </div>
         <div class="week-grid" id="weekScheduleGrid"></div>
-        <p class="text-muted mt-2" style="font-size:0.8rem;">Klik "Edit" pada salah satu hari untuk mengganti fokus tema, mode, atau jumlah kata (kelipatan 7).</p>
+        <p class="text-muted mt-2" style="font-size:0.8rem;">Pencet Edit untuk mengubah jadwal harian.</p>
       </div>
     </div>
 
@@ -1388,7 +1534,10 @@
           <button type="button" class="btn btn-outline btn-sm" id="wordFilterReset">Hapus semua centang</button>
         </div>
 
-        <div class="text-muted mb-2" id="wordTableCount">Menampilkan 0 kata</div>
+        <div class="row-between mb-2">
+          <label class="pilih-kata"><input type="checkbox" id="pilihSemua">Pilih semua</label>
+          <div class="text-muted" id="wordTableCount">Menampilkan 0 kata</div>
+        </div>
 
         <div class="table-wrap">
           <table>
@@ -1414,12 +1563,12 @@
     <div id="sub-import" class="sub-panel hidden">
       <div class="card">
         <h2 class="card-title mb-2">📥 Impor Kosakata CSV / TXT (Auto-Mapper)</h2>
-        <p class="text-muted mb-2">Mendukung format standar <code>kanji,reading,meaning,category,level,notes</code> (koma, titik koma, tab) maupun format salin <code>[kanji] || [hiragana] || || [arti] ||</code>.</p>
+        <p class="text-muted mb-2">Format: <code>kanji,reading,meaning,category,level,notes</code> atau <code>[kanji] || [hiragana] || || [arti] ||</code></p>
 
         <div class="dropzone" id="csvDropzone">
           <input type="file" id="csvFileInput" accept=".csv,.txt,.tsv" hidden>
           <div style="font-weight:700;margin-bottom:4px;">Tarik file .csv / .txt ke sini atau klik untuk memilih</div>
-          <div class="text-muted" style="font-size:0.8rem;">Proses 100% lokal di browser — tidak ada data yang dikirim ke internet.</div>
+          <div class="text-muted" style="font-size:0.8rem;">Data tetap di perangkatmu.</div>
         </div>
 
         <div class="mt-2">
@@ -1486,7 +1635,7 @@
       <div class="grid grid-2">
         <div class="card">
           <h2 class="card-title mb-2">📤 Ekspor Kosakata (CSV)</h2>
-          <p class="text-muted mb-2">Format standar UTF-8 BOM (<code>kanji,reading,meaning,category,level,notes</code>) agar kanji tampil rapi di Excel &amp; spreadsheet lain.</p>
+          <p class="text-muted mb-2">Bisa dibuka di Excel dan spreadsheet lain.</p>
           <div class="row-gap">
             <button class="btn btn-primary" id="exportCsvBtn">⬇️ Unduh CSV Semua Kata</button>
             <button class="btn btn-outline" id="copyPipeBtn">📋 Salin Format ||</button>
@@ -1495,7 +1644,7 @@
 
         <div class="card">
           <h2 class="card-title mb-2">💾 Cadangan Penuh (JSON)</h2>
-          <p class="text-muted mb-2">Mencakup seluruh kata, status <em>fastStreak</em>, heatmap harian, jadwal mingguan, dan riwayat sesi.<br><small>Progres file HTML dan versi PWA tersimpan terpisah. Pindahkan lewat <strong>Unduh Backup JSON</strong> lalu <strong>Pulihkan JSON</strong>.</small></p>
+          <p class="text-muted mb-2">Semua kata, progres, dan jadwal.<br><small>File HTML dan PWA tersimpan terpisah. Pindahkan dengan <strong>Unduh</strong> lalu <strong>Pulihkan JSON</strong>.</small></p>
           <div class="row-gap">
             <button class="btn btn-soft" id="exportJsonBtn">⬇️ Unduh Backup JSON</button>
             <label class="btn btn-outline" style="cursor:pointer;">
@@ -1508,7 +1657,7 @@
 
       <div class="card">
         <h2 class="card-title mb-2" style="color:var(--danger);">🗑️ Zona Reset Data</h2>
-        <p class="text-muted mb-2">Gunakan hati-hati. Sebaiknya unduh backup JSON terlebih dahulu sebelum mereset.</p>
+        <p class="text-muted mb-2">Unduh backup JSON dulu sebelum reset.</p>
         <div class="row-gap">
           <button class="btn btn-danger btn-sm" id="resetProgressBtn">🔄 Reset Progres Belajar Saja</button>
           <button class="btn btn-danger btn-sm" id="resetAllDefaultBtn">📦 Kembalikan ke 140 Kata Bawaan</button>
@@ -1520,7 +1669,7 @@
   <!-- ================= TAB 4: STATISTIK & KATA LEMAH ================= -->
   <section id="tab-statistik" class="tab-panel">
     <h1 class="section-title">📊 Statistik &amp; Kata Lemah</h1>
-    <p class="section-sub">Pantau distribusi kecepatan, penguasaan per tema, dan prioritaskan kata yang paling sering salah atau lambat.</p>
+    <p class="section-sub">Lihat progres dan kata yang perlu diulang.</p>
 
     <div class="grid grid-4 mb-2">
       <div class="kpi"><div class="kpi-label">📚 Total Kosakata</div><div class="kpi-value" id="stTotalWords">140</div><div class="kpi-note" id="stMasteredNote">0% mastered</div></div>
@@ -1532,10 +1681,11 @@
     <div class="grid grid-2 mb-2">
       <div class="card">
         <details id="catDetails">
-          <summary class="card-title">🎓 Penguasaan per Tema</summary>
+          <summary class="card-title">🎓 Penguasaan per Tema
+            <div id="catTotalBar"></div>
+          </summary>
           <div id="catMasteryBars"></div>
         </details>
-        <div id="catTotalBar"></div>
         <div class="hm-legend mt-2">
           <span class="hm-swatch seg-mastered"></span><span>Mastered</span>
           <span class="hm-swatch seg-learning"></span><span>Sedang dipelajari</span>
@@ -1560,7 +1710,7 @@
       <div class="card-header">
         <div>
           <h2 class="card-title">📚 Kotoba yang Pernah Dikerjakan (<span id="weakTotalCount">0</span>)</h2>
-          <p class="card-sub">Semua kata yang pernah muncul di kuis. Yang paling perlu diulang ada di atas.</p>
+          <p class="card-sub">Yang paling perlu diulang ada di atas.</p>
         </div>
         <div class="row-gap">
           <button class="btn btn-primary btn-sm" id="practiceWeakMcBtn">💪 Latih Kata Lemah (PG)</button>
@@ -1575,6 +1725,7 @@
           <tbody id="weakWordsBody"></tbody>
         </table>
       </div>
+      <button type="button" class="btn btn-outline btn-sm" id="weakMoreBtn" aria-expanded="false" hidden></button>
     </div>
 
     <div class="card">
@@ -1607,6 +1758,14 @@
 </nav>
 
 <!-- Word Add/Edit Modal -->
+<div id="massBar" class="mass-bar" hidden>
+  <strong id="massCount"></strong>
+  <select class="select" id="massTema" aria-label="Tema baru"><option value="">Tema: tetap</option></select>
+  <select class="select" id="massLevel" aria-label="Level baru"><option value="">Level: tetap</option><option>N5</option><option>N4</option><option>N3</option><option>N2</option><option>N1</option></select>
+  <button type="button" class="btn btn-primary btn-sm" id="massApply">Terapkan</button>
+  <button type="button" class="btn btn-outline btn-sm" id="massCancel">Batal</button>
+</div>
+
 <div class="modal-backdrop" id="wordModal">
   <div class="modal">
     <div class="card-header">
@@ -1620,7 +1779,7 @@
     </div>
     <div class="mb-2"><label class="label">Arti Indonesia *</label><input class="input" id="wmMeaning" placeholder="例: mengakui; menyadari"></div>
     <div class="grid grid-2 mb-2">
-      <div><label class="label">Tema / Kategori</label><input class="input" id="wmCategory" list="catDatalist" placeholder="Kata Kerja"></div>
+      <div><label class="label">Tema / Kategori</label><select class="select" id="wmCategory"></select></div>
       <div><label class="label">Level</label><input class="input" id="wmLevel" value="N3"></div>
     </div>
     <datalist id="catDatalist"></datalist>
@@ -1752,7 +1911,7 @@
   let loadFailed = false, saveBlocked = false;
   const ACTIVE_CAP_SEC = 15;
   const HINT_SEC = 10;
-  const CORE_CATEGORIES = ['Kata Kerja', 'Sifat-i', 'Sifat-na', 'Tempat/Kehidupan'];
+  const CORE_CATEGORIES = ['Kata Kerja', 'Sifat-i', 'Sifat-na', 'Kata Benda'];
   const DAY_NAMES = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
   const DAY_SHORT = ['Min', 'Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab'];
   const MONTH_NAMES = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
@@ -2708,7 +2867,7 @@
     "kanji": "市役所",
     "reading": "しやくしょ",
     "meaning": "kantor wali kota / balai kota",
-    "category": "Tempat/Kehidupan",
+    "category": "Kata Benda",
     "level": "N3",
     "notes": "住所の手続きをする場所"
   },
@@ -2717,7 +2876,7 @@
     "kanji": "窓口",
     "reading": "まどぐち",
     "meaning": "loket pelayanan",
-    "category": "Tempat/Kehidupan",
+    "category": "Kata Benda",
     "level": "N3",
     "notes": "駅の窓口 / 市役所の窓口"
   },
@@ -2726,7 +2885,7 @@
     "kanji": "手続き",
     "reading": "てつづき",
     "meaning": "prosedur; pengurusan administrasi",
-    "category": "Tempat/Kehidupan",
+    "category": "Kata Benda",
     "level": "N3",
     "notes": "入国の手続き"
   },
@@ -2735,7 +2894,7 @@
     "kanji": "書類",
     "reading": "しょるい",
     "meaning": "dokumen; berkas",
-    "category": "Tempat/Kehidupan",
+    "category": "Kata Benda",
     "level": "N3",
     "notes": "書類を揃える"
   },
@@ -2744,7 +2903,7 @@
     "kanji": "領収書",
     "reading": "りょうしゅうしょ",
     "meaning": "kuitansi resmi",
-    "category": "Tempat/Kehidupan",
+    "category": "Kata Benda",
     "level": "N3",
     "notes": "領収書をもらう"
   },
@@ -2753,7 +2912,7 @@
     "kanji": "申込書",
     "reading": "もうしこみしょ",
     "meaning": "formulir pendaftaran",
-    "category": "Tempat/Kehidupan",
+    "category": "Kata Benda",
     "level": "N3",
     "notes": "申込書に記入する"
   },
@@ -2762,7 +2921,7 @@
     "kanji": "締め切り",
     "reading": "しめきり",
     "meaning": "tenggat waktu; batas akhir",
-    "category": "Tempat/Kehidupan",
+    "category": "Kata Benda",
     "level": "N3",
     "notes": "提出の締め切り"
   },
@@ -2771,7 +2930,7 @@
     "kanji": "予定表",
     "reading": "よていひょう",
     "meaning": "jadwal tertulis",
-    "category": "Tempat/Kehidupan",
+    "category": "Kata Benda",
     "level": "N3",
     "notes": "一週間の予定表"
   },
@@ -2780,7 +2939,7 @@
     "kanji": "習慣",
     "reading": "しゅうかん",
     "meaning": "kebiasaan",
-    "category": "Tempat/Kehidupan",
+    "category": "Kata Benda",
     "level": "N3",
     "notes": "良い習慣をつける"
   },
@@ -2789,7 +2948,7 @@
     "kanji": "日常",
     "reading": "にちじょう",
     "meaning": "keseharian; sehari-hari",
-    "category": "Tempat/Kehidupan",
+    "category": "Kata Benda",
     "level": "N3",
     "notes": "日常生活"
   },
@@ -2798,7 +2957,7 @@
     "kanji": "環境",
     "reading": "かんきょう",
     "meaning": "lingkungan",
-    "category": "Tempat/Kehidupan",
+    "category": "Kata Benda",
     "level": "N3",
     "notes": "勉強しやすい環境"
   },
@@ -2807,7 +2966,7 @@
     "kanji": "近所",
     "reading": "きんじょ",
     "meaning": "lingkungan tetangga sekitar",
-    "category": "Tempat/Kehidupan",
+    "category": "Kata Benda",
     "level": "N3",
     "notes": "近所のスーパー"
   },
@@ -2816,7 +2975,7 @@
     "kanji": "地域",
     "reading": "ちいき",
     "meaning": "wilayah; daerah setempat",
-    "category": "Tempat/Kehidupan",
+    "category": "Kata Benda",
     "level": "N3",
     "notes": "地域の活動"
   },
@@ -2825,7 +2984,7 @@
     "kanji": "施設",
     "reading": "しせつ",
     "meaning": "fasilitas; gedung layanan",
-    "category": "Tempat/Kehidupan",
+    "category": "Kata Benda",
     "level": "N3",
     "notes": "介護施設 / 公共施設"
   },
@@ -2834,7 +2993,7 @@
     "kanji": "設備",
     "reading": "せつび",
     "meaning": "perlengkapan; sarana teknis",
-    "category": "Tempat/Kehidupan",
+    "category": "Kata Benda",
     "level": "N3",
     "notes": "部屋の設備"
   },
@@ -2843,7 +3002,7 @@
     "kanji": "家賃",
     "reading": "やちん",
     "meaning": "uang sewa rumah / kamar",
-    "category": "Tempat/Kehidupan",
+    "category": "Kata Benda",
     "level": "N3",
     "notes": "毎月の家賃"
   },
@@ -2852,7 +3011,7 @@
     "kanji": "光熱費",
     "reading": "こうねつひ",
     "meaning": "biaya listrik, gas, dan air",
-    "category": "Tempat/Kehidupan",
+    "category": "Kata Benda",
     "level": "N3",
     "notes": "家賃と光熱費"
   },
@@ -2861,7 +3020,7 @@
     "kanji": "交通費",
     "reading": "こうつうひ",
     "meaning": "biaya transportasi",
-    "category": "Tempat/Kehidupan",
+    "category": "Kata Benda",
     "level": "N3",
     "notes": "交通費がかかる"
   },
@@ -2870,7 +3029,7 @@
     "kanji": "貯金",
     "reading": "ちょきん",
     "meaning": "tabungan uang",
-    "category": "Tempat/Kehidupan",
+    "category": "Kata Benda",
     "level": "N3",
     "notes": "少しずつ貯金する"
   },
@@ -2879,7 +3038,7 @@
     "kanji": "両替",
     "reading": "りょうがえ",
     "meaning": "penukaran uang",
-    "category": "Tempat/Kehidupan",
+    "category": "Kata Benda",
     "level": "N3",
     "notes": "円に両替する"
   },
@@ -2888,7 +3047,7 @@
     "kanji": "ゴミ収集",
     "reading": "ごみしゅうしゅう",
     "meaning": "pengambilan sampah",
-    "category": "Tempat/Kehidupan",
+    "category": "Kata Benda",
     "level": "N3",
     "notes": "分別してゴミを出す"
   },
@@ -2897,7 +3056,7 @@
     "kanji": "防災",
     "reading": "ぼうさい",
     "meaning": "kesiapsiagaan bencana",
-    "category": "Tempat/Kehidupan",
+    "category": "Kata Benda",
     "level": "N3",
     "notes": "防災訓練に参加する"
   },
@@ -2906,7 +3065,7 @@
     "kanji": "救急車",
     "reading": "きゅうきゅうしゃ",
     "meaning": "ambulans",
-    "category": "Tempat/Kehidupan",
+    "category": "Kata Benda",
     "level": "N3",
     "notes": "救急車を呼ぶ"
   },
@@ -2915,7 +3074,7 @@
     "kanji": "薬局",
     "reading": "やっきょく",
     "meaning": "apotek",
-    "category": "Tempat/Kehidupan",
+    "category": "Kata Benda",
     "level": "N3",
     "notes": "薬局で薬を買う"
   },
@@ -2924,7 +3083,7 @@
     "kanji": "診療所",
     "reading": "しんりょうじょ",
     "meaning": "klinik medis",
-    "category": "Tempat/Kehidupan",
+    "category": "Kata Benda",
     "level": "N3",
     "notes": "近くの診療所"
   },
@@ -2933,7 +3092,7 @@
     "kanji": "商店街",
     "reading": "しょうてんがい",
     "meaning": "kawasan pertokoan",
-    "category": "Tempat/Kehidupan",
+    "category": "Kata Benda",
     "level": "N3",
     "notes": "駅の近くの商店街"
   },
@@ -2942,7 +3101,7 @@
     "kanji": "交差点",
     "reading": "こうさてん",
     "meaning": "persimpangan jalan",
-    "category": "Tempat/Kehidupan",
+    "category": "Kata Benda",
     "level": "N3",
     "notes": "次の交差点で右に曲がる"
   },
@@ -2951,7 +3110,7 @@
     "kanji": "改札",
     "reading": "かいさつ",
     "meaning": "gerbang tiket stasiun",
-    "category": "Tempat/Kehidupan",
+    "category": "Kata Benda",
     "level": "N3",
     "notes": "改札を出る / 通る"
   },
@@ -2960,7 +3119,7 @@
     "kanji": "乗り換え",
     "reading": "のりかえ",
     "meaning": "transit / ganti kereta",
-    "category": "Tempat/Kehidupan",
+    "category": "Kata Benda",
     "level": "N3",
     "notes": "次の駅で乗り換え"
   },
@@ -2969,7 +3128,7 @@
     "kanji": "時刻表",
     "reading": "じこくひょう",
     "meaning": "jadwal keberangkatan kereta/bus",
-    "category": "Tempat/Kehidupan",
+    "category": "Kata Benda",
     "level": "N3",
     "notes": "時刻表を調べる"
   },
@@ -2978,7 +3137,7 @@
     "kanji": "通行止め",
     "reading": "つうこうどめ",
     "meaning": "penutupan jalan",
-    "category": "Tempat/Kehidupan",
+    "category": "Kata Benda",
     "level": "N3",
     "notes": "工事で通行止め"
   },
@@ -2987,7 +3146,7 @@
     "kanji": "渋滞",
     "reading": "じゅうたい",
     "meaning": "kemacetan lalu lintas",
-    "category": "Tempat/Kehidupan",
+    "category": "Kata Benda",
     "level": "N3",
     "notes": "朝の渋滞"
   },
@@ -2996,7 +3155,7 @@
     "kanji": "湿度",
     "reading": "しつど",
     "meaning": "kelembapan udara",
-    "category": "Tempat/Kehidupan",
+    "category": "Kata Benda",
     "level": "N3",
     "notes": "夏は湿度が高い"
   },
@@ -3005,7 +3164,7 @@
     "kanji": "日差し",
     "reading": "ひざし",
     "meaning": "sinar / terik matahari",
-    "category": "Tempat/Kehidupan",
+    "category": "Kata Benda",
     "level": "N3",
     "notes": "強い日差し"
   },
@@ -3014,7 +3173,7 @@
     "kanji": "行事",
     "reading": "ぎょうじ",
     "meaning": "acara / kegiatan rutin tahunan",
-    "category": "Tempat/Kehidupan",
+    "category": "Kata Benda",
     "level": "N3",
     "notes": "季節の行事"
   }
@@ -3024,7 +3183,7 @@
     { day: 1, label: 'Senin',    category: 'Kata Kerja',       mode: 'mc',     status: 'smart', count: 7 },
     { day: 2, label: 'Selasa',   category: 'Sifat-i',          mode: 'mc',     status: 'smart', count: 7 },
     { day: 3, label: 'Rabu',     category: 'Sifat-na',         mode: 'mc',     status: 'smart', count: 7 },
-    { day: 4, label: 'Kamis',    category: 'Tempat/Kehidupan', mode: 'mc',     status: 'smart', count: 7 },
+    { day: 4, label: 'Kamis',    category: 'Kata Benda', mode: 'mc',     status: 'smart', count: 7 },
     { day: 5, label: 'Jumat',    category: 'Semua',            mode: 'mc',     status: 'weak',  count: 14 },
     { day: 6, label: 'Sabtu',    category: 'Semua',            mode: 'typing', status: 'smart', count: 14 },
     { day: 0, label: 'Minggu',   category: 'Semua',            mode: 'mc',     status: 'all',   count: 28 },
@@ -3049,11 +3208,18 @@
     };
   }
 
+  // Tema lama diganti nama di data tersimpan; kata dan progres tidak berubah
+  function gantiNamaTema(data) {
+    const hasil = JSON.parse(JSON.stringify(data).split('"Tempat/' + 'Kehidupan"').join('"Kata Benda"'));
+    if (hasil && Array.isArray(hasil.categories)) hasil.categories = [...new Set(hasil.categories)];
+    return hasil;
+  }
+
   function loadState() {
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
       if (!raw) return createDefaultState();
-      const parsed = JSON.parse(raw);
+      const parsed = gantiNamaTema(JSON.parse(raw));
       const base = createDefaultState();
       return {
         ...base,
@@ -3385,7 +3551,7 @@
     const almost = state.words.map(w => getWordProg(w.id)).filter(p => p.status === 'learning' && p.fastStreak === 1);
     const readyNow = almost.filter(p => fastDay(p) !== todayKey).length;
     $('almostText').textContent = `✍️ Latihan hari ini: ${(todayRec.words || []).length} kata` +
-      (almost.length ? ` · 📖 ${almost.length} kata tinggal 1 Fast lagi (${readyNow ? `${readyNow} bisa hari ini` : 'bisa mulai besok'})` : '');
+      (almost.length ? (readyNow ? ` · 📖 ${readyNow} kata tinggal 1 Fast lagi` : ` · 📖 ${almost.length} kata lanjut besok`) : '');
 
     $('streakBadge').textContent = `🔥 Streak: ${getStreakDays()} hari`;
 
@@ -4412,6 +4578,8 @@
     const wkMastered = getWeeklyMasteredCount();
     const wkGoal = getWeeklyGoal();
     $('weeklyGoalInput').value = wkGoal;
+    $('setSummary').innerHTML = [['🎯 Target/Hari', `${state.settings.dailyTarget} kata`], ['⏰ Jam Fokus', state.settings.studyWindow], ['🏆 Target/Minggu', `${wkGoal} kata`]]
+      .map(([label, isi]) => `<div><span>${label}</span><strong>${esc(isi)}</strong></div>`).join('');
     $('weeklyReviewBarText').textContent = `${wkMastered} / ${wkGoal} kata`;
     $('weeklyReviewBar').style.width = `${Math.min(100, Math.round((wkMastered / wkGoal) * 100))}%`;
 
@@ -4423,13 +4591,13 @@
       return `<div class="day-card${isToday ? ' today' : ''}${done ? ' done' : ''}">
         <div class="day-card-head">
           <span>${esc(s.label)}</span>
-          ${done ? '<span class="pill pill-ok">✓ Latihan</span>' : isToday ? '<span class="pill pill-primary">Hari ini</span>' : ''}
+          <span>${isToday ? '<span class="pill pill-hariini">📍 Hari ini</span>' : ''}${done ? ' <span class="pill pill-ok">✓ Latihan</span>' : ''}</span>
         </div>
         <div style="font-weight:700;color:var(--primary);">${esc(s.category)}</div>
         <div class="text-muted" style="font-size:0.75rem;">${s.mode === 'typing' ? 'Ketik Hiragana' : 'Pilihan Ganda'} · <strong>${s.count} kata</strong></div>
         <div class="row-gap mt-1" style="margin-top:auto;">
           <button class="btn btn-outline btn-sm" style="flex:1;padding:4px 6px;font-size:0.74rem;min-height:30px;" data-edit-sched="${idx}">Edit</button>
-          <button class="btn btn-soft btn-sm" style="flex:1;padding:4px 6px;font-size:0.74rem;min-height:30px;" data-run-sched="${idx}">Mulai</button>
+          ${isToday ? `<button class="btn btn-soft btn-sm" style="flex:1;padding:4px 6px;font-size:0.74rem;min-height:30px;" data-run-sched="${idx}">Mulai</button>` : ''}
         </div>
       </div>`;
     }).join('');
@@ -4445,6 +4613,20 @@
     });
   }
 
+  function bukaPengaturan(buka) {
+    const ubah = () => {
+      $('setForm').hidden = !buka; $('setHint').hidden = !buka; $('setSummary').hidden = buka;
+      $('setEditBtn').textContent = buka ? 'Batal' : '✏️ Edit';
+      $('setEditBtn').setAttribute('aria-expanded', String(buka));
+    };
+    if (window.ubahHalus) window.ubahHalus($('setForm').closest('.card'), ubah); else ubah();
+  }
+  $('setEditBtn').addEventListener('click', () => {
+    const buka = $('setForm').hidden;
+    if (!buka) renderSchedule(); // batal: isian kembali ke nilai tersimpan
+    bukaPengaturan(buka);
+  });
+
   $('saveGlobalScheduleBtn').addEventListener('click', () => {
     state.settings.dailyTarget = parseInt($('dailyTargetSelect').value, 10) || 7;
     const windowText = $('studyWindowInput').value.trim();
@@ -4455,6 +4637,7 @@
     saveState();
     renderSchedule();
     renderHome();
+    if (windowOk) bukaPengaturan(false);
     toast(windowOk ? 'Pengaturan jadwal disimpan.' : 'Format Jam Fokus contoh: 09:00–15:00');
   });
 
@@ -4529,17 +4712,71 @@
     });
   }
 
+  const terpilih = new Set();
+  function segarkanPilihan() {
+    const kotak = [...$('wordTableBody').querySelectorAll('[data-pilih]')];
+    const n = terpilih.size;
+    $('pilihSemua').checked = kotak.length > 0 && n === kotak.length;
+    $('pilihSemua').indeterminate = n > 0 && n < kotak.length;
+    $('massBar').hidden = n === 0;
+    $('massCount').textContent = `${n} kata dipilih`;
+  }
+  $('wordTableBody').addEventListener('change', e => {
+    const id = e.target.dataset.pilih;
+    if (id === undefined) return;
+    if (e.target.checked) terpilih.add(id); else terpilih.delete(id);
+    segarkanPilihan();
+  });
+  $('pilihSemua').addEventListener('change', e => {
+    $('wordTableBody').querySelectorAll('[data-pilih]').forEach(k => {
+      k.checked = e.target.checked;
+      if (k.checked) terpilih.add(k.dataset.pilih); else terpilih.delete(k.dataset.pilih);
+    });
+    segarkanPilihan();
+  });
+  function kosongkanPilihan() {
+    terpilih.clear();
+    $('wordTableBody').querySelectorAll('[data-pilih]').forEach(k => { k.checked = false; });
+    segarkanPilihan();
+  }
+  $('massCancel').addEventListener('click', kosongkanPilihan);
+  $('massTema').addEventListener('focus', () => {
+    const dipilih = $('massTema').value;
+    $('massTema').innerHTML = '<option value="">Tema: tetap</option>' + allCategories().map(c => `<option value="${esc(c)}">${esc(c)}</option>`).join('');
+    $('massTema').value = dipilih;
+  });
+  $('massApply').addEventListener('click', () => {
+    const tema = $('massTema').value, level = $('massLevel').value;
+    if (!tema && !level) { toast('Pilih tema atau level dulu.'); return; }
+    const ids = new Set(terpilih);
+    const isi = [tema && `tema "${tema}"`, level && `level ${level}`].filter(Boolean).join(' dan ');
+    showConfirm('Ubah Banyak Kata?', `${ids.size} kata akan diganti ke ${isi}.`, () => {
+      state.words.forEach(w => {
+        if (!ids.has(w.id)) return;
+        if (tema) w.category = tema;
+        if (level) w.level = level;
+      });
+      $('massTema').value = ''; $('massLevel').value = '';
+      terpilih.clear();
+      saveState(); refreshAll();
+      toast(`${ids.size} kata diperbarui.`);
+    });
+  });
+
   function renderWordTable() {
     $('totalWordsCountTab').textContent = state.words.length;
     renderWordFilter();
     $('catDatalist').innerHTML = allCategories().map(c => `<option value="${esc(c)}">`).join('');
 
     const list = getFilteredTableWords();
+    // hanya kata yang sedang tampil yang boleh tetap terpilih
+    const tampil = new Set(list.map(w => w.id));
+    [...terpilih].forEach(id => { if (!tampil.has(id)) terpilih.delete(id); });
     $('wordTableCount').textContent = `Menampilkan ${list.length} dari ${state.words.length} kata`;
     $('wordTableBody').innerHTML = list.map(w => {
       const p = getWordProg(w.id);
       return `<tr>
-        <td class="jp-cell">${esc(w.kanji)}</td>
+        <td class="jp-cell"><label class="pilih-kata"><input type="checkbox" data-pilih="${esc(w.id)}"${terpilih.has(w.id) ? ' checked' : ''}>${esc(w.kanji)}</label></td>
         <td>${esc(w.reading)}</td>
         <td>${esc(w.meaning)}</td>
         <td><span class="pill">${esc(w.category)}</span></td>
@@ -4554,6 +4791,8 @@
         </td>
       </tr>`;
     }).join('') || '<tr><td colspan="8" style="text-align:center;color:var(--muted);padding:20px;">Tidak ada kata yang cocok.</td></tr>';
+
+    segarkanPilihan();
 
     $('wordTableBody').querySelectorAll('[data-edit-word]').forEach(btn => {
       btn.addEventListener('click', () => openWordModal(btn.dataset.editWord));
@@ -4611,6 +4850,7 @@
     $('wmKanji').value = w ? w.kanji : '';
     $('wmReading').value = w ? w.reading : '';
     $('wmMeaning').value = w ? w.meaning : '';
+    $('wmCategory').innerHTML = [...new Set([...allCategories(), ...(w ? [w.category] : [])])].map(c => `<option value="${esc(c)}">${esc(c)}</option>`).join('');
     $('wmCategory').value = w ? w.category : (allCategories()[0] || '');
     $('wmLevel').value = w ? (w.level || 'N3') : 'N3';
     $('wmNotes').value = w ? (w.notes || '') : '';
@@ -4939,7 +5179,7 @@
     const obj = v => !!v && typeof v === 'object' && !Array.isArray(v);
     const nums = (o, keys) => keys.every(k => o[k] === undefined || (Number.isFinite(o[k]) && o[k] >= 0));
     let d;
-    try { d = JSON.parse(text); } catch (e) { fail('File bukan JSON yang valid.'); }
+    try { d = gantiNamaTema(JSON.parse(text)); } catch (e) { fail('File bukan JSON yang valid.'); }
     if (!obj(d)) fail('Isi file bukan data backup.');
     const v = d.version === undefined ? 1 : d.version;
     if (!Number.isInteger(v) || v < 1 || v > DATA_VERSION) fail('Versi backup tidak didukung.');
@@ -5038,6 +5278,19 @@
       }).join('')}</tbody>
     </table></div>`;
   }
+
+  function labelTombolKata(jumlah) {
+    const buka = $('weakMoreBtn').getAttribute('aria-expanded') === 'true';
+    $('weakMoreBtn').textContent = buka ? 'Tampilkan sedikit ▲' : `Lihat semua (${jumlah}) ▼`;
+  }
+  $('weakMoreBtn').addEventListener('click', () => {
+    const btn = $('weakMoreBtn');
+    const ubah = () => {
+      btn.setAttribute('aria-expanded', String(btn.getAttribute('aria-expanded') !== 'true'));
+      labelTombolKata($('weakTotalCount').textContent);
+    };
+    if (window.ubahHalus) window.ubahHalus(btn.closest('.card'), ubah); else ubah();
+  });
 
   function renderStats() {
     let totalAtt = 0, totalCorr = 0, totalMs = 0, fast = 0, med = 0, slow = 0, wrong = 0, skip = 0, mastered = 0;
@@ -5140,6 +5393,8 @@
     const weakList = doneList.filter(x => x.p.status === 'weak' || x.p.wrongCount > 0 || x.p.slowCount > 0);
 
     $('weakTotalCount').textContent = doneList.length;
+    $('weakMoreBtn').hidden = doneList.length <= 5;
+    labelTombolKata(doneList.length);
     $('practiceWeakMcBtn').disabled = weakList.length === 0;
     $('practiceWeakTypingBtn').disabled = weakList.length === 0;
     $('practiceWeakMcBtn').onclick = () => launchCapped('mc', 'Semua', weakList.map(x => x.w));
@@ -5152,8 +5407,8 @@
         <td>${esc(w.reading)}</td>
         <td>${esc(w.meaning)}</td>
         <td><span class="pill">${esc(w.category)}</span></td>
-        <td class="mono" style="color:var(--danger);font-weight:700;">${p.wrongCount || 0}</td>
-        <td class="mono" style="color:var(--warn);font-weight:700;">${p.slowCount || 0}</td>
+        <td class="mono${p.wrongCount ? '' : ' nol'}" style="color:var(--danger);font-weight:700;">${p.wrongCount || 0}</td>
+        <td class="mono${p.slowCount ? '' : ' nol'}" style="color:var(--warn);font-weight:700;">${p.slowCount || 0}</td>
         <td class="mono">${avg}</td>
         <td class="mono" style="font-weight:700;">${seen(p)}×</td>
       </tr>`;
@@ -5174,5 +5429,90 @@
 })();
 </script>
 <script>if ('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js').catch(() => {});</script>
+<script>
+// Panel filter mengambang: tidak mendorong tabel ke bawah
+(function () {
+  const panel = document.getElementById('wordFilterPanel');
+  const tombol = document.getElementById('wordFilterBtn');
+  document.body.appendChild(panel);
+  const tutup = () => { if (!panel.classList.contains('hidden')) tombol.click(); };
+  document.addEventListener('click', e => {
+    if (e.target.closest('.nav-btn, .subtab') || !e.target.closest('#wordFilterPanel, #wordFilterBtn')) tutup();
+  }, true);
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') tutup(); });
+})();
+// Bar edit massal hanya tampil di Daftar Kotoba
+(function () {
+  const bar = document.getElementById('massBar');
+  const sub = document.getElementById('sub-kotoba');
+  const tab = document.getElementById('tab-set');
+  const cek = () => bar.classList.toggle('sembunyi', sub.classList.contains('hidden') || !tab.classList.contains('active'));
+  [sub, tab].forEach(el => new MutationObserver(cek).observe(el, { attributes: true, attributeFilter: ['class'] }));
+  cek();
+})();
+</script>
+<script>
+// Gerakan halus: tinggi elemen berubah pelan, tidak loncat
+(function () {
+  const diam = matchMedia('(prefers-reduced-motion: reduce)');
+  const opsi = { duration: 340, easing: 'cubic-bezier(.25,.8,.25,1)' };
+  const tinggi = el => el.getBoundingClientRect().height;
+  function geser(el, dari, ke, tahan) {
+    el.getAnimations().forEach(a => a.cancel());
+    el.style.overflow = 'hidden';
+    const a = el.animate([{ height: dari + 'px' }, { height: ke + 'px' }], tahan ? { ...opsi, fill: 'forwards' } : opsi);
+    a.addEventListener('finish', () => { el.style.overflow = ''; });
+    return a;
+  }
+  const pudar = el => el.animate([{ opacity: 0, transform: 'translateY(6px)' }, { opacity: 1, transform: 'none' }], opsi);
+
+  window.ubahHalus = (el, ubah) => {
+    if (diam.matches) { ubah(); return; }
+    const dari = tinggi(el);
+    el.getAnimations().forEach(a => a.cancel());
+    ubah();
+    geser(el, dari, tinggi(el));
+  };
+
+  // Rincian hari saat tanggal dipencet
+  document.addEventListener('click', e => {
+    if (diam.matches || !e.target.closest('.cal-cell[data-date], .gh-cell[data-date]')) return;
+    const panel = document.getElementById('dayDetailPanel');
+    const dari = tinggi(panel);
+    requestAnimationFrame(() => {
+      panel.getAnimations().forEach(a => a.cancel());
+      geser(panel, dari, tinggi(panel));
+      [...panel.children].forEach(pudar);
+    });
+  }, true);
+
+  // Buka tutup Penguasaan per Tema
+  const det = document.getElementById('catDetails');
+  const kartu = det.closest('.card');
+  let tujuan = det.open;
+  det.querySelector('summary').addEventListener('click', e => {
+    if (diam.matches) { tujuan = !det.open; return; }
+    e.preventDefault();
+    const dari = tinggi(kartu);
+    kartu.getAnimations().forEach(a => a.cancel());
+    tujuan = !tujuan;
+    det.open = tujuan;
+    const ke = tinggi(kartu);
+    if (tujuan) {
+      geser(kartu, dari, ke);
+      [...det.children].slice(1).forEach(pudar);
+    } else {
+      det.open = true;            // isi tetap terlihat selama menutup
+      const a = geser(kartu, dari, ke, true);
+      [...det.children].slice(1).forEach(el => el.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 220, fill: 'forwards' }));
+      a.addEventListener('finish', () => {
+        det.open = false;
+        [...det.children].slice(1).forEach(el => el.getAnimations().forEach(x => x.cancel()));
+        a.cancel();
+      });
+    }
+  });
+})();
+</script>
 </body>
 </html>

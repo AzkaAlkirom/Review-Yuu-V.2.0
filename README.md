@@ -4,7 +4,7 @@
 
 # Review.Yuu
 
-**Latihan kosakata Jepang (JLPT N3) yang ringan, seru, dan bisa dipakai offline.**
+**Latihan kosakata Jepang yang ringan, seru, dan bisa dipakai offline.**
 
 ![HTML](https://img.shields.io/badge/HTML-single_file-e34f26)
 ![JavaScript](https://img.shields.io/badge/JavaScript-vanilla-f7df1e)
@@ -24,7 +24,6 @@
 ## ✨ Fitur
 
 **Belajar**
-- 140 kotoba bawaan dalam 4 tema: Kata Kerja, Sifat-i, Sifat-na, dan Tempat/Kehidupan.
 - Kuis pilihan ganda (Jepang → Indonesia, Indonesia → Jepang, cara baca, atau campuran).
 - Mode ketik hiragana dengan pelafalan setelah menjawab (jika perangkat punya suara Jepang).
 - Flashcard yang bisa digeser: kiri belum hafal, kanan sudah hafal. Tandanya hanya berlaku di sesi itu.

@@ -436,6 +436,47 @@
 
   /* Quiz Runner */
   .quiz-wrap { max-width: 720px; margin: 0 auto; }
+  #todayScheduleHint { text-align: center; text-wrap: balance; }
+  .mode-belajar .hanya-bebas, .mode-belajar #setEditBtn, .mode-belajar #setForm { display: none !important; }
+  .belajar-box { border: 2px solid var(--primary); border-radius: 14px; padding: 12px 14px; margin-bottom: 12px; }
+  .belajar-saklar { display: flex; align-items: center; justify-content: space-between; gap: 12px; cursor: pointer; }
+  .belajar-saklar small { display: block; color: var(--muted); }
+  .belajar-saklar input { appearance: none; -webkit-appearance: none; width: 48px; height: 28px; flex-shrink: 0; border-radius: 99px; background: var(--muted); position: relative; cursor: pointer; transition: background 0.2s; }
+  .belajar-saklar input::after { content: ''; position: absolute; top: 3px; left: 3px; width: 22px; height: 22px; border-radius: 50%; background: #fff; transition: transform 0.2s; }
+  .belajar-saklar input:checked { background: var(--primary); }
+  .belajar-saklar input:checked::after { transform: translateX(20px); }
+  .belajar-box p { margin: 8px 0 0; font-size: 0.82rem; }
+  #belajarPulihkan { margin-top: 8px; }
+  .belajar-note { background: var(--primary-soft); color: var(--primary); font-weight: 700; border-radius: 10px; padding: 10px 14px; margin-bottom: 12px; }
+  .belajar-note:empty { display: none; }
+  #clockChip { display: flex; gap: 6px; flex-shrink: 0; }
+  #clockChip .pill { font-family: var(--font-mono); white-space: nowrap; }
+  .bendera { width: 16px; height: 11px; border-radius: 2px; box-shadow: 0 0 0 1px rgba(0,0,0,0.25); flex-shrink: 0; }
+  .bendera.id { background: linear-gradient(#e11d2a 50%, #fff 50%); }
+  .bendera.jp { background: radial-gradient(circle, #bc002d 0 3.3px, #fff 3.8px); }
+  @media (max-width: 480px) {
+    .topbar-inner .brand > div:last-child > :not(:first-child) { display: none; }
+    #clockChip { gap: 4px; }
+    #clockChip .pill { padding: 4px 6px; gap: 4px; font-size: 0.7rem; }
+  }
+  @media (max-width: 374px) { #clockChip .bendera { width: 13px; height: 9px; } .topbar-inner .brand-mark { display: none; } }
+  .streak-hero { display: flex; align-items: center; gap: 10px; padding: 8px 18px; border-radius: 16px; color: #fff; font-weight: 800; line-height: 1.15; font-size: 0.85rem; background: linear-gradient(135deg, #c2410c, #ea580c 55%, #f59e0b); box-shadow: 0 8px 22px rgba(234,88,12,0.4); }
+  .streak-hero b { font-size: 2.6rem; line-height: 1; }
+  .streak-hero .api { font-size: 2.2rem; animation: nyala 1.4s ease-in-out infinite alternate; }
+  @keyframes nyala { to { transform: scale(1.18) rotate(-4deg); } }
+  @media (prefers-reduced-motion: reduce) { .streak-hero .api { animation: none; } }
+  .quick-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 1fr; gap: 10px; }
+  .quick-grid .btn { width: 100%; min-height: 52px; justify-content: center; text-align: center; }
+  .sum-head { display: flex; flex-direction: column; align-items: center; text-align: center; }
+  #sumAccuracyPill { margin: 10px 0 4px; padding: 10px 28px; font-size: 1.7rem; font-weight: 800; border: 2px solid currentColor; }
+  .sum-actions { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 10px; }
+  .sum-actions .btn { width: 100%; min-height: 46px; justify-content: center; text-align: center; }
+  @media (max-width: 600px) { .sum-actions { grid-auto-flow: row; grid-template-columns: minmax(0, 1fr); } }
+  details.aturan > summary { cursor: pointer; display: flex; align-items: center; justify-content: space-between; list-style: none; }
+  details.aturan > summary::-webkit-details-marker { display: none; }
+  details.aturan > summary h3 { margin: 0; }
+  details.aturan > summary::after { content: '▾'; transition: transform 0.34s ease; }
+  details.aturan[open]:not(.menutup) > summary::after { transform: rotate(180deg); }
   .quiz-top {
     display: flex;
     align-items: center;
@@ -625,7 +666,19 @@
   .fb-status { font-weight: 800; font-size: 0.95rem; }
   .fb-word { font-size: 1.02rem; font-weight: 700; margin-bottom: 3px; }
   .fb-note { font-size: 0.84rem; color: var(--muted); }
-  .fb-actions { display: flex; justify-content: flex-end; margin-top: 12px; }
+  .fb-actions { position: sticky; bottom: 12px; z-index: 30; margin-top: 10px; padding: 8px; border-radius: 14px; background: var(--surface); border: 1px solid var(--border); box-shadow: 0 8px 24px rgba(0,0,0,0.25); }
+  .fb-actions .feedback-box { margin: 0 0 8px; padding: 8px 12px; text-align: center; }
+  .fb-actions .fb-head { margin-bottom: 2px; }
+  .fb-actions .btn { width: 100%; }
+  .quiz-word rt { font-size: 1.05rem; font-weight: 500; color: var(--muted); }
+  .quiz-note { font-size: 0.9rem; margin-top: 6px; padding: 8px 12px; border-radius: 9px; background: var(--surface-2); }
+  @media (max-width: 1010px) { .fb-actions { bottom: 80px; } }
+  @media (max-width: 760px) {
+    .quiz-card { padding: 16px 14px; }
+    .quiz-meta { margin-bottom: 8px; }
+    .timer-bar { margin: 10px 0 12px; }
+    .option-btn { min-height: 48px; padding: 10px 12px; }
+  }
 
   /* Tables */
   .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: var(--radius-sm); }
@@ -810,8 +863,6 @@
   .bar-row > :first-child { overflow-wrap: anywhere; }
   @media (max-width: 760px) {
     #tab-beranda .grid-hero .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .row-gap:has(> #quickStart7) { display: grid; grid-template-columns: 1fr 1fr; }
-    #quickStart7 { grid-column: 1 / -1; }
     .subtabs { display: grid; grid-template-columns: 1fr 1fr; }
     #modeChips { display: grid; grid-template-columns: 1fr 1fr; }
     #sub-kotoba .row-between.mb-2 { display: flex; flex-direction: column; align-items: stretch; gap: 8px; }
@@ -826,7 +877,11 @@
   .feedback-box.skip { background: var(--surface-2); }
   .seg-skip { background: var(--text-muted, #8a94a0); }
   #quizSummaryView .grid-4 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
-  @media (max-width: 760px) { #quizSummaryView .grid-4 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (max-width: 760px) {
+    #quizSummaryView .grid-4 { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+    #quizSummaryView .grid-4 > .kpi { grid-column: span 2; text-align: center; }
+    #quizSummaryView .grid-4 > .kpi:nth-child(4) { grid-column: 2 / span 2; }
+  }
 
   @media (max-width: 760px) {
     .row-gap:has(> #weeklyGoalInput) { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 8px 10px; align-items: center; width: 100%; }
@@ -883,8 +938,11 @@
   .fc-stamp.no { right: 14px; color: var(--danger); opacity: var(--no, 0); }
   .fc-stamp.yes { left: 14px; color: var(--ok); opacity: var(--yes, 0); }
   .fc-two { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
-  .fc-two .fc-no { background: var(--danger-soft); color: var(--danger); }
-  .fc-two .fc-yes { background: var(--ok-soft); color: var(--ok); }
+  .fc-two .btn { width: 100%; min-height: 44px; justify-content: center; border: 1.5px solid var(--muted); }
+  .fc-two .fc-no { background: var(--danger-soft); color: var(--danger); border-color: var(--danger); }
+  .fc-two .fc-yes { background: var(--ok-soft); color: var(--ok); border-color: var(--ok); }
+  #flashDone .btn, #flashClose { border: 1.5px solid var(--muted); }
+  @media (max-height: 760px) { #flashCard { min-height: 220px; padding: 40px 20px 20px; } }
   .fc-hint { text-align: center; font-size: 0.75rem; margin-top: 10px; }
   #flashDone { text-align: center; }
   #flashDone .day-list { text-align: left; }
@@ -909,7 +967,6 @@
   @media (min-width: 1011px) and (max-width: 1040px) { .nav-tabs .nav-btn { padding-left: 9px; padding-right: 9px; } }
   /* Header di layar sempit */
   @media (max-width: 420px) {
-    #studyWindowChip { display: none; }
     .topbar-inner { padding: 0 10px; gap: 8px; }
     .brand, .brand > div:last-child { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
     .top-actions { flex-shrink: 0; }
@@ -1013,9 +1070,6 @@
     #weakWordsBody td:nth-child(7)::before { content: "Rata² "; }
     #weakWordsBody td:nth-child(8)::before { content: "Ketemu "; }
     #weakWordsBody td[colspan] { flex-basis: 100%; font-size: 0.85rem; }
-  }
-  @media (max-width: 420px) {
-    #tab-beranda #quickStartTyping ~ .btn:last-child { grid-column: 1 / -1; }
   }
 
   /* Pengaturan ringkas */
@@ -1139,7 +1193,7 @@
     </nav>
 
     <div class="top-actions">
-      <span class="pill pill-primary" id="studyWindowChip" title="Jam Fokus: pengingat muncul saat aplikasi dibuka">09:00–15:00</span>
+      <div id="clockChip"><span class="pill pill-primary" title="Indonesia (WIB)"><i class="bendera id" role="img" aria-label="Indonesia"></i><b id="jamId">--:--</b></span><span class="pill pill-primary" title="Jepang (JST)"><i class="bendera jp" role="img" aria-label="Jepang"></i><b id="jamJp">--:--</b></span></div>
       <button class="icon-btn" id="notifBtn" title="Pengingat" aria-label="Pengingat">
         <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg>
         <span class="notif-dot hidden" id="notifDot"></span>
@@ -1162,7 +1216,7 @@
             <h1 class="section-title" style="margin-bottom:2px;">📝 Target Harian</h1>
             <p class="text-muted" id="todayDateText">—</p>
           </div>
-          <span class="pill pill-ok" id="streakBadge">🔥 Streak: 0 hari</span>
+          <div class="streak-hero" id="streakBadge"><span class="api">🔥</span><b id="streakNum">0</b><span>hari<br>streak</span></div>
         </div>
 
         <div class="mt-2">
@@ -1174,7 +1228,7 @@
           <p class="text-muted mt-1" id="almostText"></p>
         </div>
 
-        <div class="row-gap mt-3">
+        <div class="quick-grid mt-3">
           <button class="btn btn-primary" id="quickStart7">🚀 Mulai Sesi 7 Kata</button>
           <button class="btn btn-soft" id="quickStartWeak"><span>💪 Latih Kata Lemah (<span id="quickWeakCount">0</span>)</span></button>
           <button class="btn btn-outline" id="quickStartTyping">⌨️ Ketik Hiragana (7)</button>
@@ -1305,13 +1359,14 @@
           </div>
         </div>
 
-        <div class="mb-2">
+        <p class="belajar-note" id="belajarNote"></p>
+        <div class="mb-2 hanya-bebas">
           <label class="label">🏷️ Tema / Kategori</label>
           <div class="tema-list" id="categoryChips" role="group" aria-label="Tema / Kategori"></div>
         </div>
 
         <div class="grid grid-2 mb-2">
-          <div>
+          <div class="hanya-bebas">
             <label class="label">🎯 Filter Status Penguasaan</label>
             <select class="select" id="cfgStatus">
               <option value="smart">Prioritas Cerdas (Lemah → Baru → Belajar)</option>
@@ -1343,8 +1398,8 @@
           <button class="chip" data-size="all">Semua</button>
         </div>
 
-        <div class="aturan">
-          <h3>⏱️ Aturan Main</h3>
+        <details class="aturan">
+          <summary><h3>⏱️ Aturan Main</h3></summary>
           <h4>Kecepatan jawab</h4>
           <table>
             <thead><tr><th></th><th>⚡ Fast</th><th>👍 Medium</th><th>🐢 Slow</th></tr></thead>
@@ -1361,7 +1416,7 @@
             <li>💪 <b>Slow / Salah</b>: hitungan Fast jadi 0, masuk Kata Lemah</li>
             <li>🔁 <b>Ulangan</b> (Prioritas Cerdas): 7 hari setelah Mastered, lalu tiap 30 hari</li>
           </ul>
-        </div>
+        </details>
 
         <div class="row-between mt-3">
           <div class="text-muted" style="font-size:0.8rem;">
@@ -1400,7 +1455,7 @@
         <div class="quiz-word" id="qMainText">—</div>
         <div class="quiz-reading" id="qSubText"></div>
         <div class="quiz-hint hidden" id="qHint" role="status"></div>
-        <div class="quiz-hint" id="qThresholdHint"></div>
+        <div class="quiz-note hidden" id="qNote"></div>
 
         <div class="timer-bar"><div class="timer-bar-fill" id="timerBarFill"></div></div>
 
@@ -1418,28 +1473,25 @@
         </div>
 
         <!-- Feedback -->
+      </div>
+      <div class="fb-actions hidden" id="quizActions">
         <div class="feedback-box" id="feedbackBox">
           <div class="fb-head">
             <span class="fb-status" id="fbStatus">—</span>
             <span class="pill" id="fbTimeBadge">0.0s</span>
           </div>
-          <div class="fb-word" id="fbAnswerLine">—</div>
           <div class="fb-note" id="fbNoteLine"></div>
-          <div class="fb-actions">
-            <button class="btn btn-primary btn-sm" id="nextQuestionBtn">Lanjut (Enter) →</button>
-          </div>
         </div>
+        <button class="btn btn-primary btn-sm" id="nextQuestionBtn">Lanjut (Enter) →</button>
       </div>
     </div>
 
     <!-- Summary View -->
     <div id="quizSummaryView" class="quiz-wrap hidden">
       <div class="card">
-        <div class="row-between">
-          <div>
-            <h2 class="section-title" style="margin-bottom:2px;">🎉 Sesi Selesai!</h2>
-            <p class="text-muted" id="sumSubtitle">—</p>
-          </div>
+        <div class="sum-head">
+          <h2 class="section-title" style="margin-bottom:2px;">🎉 Sesi Selesai!</h2>
+          <p class="text-muted" id="sumSubtitle">—</p>
           <span class="pill pill-ok" id="sumAccuracyPill">0%</span>
         </div>
 
@@ -1465,7 +1517,7 @@
           </table>
         </div>
 
-        <div class="row-gap mt-3">
+        <div class="sum-actions mt-3">
           <button class="btn btn-primary" id="sumRetryWeakBtn">🔁 Ulangi Salah / Lambat</button>
           <button class="btn btn-soft" id="sumNextBatchBtn">⏭️ Sesi Berikutnya</button>
           <button class="btn btn-outline" id="sumBackHomeBtn">🏠 Ke Beranda</button>
@@ -1497,6 +1549,11 @@
           <button type="button" class="btn btn-outline btn-sm" id="setEditBtn" aria-expanded="false">✏️ Edit</button>
         </div>
 
+        <div class="belajar-box">
+          <label class="belajar-saklar"><span><strong>📘 Mode Belajar</strong><small>Mode menghafal dari nol, 35 kata per hari. Target dan jam belajar dikunci.</small></span><input type="checkbox" id="belajarToggle" role="switch"></label>
+          <p class="text-muted" id="belajarStatus"></p>
+          <button type="button" class="btn btn-outline btn-sm" id="belajarPulihkan" hidden>↩️ Pulihkan progres lama</button>
+        </div>
         <div class="set-ringkas" id="setSummary"></div>
         <div class="row-gap set-form mt-2" id="setForm" hidden>
             <label class="label" style="margin:0;">Target/Hari:</label>
@@ -1523,7 +1580,7 @@
         </div>
       </div>
 
-      <div class="card">
+      <div class="card hanya-bebas">
         <div class="card-header">
           <h2 class="card-title">🔁 Rotasi Mingguan (Senin – Minggu)</h2>
           <button class="btn btn-soft btn-sm" id="startTodayScheduleBtn">🎯 Mulai Target Hari Ini</button>
@@ -1579,6 +1636,7 @@
             <tbody id="wordTableBody"></tbody>
           </table>
         </div>
+        <button type="button" class="btn btn-outline btn-sm" id="wordMoreBtn" aria-expanded="false" style="width:100%;margin-top:8px;" hidden></button>
       </div>
     </div>
 
@@ -1902,25 +1960,24 @@
     <div id="flashPlay">
       <div class="fc-stage"><button type="button" id="flashCard" aria-live="polite"></button></div>
       <div class="fc-two">
-        <button class="btn fc-no" id="flashBtnNo">← Belum hafal</button>
-        <button class="btn fc-yes" id="flashBtnYes">Sudah hafal →</button>
+        <button class="btn fc-no" id="flashBtnNo">❌ Belum hafal</button>
+        <button class="btn fc-yes" id="flashBtnYes">✅ Sudah hafal</button>
       </div>
       <div class="fc-two">
-        <button class="btn btn-outline btn-sm" id="flashPrev">↑ Sebelumnya</button>
-        <button class="btn btn-outline btn-sm" id="flashSkip">↓ Lewati</button>
+        <button class="btn btn-outline btn-sm" id="flashPrev">⬆️ Sebelumnya</button>
+        <button class="btn btn-outline btn-sm" id="flashSkip">⬇️ Lewati</button>
       </div>
     </div>
     <div id="flashDone" hidden>
       <h4 id="flashDoneText"></h4>
       <div class="day-list" id="flashMissList"></div>
-      <button class="btn btn-primary" id="flashRetry">Ulangi yang belum hafal</button>
-      <button class="btn btn-outline" id="flashAll">Ulangi semua</button>
+      <button class="btn btn-primary" id="flashRetry">🔁 Ulangi yang belum hafal</button>
+      <button class="btn btn-outline" id="flashAll">🔄 Ulangi semua</button>
     </div>
     <div class="fc-two">
-      <button class="btn btn-outline btn-sm" id="flashUndo">↶ Batalkan</button>
+      <button class="btn btn-outline btn-sm" id="flashUndo">↩️ Batalkan</button>
       <button class="btn btn-soft btn-sm" id="flashShuffle">🔀 Acak sisa kartu</button>
     </div>
-    <div class="text-muted fc-hint">Geser kiri kalau belum hafal, kanan kalau sudah. Di PC: ← → untuk menilai, ↑ ↓ untuk lewati tanpa menilai, Spasi untuk balik kartu.<br>Tanda ini hanya untuk sesi flashcard ini, progres belajar tidak berubah.</div>
   </div>
 </div>
 
@@ -3309,233 +3366,233 @@
     {"id": "k3_1365", "kanji": "アレルギー", "reading": "アレルギー", "meaning": "alergi", "category": "Kesehatan", "level": "N3", "notes": ""},
     {"id": "k3_1366", "kanji": "入院", "reading": "にゅういん", "meaning": "masuk rumah sakit", "category": "Kesehatan", "level": "N4", "notes": ""},
     {"id": "k3_1367", "kanji": "退院", "reading": "たいいん", "meaning": "keluar rumah sakit", "category": "Kesehatan", "level": "N4", "notes": ""},
-    {"id": "k3_1368", "kanji": "上がる", "reading": "あがります", "meaning": "naik", "category": "Kata Kerja (Bentuk Kamus)", "level": "N4", "notes": ""},
-    {"id": "k3_1369", "kanji": "上げる", "reading": "あげます", "meaning": "menaikkan", "category": "Kata Kerja (Bentuk Kamus)", "level": "N4", "notes": ""},
-    {"id": "k3_1370", "kanji": "下がる", "reading": "さがります", "meaning": "turun", "category": "Kata Kerja (Bentuk Kamus)", "level": "N4", "notes": ""},
-    {"id": "k3_1371", "kanji": "下げる", "reading": "さげます", "meaning": "menurunkan", "category": "Kata Kerja (Bentuk Kamus)", "level": "N4", "notes": ""},
-    {"id": "k3_1372", "kanji": "下りる", "reading": "おります", "meaning": "turun", "category": "Kata Kerja (Bentuk Kamus)", "level": "N4", "notes": ""},
-    {"id": "k3_1373", "kanji": "下ろす", "reading": "おろします", "meaning": "menurunkan", "category": "Kata Kerja (Bentuk Kamus)", "level": "N3", "notes": ""},
-    {"id": "k3_1374", "kanji": "集まる", "reading": "あつまります", "meaning": "terkumpul / berkumpul", "category": "Kata Kerja (Bentuk Kamus)", "level": "N4", "notes": ""},
-    {"id": "k3_1375", "kanji": "集める", "reading": "あつめます", "meaning": "mengumpulkan", "category": "Kata Kerja (Bentuk Kamus)", "level": "N4", "notes": ""},
-    {"id": "k3_1376", "kanji": "折る", "reading": "おります", "meaning": "mematahkan", "category": "Kata Kerja (Bentuk Kamus)", "level": "N4", "notes": ""},
-    {"id": "k3_1377", "kanji": "折れる", "reading": "おれます", "meaning": "patah", "category": "Kata Kerja (Bentuk Kamus)", "level": "N4", "notes": ""},
-    {"id": "k3_1378", "kanji": "破る", "reading": "やぶります", "meaning": "merobek", "category": "Kata Kerja (Bentuk Kamus)", "level": "N3", "notes": ""},
-    {"id": "k3_1379", "kanji": "破れる", "reading": "やぶれます", "meaning": "robek", "category": "Kata Kerja (Bentuk Kamus)", "level": "N3", "notes": ""},
-    {"id": "k3_1380", "kanji": "壊す", "reading": "こわします", "meaning": "merusak", "category": "Kata Kerja (Bentuk Kamus)", "level": "N4", "notes": ""},
-    {"id": "k3_1381", "kanji": "壊れる", "reading": "こわれます", "meaning": "rusak", "category": "Kata Kerja (Bentuk Kamus)", "level": "N4", "notes": ""},
-    {"id": "k3_1382", "kanji": "割る", "reading": "わります", "meaning": "memecahkan", "category": "Kata Kerja (Bentuk Kamus)", "level": "N4", "notes": ""},
-    {"id": "k3_1383", "kanji": "割れる", "reading": "われます", "meaning": "pecah", "category": "Kata Kerja (Bentuk Kamus)", "level": "N4", "notes": ""},
-    {"id": "k3_1384", "kanji": "倒す", "reading": "たおします", "meaning": "merobohkan / menumbangkan", "category": "Kata Kerja (Bentuk Kamus)", "level": "N4", "notes": ""},
-    {"id": "k3_1385", "kanji": "倒れる", "reading": "たおれます", "meaning": "roboh / tumbang", "category": "Kata Kerja (Bentuk Kamus)", "level": "N4", "notes": ""},
-    {"id": "k3_1386", "kanji": "落ちる", "reading": "おちます", "meaning": "jatuh", "category": "Kata Kerja (Bentuk Kamus)", "level": "N4", "notes": ""},
-    {"id": "k3_1387", "kanji": "落とす", "reading": "おとします", "meaning": "menjatuhkan", "category": "Kata Kerja (Bentuk Kamus)", "level": "N4", "notes": ""},
-    {"id": "k3_1388", "kanji": "汚す", "reading": "よごします", "meaning": "mengotori", "category": "Kata Kerja (Bentuk Kamus)", "level": "N4", "notes": ""},
-    {"id": "k3_1389", "kanji": "汚れる", "reading": "よごれます", "meaning": "menjadi kotor", "category": "Kata Kerja (Bentuk Kamus)", "level": "N4", "notes": ""},
-    {"id": "k3_1390", "kanji": "濡らす", "reading": "ぬらします", "meaning": "membasahi", "category": "Kata Kerja (Bentuk Kamus)", "level": "N3", "notes": ""},
-    {"id": "k3_1391", "kanji": "濡れる", "reading": "ぬれます", "meaning": "basah", "category": "Kata Kerja (Bentuk Kamus)", "level": "N4", "notes": ""},
-    {"id": "k3_1392", "kanji": "乾かす", "reading": "かわかします", "meaning": "mengeringkan", "category": "Kata Kerja (Bentuk Kamus)", "level": "N3", "notes": ""},
-    {"id": "k3_1393", "kanji": "乾く", "reading": "かわきます", "meaning": "menjadi kering", "category": "Kata Kerja (Bentuk Kamus)", "level": "N4", "notes": ""},
-    {"id": "k3_1394", "kanji": "直す", "reading": "なおします", "meaning": "memperbaiki", "category": "Kata Kerja (Bentuk Kamus)", "level": "N4", "notes": ""},
-    {"id": "k3_1395", "kanji": "直る", "reading": "なおります", "meaning": "menjadi tidak rusak lagi", "category": "Kata Kerja (Bentuk Kamus)", "level": "N4", "notes": ""},
-    {"id": "k3_1396", "kanji": "治す", "reading": "なおします", "meaning": "menyembuhkan", "category": "Kata Kerja (Bentuk Kamus)", "level": "N4", "notes": ""},
-    {"id": "k3_1397", "kanji": "治る", "reading": "なおります", "meaning": "sembuh", "category": "Kata Kerja (Bentuk Kamus)", "level": "N4", "notes": ""},
-    {"id": "k3_1398", "kanji": "冷える", "reading": "ひえます", "meaning": "menjadi dingin", "category": "Kata Kerja (Bentuk Kamus)", "level": "N3", "notes": ""},
-    {"id": "k3_1399", "kanji": "冷やす", "reading": "ひやします", "meaning": "mendinginkan", "category": "Kata Kerja (Bentuk Kamus)", "level": "N3", "notes": ""},
-    {"id": "k3_1400", "kanji": "増える", "reading": "ふえます", "meaning": "bertambah", "category": "Kata Kerja (Bentuk Kamus)", "level": "N4", "notes": ""},
-    {"id": "k3_1401", "kanji": "増やす", "reading": "ふやします", "meaning": "menambahkan", "category": "Kata Kerja (Bentuk Kamus)", "level": "N3", "notes": ""},
-    {"id": "k3_1402", "kanji": "減る", "reading": "へります", "meaning": "berkurang", "category": "Kata Kerja (Bentuk Kamus)", "level": "N3", "notes": ""},
-    {"id": "k3_1403", "kanji": "減らす", "reading": "へらします", "meaning": "mengurangi", "category": "Kata Kerja (Bentuk Kamus)", "level": "N3", "notes": ""},
-    {"id": "k3_1404", "kanji": "回す", "reading": "まわします", "meaning": "memutar / memutarkan", "category": "Kata Kerja (Bentuk Kamus)", "level": "N4", "notes": ""},
-    {"id": "k3_1405", "kanji": "回る", "reading": "まわります", "meaning": "berputar / mengelilingi", "category": "Kata Kerja (Bentuk Kamus)", "level": "N4", "notes": ""},
-    {"id": "k3_1406", "kanji": "入る", "reading": "はいります", "meaning": "masuk", "category": "Kata Kerja (Bentuk Kamus)", "level": "N5", "notes": ""},
-    {"id": "k3_1407", "kanji": "入れる", "reading": "いれます", "meaning": "memasukkan", "category": "Kata Kerja (Bentuk Kamus)", "level": "N5", "notes": ""},
-    {"id": "k3_1408", "kanji": "出る", "reading": "でます", "meaning": "keluar", "category": "Kata Kerja (Bentuk Kamus)", "level": "N5", "notes": ""},
-    {"id": "k3_1409", "kanji": "出す", "reading": "だします", "meaning": "mengeluarkan", "category": "Kata Kerja (Bentuk Kamus)", "level": "N5", "notes": ""},
-    {"id": "k3_1410", "kanji": "始まる", "reading": "はじまります", "meaning": "mulai", "category": "Kata Kerja (Bentuk Kamus)", "level": "N4", "notes": ""},
-    {"id": "k3_1411", "kanji": "始める", "reading": "はじめます", "meaning": "memulai", "category": "Kata Kerja (Bentuk Kamus)", "level": "N4", "notes": ""},
-    {"id": "k3_1412", "kanji": "動く", "reading": "うごきます", "meaning": "bergerak", "category": "Kata Kerja (Bentuk Kamus)", "level": "N4", "notes": ""},
-    {"id": "k3_1413", "kanji": "動かす", "reading": "うごかします", "meaning": "menggerakkan", "category": "Kata Kerja (Bentuk Kamus)", "level": "N4", "notes": ""},
-    {"id": "k3_1414", "kanji": "止まる", "reading": "とまります", "meaning": "berhenti", "category": "Kata Kerja (Bentuk Kamus)", "level": "N4", "notes": ""},
-    {"id": "k3_1415", "kanji": "止める", "reading": "とめます", "meaning": "menghentikan", "category": "Kata Kerja (Bentuk Kamus)", "level": "N4", "notes": ""},
-    {"id": "k3_1416", "kanji": "付く", "reading": "つきます", "meaning": "tertempel", "category": "Kata Kerja (Bentuk Kamus)", "level": "N3", "notes": ""},
-    {"id": "k3_1417", "kanji": "付ける", "reading": "つけます", "meaning": "menempelkan", "category": "Kata Kerja (Bentuk Kamus)", "level": "N4", "notes": ""},
-    {"id": "k3_1418", "kanji": "点く", "reading": "つきます", "meaning": "menyala / hidup", "category": "Kata Kerja (Bentuk Kamus)", "level": "N4", "notes": ""},
-    {"id": "k3_1419", "kanji": "点ける", "reading": "つけます", "meaning": "menyalakan / menghidupkan", "category": "Kata Kerja (Bentuk Kamus)", "level": "N5", "notes": ""},
-    {"id": "k3_1420", "kanji": "決まる", "reading": "きまります", "meaning": "ditentukan", "category": "Kata Kerja (Bentuk Kamus)", "level": "N4", "notes": ""},
-    {"id": "k3_1421", "kanji": "亡くす", "reading": "なくします", "meaning": "kehilangan (meninggal)", "category": "Kata Kerja (Bentuk Kamus)", "level": "N4", "notes": ""},
-    {"id": "k3_1422", "kanji": "亡くなる", "reading": "なくなります", "meaning": "meninggal", "category": "Kata Kerja (Bentuk Kamus)", "level": "N4", "notes": ""},
-    {"id": "k3_1423", "kanji": "無くす", "reading": "なくします", "meaning": "menghilangkan / menghabiskan", "category": "Kata Kerja (Bentuk Kamus)", "level": "N4", "notes": ""},
-    {"id": "k3_1424", "kanji": "無くなる", "reading": "なくなります", "meaning": "hilang / habis", "category": "Kata Kerja (Bentuk Kamus)", "level": "N4", "notes": ""},
-    {"id": "k3_1425", "kanji": "消える", "reading": "きえます", "meaning": "terhapus / menghilang", "category": "Kata Kerja (Bentuk Kamus)", "level": "N5", "notes": ""},
-    {"id": "k3_1426", "kanji": "消す", "reading": "けします", "meaning": "menghapus", "category": "Kata Kerja (Bentuk Kamus)", "level": "N5", "notes": ""},
-    {"id": "k3_1427", "kanji": "見つかる", "reading": "みつかります", "meaning": "ketemu", "category": "Kata Kerja (Bentuk Kamus)", "level": "N4", "notes": ""},
-    {"id": "k3_1428", "kanji": "見つける", "reading": "みつけます", "meaning": "menemukan", "category": "Kata Kerja (Bentuk Kamus)", "level": "N4", "notes": ""},
-    {"id": "k3_1429", "kanji": "並ぶ", "reading": "ならびます", "meaning": "berjajar / berbaris", "category": "Kata Kerja (Bentuk Kamus)", "level": "N5", "notes": ""},
-    {"id": "k3_1430", "kanji": "並べる", "reading": "ならべます", "meaning": "menjajarkan / membariskan", "category": "Kata Kerja (Bentuk Kamus)", "level": "N5", "notes": ""},
-    {"id": "k3_1431", "kanji": "残す", "reading": "のこします", "meaning": "menyisakan", "category": "Kata Kerja (Bentuk Kamus)", "level": "N3", "notes": ""},
-    {"id": "k3_1432", "kanji": "取る", "reading": "とります", "meaning": "mengambil", "category": "Kata Kerja (Bentuk Kamus)", "level": "N5", "notes": ""},
-    {"id": "k3_1433", "kanji": "取れる", "reading": "とれます", "meaning": "terlepas", "category": "Kata Kerja (Bentuk Kamus)", "level": "N3", "notes": ""},
-    {"id": "k3_1434", "kanji": "売る", "reading": "うります", "meaning": "menjual", "category": "Kata Kerja (Bentuk Kamus)", "level": "N5", "notes": ""},
-    {"id": "k3_1435", "kanji": "売れる", "reading": "うれます", "meaning": "terjual", "category": "Kata Kerja (Bentuk Kamus)", "level": "N4", "notes": ""},
-    {"id": "k3_1436", "kanji": "届く", "reading": "とどきます", "meaning": "sampai (barang)", "category": "Kata Kerja (Bentuk Kamus)", "level": "N4", "notes": "Bisa juga berarti \"terjangkau oleh tangan\""},
-    {"id": "k3_1437", "kanji": "届ける", "reading": "とどけます", "meaning": "mengantar barang", "category": "Kata Kerja (Bentuk Kamus)", "level": "N4", "notes": ""},
-    {"id": "k3_1438", "kanji": "建つ", "reading": "たちます", "meaning": "jadi / dibangun", "category": "Kata Kerja (Bentuk Kamus)", "level": "N4", "notes": ""},
-    {"id": "k3_1439", "kanji": "捕まえる", "reading": "つかまえます", "meaning": "menangkap", "category": "Kata Kerja (Bentuk Kamus)", "level": "N4", "notes": ""},
-    {"id": "k3_1440", "kanji": "捕まる", "reading": "つかまります", "meaning": "tertangkap / ditangkap", "category": "Kata Kerja (Bentuk Kamus)", "level": "N3", "notes": ""},
-    {"id": "k3_1441", "kanji": "焼く", "reading": "やきます", "meaning": "memanggang", "category": "Kata Kerja (Bentuk Kamus)", "level": "N4", "notes": ""},
-    {"id": "k3_1442", "kanji": "焼ける", "reading": "やけます", "meaning": "terpanggang", "category": "Kata Kerja (Bentuk Kamus)", "level": "N4", "notes": ""},
-    {"id": "k3_1443", "kanji": "片付く", "reading": "かたづきます", "meaning": "menjadi rapi", "category": "Kata Kerja (Bentuk Kamus)", "level": "N4", "notes": ""},
-    {"id": "k3_1444", "kanji": "片付ける", "reading": "かたづけます", "meaning": "merapikan / beres-beres", "category": "Kata Kerja (Bentuk Kamus)", "level": "N4", "notes": ""},
-    {"id": "k3_1445", "kanji": "降りる", "reading": "おります", "meaning": "turun", "category": "Kata Kerja (Bentuk Kamus)", "level": "N5", "notes": ""},
-    {"id": "k3_1446", "kanji": "降ろす", "reading": "おろします", "meaning": "menurunkan", "category": "Kata Kerja (Bentuk Kamus)", "level": "N4", "notes": ""},
-    {"id": "k3_1447", "kanji": "写す", "reading": "うつします", "meaning": "memunculkan di layar / menyalin", "category": "Kata Kerja (Bentuk Kamus)", "level": "N4", "notes": "Contoh: mengarahkan kamera ke objek agar muncul di frame kamera. Bisa juga berarti \"meng-copy/menyalin\". Untuk saat ini ingat arti \"memunculkan di layar\" dulu"},
-    {"id": "k3_1448", "kanji": "写る", "reading": "うつります", "meaning": "muncul di layar", "category": "Kata Kerja (Bentuk Kamus)", "level": "N4", "notes": "Contoh: sesuatu yang terlihat di layar aplikasi kamera smartphone disebut 写る"},
-    {"id": "k3_1449", "kanji": "移す", "reading": "うつします", "meaning": "memindahkan", "category": "Kata Kerja (Bentuk Kamus)", "level": "N3", "notes": ""},
-    {"id": "k3_1450", "kanji": "伝える", "reading": "つたえます", "meaning": "menyampaikan", "category": "Kata Kerja (Bentuk Kamus)", "level": "N4", "notes": ""},
-    {"id": "k3_1451", "kanji": "伝わる", "reading": "つたわります", "meaning": "tersampaikan", "category": "Kata Kerja (Bentuk Kamus)", "level": "N3", "notes": ""},
-    {"id": "k3_1452", "kanji": "沸かす", "reading": "わかします", "meaning": "mendidihkan air", "category": "Kata Kerja (Bentuk Kamus)", "level": "N4", "notes": "Pada N4 dan N3 sering dipasangkan dengan お湯（おゆ）air panas: お湯を沸かします"},
-    {"id": "k3_1453", "kanji": "沸く", "reading": "わきます", "meaning": "mendidih", "category": "Kata Kerja (Bentuk Kamus)", "level": "N4", "notes": "Pada N4 dan N3 sering dipasangkan dengan お湯（おゆ）air panas: お湯が沸きます. Penggunaan yang salah: 水が沸きます"},
-    {"id": "k3_1454", "kanji": "渡す", "reading": "わたします", "meaning": "menyerahkan", "category": "Kata Kerja (Bentuk Kamus)", "level": "N5", "notes": ""},
-    {"id": "k3_1455", "kanji": "渡る", "reading": "わたります", "meaning": "menyeberang / berpindah tangan", "category": "Kata Kerja (Bentuk Kamus)", "level": "N5", "notes": ""},
-    {"id": "k3_1456", "kanji": "知らせる", "reading": "しらせます", "meaning": "memberi tahu", "category": "Kata Kerja (Bentuk Kamus)", "level": "N4", "notes": "Asal kata dari お知らせ（おしらせ）pengumuman"},
-    {"id": "k3_1457", "kanji": "知る", "reading": "しります", "meaning": "tahu / mengetahui", "category": "Kata Kerja (Bentuk Kamus)", "level": "N5", "notes": "Dalam percakapan hanya dipakai dalam bentuk 知っています dan 知らない (bukan 知る atau 知っていない). 知る bisa dipakai kalau digabung dengan bunpou tertentu， tapi tidak bisa berdiri sendiri"},
-    {"id": "k3_1458", "kanji": "立てる", "reading": "たてます", "meaning": "mendirikan", "category": "Kata Kerja (Bentuk Kamus)", "level": "N4", "notes": ""},
-    {"id": "k3_1459", "kanji": "立つ", "reading": "たちます", "meaning": "berdiri", "category": "Kata Kerja (Bentuk Kamus)", "level": "N5", "notes": ""},
-    {"id": "k3_1460", "kanji": "続ける", "reading": "つづけます", "meaning": "melanjutkan", "category": "Kata Kerja (Bentuk Kamus)", "level": "N4", "notes": ""},
-    {"id": "k3_1461", "kanji": "続く", "reading": "つづきます", "meaning": "berlanjut", "category": "Kata Kerja (Bentuk Kamus)", "level": "N4", "notes": ""},
-    {"id": "k3_1462", "kanji": "起こす", "reading": "おこします", "meaning": "membangunkan dari tidur / membuat sesuatu terjadi", "category": "Kata Kerja (Bentuk Kamus)", "level": "N4", "notes": ""},
-    {"id": "k3_1463", "kanji": "起きる", "reading": "おきます", "meaning": "bangun / terjadi", "category": "Kata Kerja (Bentuk Kamus)", "level": "N5", "notes": ""},
-    {"id": "k3_1464", "kanji": "足す", "reading": "たします", "meaning": "menambah", "category": "Kata Kerja (Bentuk Kamus)", "level": "N3", "notes": ""},
-    {"id": "k3_1465", "kanji": "閉める", "reading": "しめます", "meaning": "menutup", "category": "Kata Kerja (Bentuk Kamus)", "level": "N5", "notes": ""},
-    {"id": "k3_1466", "kanji": "閉まる", "reading": "しまります", "meaning": "tutup", "category": "Kata Kerja (Bentuk Kamus)", "level": "N5", "notes": ""},
-    {"id": "k3_1467", "kanji": "開ける", "reading": "あけます", "meaning": "membuka", "category": "Kata Kerja (Bentuk Kamus)", "level": "N5", "notes": ""},
-    {"id": "k3_1468", "kanji": "間違える", "reading": "まちがえます", "meaning": "membuat kesalahan", "category": "Kata Kerja (Bentuk Kamus)", "level": "N4", "notes": ""},
-    {"id": "k3_1469", "kanji": "間違う", "reading": "まちがいます", "meaning": "salah", "category": "Kata Kerja (Bentuk Kamus)", "level": "N3", "notes": ""},
-    {"id": "k3_1470", "kanji": "育てる", "reading": "そだてます", "meaning": "merawat dan membesarkan", "category": "Kata Kerja (Bentuk Kamus)", "level": "N4", "notes": ""},
-    {"id": "k3_1471", "kanji": "育つ", "reading": "そだちます", "meaning": "tumbuh besar", "category": "Kata Kerja (Bentuk Kamus)", "level": "N3", "notes": ""},
-    {"id": "k3_1472", "kanji": "鳴らす", "reading": "ならします", "meaning": "membunyikan", "category": "Kata Kerja (Bentuk Kamus)", "level": "N3", "notes": ""},
-    {"id": "k3_1473", "kanji": "鳴る", "reading": "なります", "meaning": "berbunyi", "category": "Kata Kerja (Bentuk Kamus)", "level": "N4", "notes": ""},
-    {"id": "k3_1474", "kanji": "寝かす／寝かせる", "reading": "ねかします／ねかせます", "meaning": "menidurkan", "category": "Kata Kerja (Bentuk Kamus)", "level": "N3", "notes": ""},
-    {"id": "k3_1475", "kanji": "寝る", "reading": "ねます", "meaning": "tidur", "category": "Kata Kerja (Bentuk Kamus)", "level": "N5", "notes": ""},
-    {"id": "k3_1476", "kanji": "戻す", "reading": "もどします", "meaning": "mengembalikan (ke tempat semula)", "category": "Kata Kerja (Bentuk Kamus)", "level": "N3", "notes": ""},
-    {"id": "k3_1477", "kanji": "戻る", "reading": "もどります", "meaning": "kembali (ke tempat semula)", "category": "Kata Kerja (Bentuk Kamus)", "level": "N4", "notes": ""},
-    {"id": "k3_1478", "kanji": "返す", "reading": "かえします", "meaning": "mengembalikan (ke pemilik)", "category": "Kata Kerja (Bentuk Kamus)", "level": "N5", "notes": ""},
-    {"id": "k3_1479", "kanji": "返る", "reading": "かえります", "meaning": "kembali (ke pemilik)", "category": "Kata Kerja (Bentuk Kamus)", "level": "N3", "notes": ""},
-    {"id": "k3_1480", "kanji": "揺らす", "reading": "ゆらします", "meaning": "menggetarkan / menggoyangkan", "category": "Kata Kerja (Bentuk Kamus)", "level": "N3", "notes": ""},
-    {"id": "k3_1481", "kanji": "揺れる", "reading": "ゆれます", "meaning": "bergetar / bergoyang", "category": "Kata Kerja (Bentuk Kamus)", "level": "N4", "notes": ""},
-    {"id": "k3_1482", "kanji": "掛ける", "reading": "かけます", "meaning": "menggantung", "category": "Kata Kerja (Bentuk Kamus)", "level": "N5", "notes": ""},
-    {"id": "k3_1483", "kanji": "掛かる", "reading": "かかります", "meaning": "memerlukan (uang / waktu)", "category": "Kata Kerja (Bentuk Kamus)", "level": "N5", "notes": ""},
-    {"id": "k3_1484", "kanji": "過ごす", "reading": "すごします", "meaning": "menghabiskan waktu / melewati waktu", "category": "Kata Kerja (Bentuk Kamus)", "level": "N3", "notes": ""},
-    {"id": "k3_1485", "kanji": "過ぎる", "reading": "すぎます", "meaning": "lewat (waktu / tempat)", "category": "Kata Kerja (Bentuk Kamus)", "level": "N4", "notes": ""},
-    {"id": "k3_1486", "kanji": "する", "reading": "します", "meaning": "melakukan", "category": "Kata Kerja (Bentuk Kamus)", "level": "N5", "notes": ""},
-    {"id": "k3_1487", "kanji": "なる", "reading": "なります", "meaning": "menjadi", "category": "Kata Kerja (Bentuk Kamus)", "level": "N4", "notes": "Kanji: 成ります (jarang dipakai)"},
-    {"id": "k3_1488", "kanji": "やる", "reading": "やります", "meaning": "melakukan / memberikan", "category": "Kata Kerja (Bentuk Kamus)", "level": "N5", "notes": "Arti \"memberikan\" dipakai oleh orang yang posisinya lebih tinggi， contoh: 社長 ke 社員， 大人 ke 子供， 人間 ke 動物 atau 植物"},
-    {"id": "k3_1489", "kanji": "あげる", "reading": "あげます", "meaning": "memberikan", "category": "Kata Kerja (Bentuk Kamus)", "level": "N5", "notes": ""},
-    {"id": "k3_1490", "kanji": "ある", "reading": "あります", "meaning": "ada", "category": "Kata Kerja (Bentuk Kamus)", "level": "N5", "notes": ""},
-    {"id": "k3_1491", "kanji": "もらう", "reading": "もらいます", "meaning": "menerima", "category": "Kata Kerja (Bentuk Kamus)", "level": "N4", "notes": ""},
-    {"id": "k3_1492", "kanji": "くれる", "reading": "くれます", "meaning": "diberikan", "category": "Kata Kerja (Bentuk Kamus)", "level": "N4", "notes": "Bisa juga \"memberikan\" tergantung perspektif siapa. Untuk soal latihan， jawabannya \"diberikan\""},
-    {"id": "k3_1493", "kanji": "いじめる", "reading": "いじめます", "meaning": "membully", "category": "Kata Kerja (Bentuk Kamus)", "level": "N3", "notes": ""},
-    {"id": "k3_1494", "kanji": "気が付く", "reading": "きがつきます", "meaning": "tersadar akan sesuatu", "category": "Kata Kerja (Bentuk Kamus)", "level": "N3", "notes": ""},
-    {"id": "k3_1495", "kanji": "気を付ける", "reading": "きをつけます", "meaning": "berhati-hati", "category": "Kata Kerja (Bentuk Kamus)", "level": "N4", "notes": ""},
+    {"id": "k3_1368", "kanji": "上がる", "reading": "あがる", "meaning": "naik", "category": "Kata Kerja (Bentuk Kamus)", "level": "N4", "notes": ""},
+    {"id": "k3_1369", "kanji": "上げる", "reading": "あげる", "meaning": "menaikkan", "category": "Kata Kerja (Bentuk Kamus)", "level": "N4", "notes": ""},
+    {"id": "k3_1370", "kanji": "下がる", "reading": "さがる", "meaning": "turun", "category": "Kata Kerja (Bentuk Kamus)", "level": "N4", "notes": ""},
+    {"id": "k3_1371", "kanji": "下げる", "reading": "さげる", "meaning": "menurunkan", "category": "Kata Kerja (Bentuk Kamus)", "level": "N4", "notes": ""},
+    {"id": "k3_1372", "kanji": "下りる", "reading": "おりる", "meaning": "turun", "category": "Kata Kerja (Bentuk Kamus)", "level": "N4", "notes": ""},
+    {"id": "k3_1373", "kanji": "下ろす", "reading": "おろす", "meaning": "menurunkan", "category": "Kata Kerja (Bentuk Kamus)", "level": "N3", "notes": ""},
+    {"id": "k3_1374", "kanji": "集まる", "reading": "あつまる", "meaning": "terkumpul / berkumpul", "category": "Kata Kerja (Bentuk Kamus)", "level": "N4", "notes": ""},
+    {"id": "k3_1375", "kanji": "集める", "reading": "あつめる", "meaning": "mengumpulkan", "category": "Kata Kerja (Bentuk Kamus)", "level": "N4", "notes": ""},
+    {"id": "k3_1376", "kanji": "折る", "reading": "おる", "meaning": "mematahkan", "category": "Kata Kerja (Bentuk Kamus)", "level": "N4", "notes": ""},
+    {"id": "k3_1377", "kanji": "折れる", "reading": "おれる", "meaning": "patah", "category": "Kata Kerja (Bentuk Kamus)", "level": "N4", "notes": ""},
+    {"id": "k3_1378", "kanji": "破る", "reading": "やぶる", "meaning": "merobek", "category": "Kata Kerja (Bentuk Kamus)", "level": "N3", "notes": ""},
+    {"id": "k3_1379", "kanji": "破れる", "reading": "やぶれる", "meaning": "robek", "category": "Kata Kerja (Bentuk Kamus)", "level": "N3", "notes": ""},
+    {"id": "k3_1380", "kanji": "壊す", "reading": "こわす", "meaning": "merusak", "category": "Kata Kerja (Bentuk Kamus)", "level": "N4", "notes": ""},
+    {"id": "k3_1381", "kanji": "壊れる", "reading": "こわれる", "meaning": "rusak", "category": "Kata Kerja (Bentuk Kamus)", "level": "N4", "notes": ""},
+    {"id": "k3_1382", "kanji": "割る", "reading": "わる", "meaning": "memecahkan", "category": "Kata Kerja (Bentuk Kamus)", "level": "N4", "notes": ""},
+    {"id": "k3_1383", "kanji": "割れる", "reading": "われる", "meaning": "pecah", "category": "Kata Kerja (Bentuk Kamus)", "level": "N4", "notes": ""},
+    {"id": "k3_1384", "kanji": "倒す", "reading": "たおす", "meaning": "merobohkan / menumbangkan", "category": "Kata Kerja (Bentuk Kamus)", "level": "N4", "notes": ""},
+    {"id": "k3_1385", "kanji": "倒れる", "reading": "たおれる", "meaning": "roboh / tumbang", "category": "Kata Kerja (Bentuk Kamus)", "level": "N4", "notes": ""},
+    {"id": "k3_1386", "kanji": "落ちる", "reading": "おちる", "meaning": "jatuh", "category": "Kata Kerja (Bentuk Kamus)", "level": "N4", "notes": ""},
+    {"id": "k3_1387", "kanji": "落とす", "reading": "おとす", "meaning": "menjatuhkan", "category": "Kata Kerja (Bentuk Kamus)", "level": "N4", "notes": ""},
+    {"id": "k3_1388", "kanji": "汚す", "reading": "よごす", "meaning": "mengotori", "category": "Kata Kerja (Bentuk Kamus)", "level": "N4", "notes": ""},
+    {"id": "k3_1389", "kanji": "汚れる", "reading": "よごれる", "meaning": "menjadi kotor", "category": "Kata Kerja (Bentuk Kamus)", "level": "N4", "notes": ""},
+    {"id": "k3_1390", "kanji": "濡らす", "reading": "ぬらす", "meaning": "membasahi", "category": "Kata Kerja (Bentuk Kamus)", "level": "N3", "notes": ""},
+    {"id": "k3_1391", "kanji": "濡れる", "reading": "ぬれる", "meaning": "basah", "category": "Kata Kerja (Bentuk Kamus)", "level": "N4", "notes": ""},
+    {"id": "k3_1392", "kanji": "乾かす", "reading": "かわかす", "meaning": "mengeringkan", "category": "Kata Kerja (Bentuk Kamus)", "level": "N3", "notes": ""},
+    {"id": "k3_1393", "kanji": "乾く", "reading": "かわく", "meaning": "menjadi kering", "category": "Kata Kerja (Bentuk Kamus)", "level": "N4", "notes": ""},
+    {"id": "k3_1394", "kanji": "直す", "reading": "なおす", "meaning": "memperbaiki", "category": "Kata Kerja (Bentuk Kamus)", "level": "N4", "notes": ""},
+    {"id": "k3_1395", "kanji": "直る", "reading": "なおる", "meaning": "menjadi tidak rusak lagi", "category": "Kata Kerja (Bentuk Kamus)", "level": "N4", "notes": ""},
+    {"id": "k3_1396", "kanji": "治す", "reading": "なおす", "meaning": "menyembuhkan", "category": "Kata Kerja (Bentuk Kamus)", "level": "N4", "notes": ""},
+    {"id": "k3_1397", "kanji": "治る", "reading": "なおる", "meaning": "sembuh", "category": "Kata Kerja (Bentuk Kamus)", "level": "N4", "notes": ""},
+    {"id": "k3_1398", "kanji": "冷える", "reading": "ひえる", "meaning": "menjadi dingin", "category": "Kata Kerja (Bentuk Kamus)", "level": "N3", "notes": ""},
+    {"id": "k3_1399", "kanji": "冷やす", "reading": "ひやす", "meaning": "mendinginkan", "category": "Kata Kerja (Bentuk Kamus)", "level": "N3", "notes": ""},
+    {"id": "k3_1400", "kanji": "増える", "reading": "ふえる", "meaning": "bertambah", "category": "Kata Kerja (Bentuk Kamus)", "level": "N4", "notes": ""},
+    {"id": "k3_1401", "kanji": "増やす", "reading": "ふやす", "meaning": "menambahkan", "category": "Kata Kerja (Bentuk Kamus)", "level": "N3", "notes": ""},
+    {"id": "k3_1402", "kanji": "減る", "reading": "へる", "meaning": "berkurang", "category": "Kata Kerja (Bentuk Kamus)", "level": "N3", "notes": ""},
+    {"id": "k3_1403", "kanji": "減らす", "reading": "へらす", "meaning": "mengurangi", "category": "Kata Kerja (Bentuk Kamus)", "level": "N3", "notes": ""},
+    {"id": "k3_1404", "kanji": "回す", "reading": "まわす", "meaning": "memutar / memutarkan", "category": "Kata Kerja (Bentuk Kamus)", "level": "N4", "notes": ""},
+    {"id": "k3_1405", "kanji": "回る", "reading": "まわる", "meaning": "berputar / mengelilingi", "category": "Kata Kerja (Bentuk Kamus)", "level": "N4", "notes": ""},
+    {"id": "k3_1406", "kanji": "入る", "reading": "はいる", "meaning": "masuk", "category": "Kata Kerja (Bentuk Kamus)", "level": "N5", "notes": ""},
+    {"id": "k3_1407", "kanji": "入れる", "reading": "いれる", "meaning": "memasukkan", "category": "Kata Kerja (Bentuk Kamus)", "level": "N5", "notes": ""},
+    {"id": "k3_1408", "kanji": "出る", "reading": "でる", "meaning": "keluar", "category": "Kata Kerja (Bentuk Kamus)", "level": "N5", "notes": ""},
+    {"id": "k3_1409", "kanji": "出す", "reading": "だす", "meaning": "mengeluarkan", "category": "Kata Kerja (Bentuk Kamus)", "level": "N5", "notes": ""},
+    {"id": "k3_1410", "kanji": "始まる", "reading": "はじまる", "meaning": "mulai", "category": "Kata Kerja (Bentuk Kamus)", "level": "N4", "notes": ""},
+    {"id": "k3_1411", "kanji": "始める", "reading": "はじめる", "meaning": "memulai", "category": "Kata Kerja (Bentuk Kamus)", "level": "N4", "notes": ""},
+    {"id": "k3_1412", "kanji": "動く", "reading": "うごく", "meaning": "bergerak", "category": "Kata Kerja (Bentuk Kamus)", "level": "N4", "notes": ""},
+    {"id": "k3_1413", "kanji": "動かす", "reading": "うごかす", "meaning": "menggerakkan", "category": "Kata Kerja (Bentuk Kamus)", "level": "N4", "notes": ""},
+    {"id": "k3_1414", "kanji": "止まる", "reading": "とまる", "meaning": "berhenti", "category": "Kata Kerja (Bentuk Kamus)", "level": "N4", "notes": ""},
+    {"id": "k3_1415", "kanji": "止める", "reading": "とめる", "meaning": "menghentikan", "category": "Kata Kerja (Bentuk Kamus)", "level": "N4", "notes": ""},
+    {"id": "k3_1416", "kanji": "付く", "reading": "つく", "meaning": "tertempel", "category": "Kata Kerja (Bentuk Kamus)", "level": "N3", "notes": ""},
+    {"id": "k3_1417", "kanji": "付ける", "reading": "つける", "meaning": "menempelkan", "category": "Kata Kerja (Bentuk Kamus)", "level": "N4", "notes": ""},
+    {"id": "k3_1418", "kanji": "点く", "reading": "つく", "meaning": "menyala / hidup", "category": "Kata Kerja (Bentuk Kamus)", "level": "N4", "notes": ""},
+    {"id": "k3_1419", "kanji": "点ける", "reading": "つける", "meaning": "menyalakan / menghidupkan", "category": "Kata Kerja (Bentuk Kamus)", "level": "N5", "notes": ""},
+    {"id": "k3_1420", "kanji": "決まる", "reading": "きまる", "meaning": "ditentukan", "category": "Kata Kerja (Bentuk Kamus)", "level": "N4", "notes": ""},
+    {"id": "k3_1421", "kanji": "亡くす", "reading": "なくす", "meaning": "kehilangan (meninggal)", "category": "Kata Kerja (Bentuk Kamus)", "level": "N4", "notes": ""},
+    {"id": "k3_1422", "kanji": "亡くなる", "reading": "なくなる", "meaning": "meninggal", "category": "Kata Kerja (Bentuk Kamus)", "level": "N4", "notes": ""},
+    {"id": "k3_1423", "kanji": "無くす", "reading": "なくす", "meaning": "menghilangkan / menghabiskan", "category": "Kata Kerja (Bentuk Kamus)", "level": "N4", "notes": ""},
+    {"id": "k3_1424", "kanji": "無くなる", "reading": "なくなる", "meaning": "hilang / habis", "category": "Kata Kerja (Bentuk Kamus)", "level": "N4", "notes": ""},
+    {"id": "k3_1425", "kanji": "消える", "reading": "きえる", "meaning": "terhapus / menghilang", "category": "Kata Kerja (Bentuk Kamus)", "level": "N5", "notes": ""},
+    {"id": "k3_1426", "kanji": "消す", "reading": "けす", "meaning": "menghapus", "category": "Kata Kerja (Bentuk Kamus)", "level": "N5", "notes": ""},
+    {"id": "k3_1427", "kanji": "見つかる", "reading": "みつかる", "meaning": "ketemu", "category": "Kata Kerja (Bentuk Kamus)", "level": "N4", "notes": ""},
+    {"id": "k3_1428", "kanji": "見つける", "reading": "みつける", "meaning": "menemukan", "category": "Kata Kerja (Bentuk Kamus)", "level": "N4", "notes": ""},
+    {"id": "k3_1429", "kanji": "並ぶ", "reading": "ならぶ", "meaning": "berjajar / berbaris", "category": "Kata Kerja (Bentuk Kamus)", "level": "N5", "notes": ""},
+    {"id": "k3_1430", "kanji": "並べる", "reading": "ならべる", "meaning": "menjajarkan / membariskan", "category": "Kata Kerja (Bentuk Kamus)", "level": "N5", "notes": ""},
+    {"id": "k3_1431", "kanji": "残す", "reading": "のこす", "meaning": "menyisakan", "category": "Kata Kerja (Bentuk Kamus)", "level": "N3", "notes": ""},
+    {"id": "k3_1432", "kanji": "取る", "reading": "とる", "meaning": "mengambil", "category": "Kata Kerja (Bentuk Kamus)", "level": "N5", "notes": ""},
+    {"id": "k3_1433", "kanji": "取れる", "reading": "とれる", "meaning": "terlepas", "category": "Kata Kerja (Bentuk Kamus)", "level": "N3", "notes": ""},
+    {"id": "k3_1434", "kanji": "売る", "reading": "うる", "meaning": "menjual", "category": "Kata Kerja (Bentuk Kamus)", "level": "N5", "notes": ""},
+    {"id": "k3_1435", "kanji": "売れる", "reading": "うれる", "meaning": "terjual", "category": "Kata Kerja (Bentuk Kamus)", "level": "N4", "notes": ""},
+    {"id": "k3_1436", "kanji": "届く", "reading": "とどく", "meaning": "sampai (barang)", "category": "Kata Kerja (Bentuk Kamus)", "level": "N4", "notes": "Bisa juga berarti \"terjangkau oleh tangan\""},
+    {"id": "k3_1437", "kanji": "届ける", "reading": "とどける", "meaning": "mengantar barang", "category": "Kata Kerja (Bentuk Kamus)", "level": "N4", "notes": ""},
+    {"id": "k3_1438", "kanji": "建つ", "reading": "たつ", "meaning": "jadi / dibangun", "category": "Kata Kerja (Bentuk Kamus)", "level": "N4", "notes": ""},
+    {"id": "k3_1439", "kanji": "捕まえる", "reading": "つかまえる", "meaning": "menangkap", "category": "Kata Kerja (Bentuk Kamus)", "level": "N4", "notes": ""},
+    {"id": "k3_1440", "kanji": "捕まる", "reading": "つかまる", "meaning": "tertangkap / ditangkap", "category": "Kata Kerja (Bentuk Kamus)", "level": "N3", "notes": ""},
+    {"id": "k3_1441", "kanji": "焼く", "reading": "やく", "meaning": "memanggang", "category": "Kata Kerja (Bentuk Kamus)", "level": "N4", "notes": ""},
+    {"id": "k3_1442", "kanji": "焼ける", "reading": "やける", "meaning": "terpanggang", "category": "Kata Kerja (Bentuk Kamus)", "level": "N4", "notes": ""},
+    {"id": "k3_1443", "kanji": "片付く", "reading": "かたづく", "meaning": "menjadi rapi", "category": "Kata Kerja (Bentuk Kamus)", "level": "N4", "notes": ""},
+    {"id": "k3_1444", "kanji": "片付ける", "reading": "かたづける", "meaning": "merapikan / beres-beres", "category": "Kata Kerja (Bentuk Kamus)", "level": "N4", "notes": ""},
+    {"id": "k3_1445", "kanji": "降りる", "reading": "おりる", "meaning": "turun", "category": "Kata Kerja (Bentuk Kamus)", "level": "N5", "notes": ""},
+    {"id": "k3_1446", "kanji": "降ろす", "reading": "おろす", "meaning": "menurunkan", "category": "Kata Kerja (Bentuk Kamus)", "level": "N4", "notes": ""},
+    {"id": "k3_1447", "kanji": "写す", "reading": "うつす", "meaning": "memunculkan di layar / menyalin", "category": "Kata Kerja (Bentuk Kamus)", "level": "N4", "notes": "Contoh: mengarahkan kamera ke objek agar muncul di frame kamera. Bisa juga berarti \"meng-copy/menyalin\". Untuk saat ini ingat arti \"memunculkan di layar\" dulu"},
+    {"id": "k3_1448", "kanji": "写る", "reading": "うつる", "meaning": "muncul di layar", "category": "Kata Kerja (Bentuk Kamus)", "level": "N4", "notes": "Contoh: sesuatu yang terlihat di layar aplikasi kamera smartphone disebut 写る"},
+    {"id": "k3_1449", "kanji": "移す", "reading": "うつす", "meaning": "memindahkan", "category": "Kata Kerja (Bentuk Kamus)", "level": "N3", "notes": ""},
+    {"id": "k3_1450", "kanji": "伝える", "reading": "つたえる", "meaning": "menyampaikan", "category": "Kata Kerja (Bentuk Kamus)", "level": "N4", "notes": ""},
+    {"id": "k3_1451", "kanji": "伝わる", "reading": "つたわる", "meaning": "tersampaikan", "category": "Kata Kerja (Bentuk Kamus)", "level": "N3", "notes": ""},
+    {"id": "k3_1452", "kanji": "沸かす", "reading": "わかす", "meaning": "mendidihkan air", "category": "Kata Kerja (Bentuk Kamus)", "level": "N4", "notes": "Pada N4 dan N3 sering dipasangkan dengan お湯（おゆ）air panas: お湯を沸かします"},
+    {"id": "k3_1453", "kanji": "沸く", "reading": "わく", "meaning": "mendidih", "category": "Kata Kerja (Bentuk Kamus)", "level": "N4", "notes": "Pada N4 dan N3 sering dipasangkan dengan お湯（おゆ）air panas: お湯が沸きます. Penggunaan yang salah: 水が沸きます"},
+    {"id": "k3_1454", "kanji": "渡す", "reading": "わたす", "meaning": "menyerahkan", "category": "Kata Kerja (Bentuk Kamus)", "level": "N5", "notes": ""},
+    {"id": "k3_1455", "kanji": "渡る", "reading": "わたる", "meaning": "menyeberang / berpindah tangan", "category": "Kata Kerja (Bentuk Kamus)", "level": "N5", "notes": ""},
+    {"id": "k3_1456", "kanji": "知らせる", "reading": "しらせる", "meaning": "memberi tahu", "category": "Kata Kerja (Bentuk Kamus)", "level": "N4", "notes": "Asal kata dari お知らせ（おしらせ）pengumuman"},
+    {"id": "k3_1457", "kanji": "知る", "reading": "しる", "meaning": "tahu / mengetahui", "category": "Kata Kerja (Bentuk Kamus)", "level": "N5", "notes": "Dalam percakapan hanya dipakai dalam bentuk 知っています dan 知らない (bukan 知る atau 知っていない). 知る bisa dipakai kalau digabung dengan bunpou tertentu， tapi tidak bisa berdiri sendiri"},
+    {"id": "k3_1458", "kanji": "立てる", "reading": "たてる", "meaning": "mendirikan", "category": "Kata Kerja (Bentuk Kamus)", "level": "N4", "notes": ""},
+    {"id": "k3_1459", "kanji": "立つ", "reading": "たつ", "meaning": "berdiri", "category": "Kata Kerja (Bentuk Kamus)", "level": "N5", "notes": ""},
+    {"id": "k3_1460", "kanji": "続ける", "reading": "つづける", "meaning": "melanjutkan", "category": "Kata Kerja (Bentuk Kamus)", "level": "N4", "notes": ""},
+    {"id": "k3_1461", "kanji": "続く", "reading": "つづく", "meaning": "berlanjut", "category": "Kata Kerja (Bentuk Kamus)", "level": "N4", "notes": ""},
+    {"id": "k3_1462", "kanji": "起こす", "reading": "おこす", "meaning": "membangunkan dari tidur / membuat sesuatu terjadi", "category": "Kata Kerja (Bentuk Kamus)", "level": "N4", "notes": ""},
+    {"id": "k3_1463", "kanji": "起きる", "reading": "おきる", "meaning": "bangun / terjadi", "category": "Kata Kerja (Bentuk Kamus)", "level": "N5", "notes": ""},
+    {"id": "k3_1464", "kanji": "足す", "reading": "たす", "meaning": "menambah", "category": "Kata Kerja (Bentuk Kamus)", "level": "N3", "notes": ""},
+    {"id": "k3_1465", "kanji": "閉める", "reading": "しめる", "meaning": "menutup", "category": "Kata Kerja (Bentuk Kamus)", "level": "N5", "notes": ""},
+    {"id": "k3_1466", "kanji": "閉まる", "reading": "しまる", "meaning": "tutup", "category": "Kata Kerja (Bentuk Kamus)", "level": "N5", "notes": ""},
+    {"id": "k3_1467", "kanji": "開ける", "reading": "あける", "meaning": "membuka", "category": "Kata Kerja (Bentuk Kamus)", "level": "N5", "notes": ""},
+    {"id": "k3_1468", "kanji": "間違える", "reading": "まちがえる", "meaning": "membuat kesalahan", "category": "Kata Kerja (Bentuk Kamus)", "level": "N4", "notes": ""},
+    {"id": "k3_1469", "kanji": "間違う", "reading": "まちがう", "meaning": "salah", "category": "Kata Kerja (Bentuk Kamus)", "level": "N3", "notes": ""},
+    {"id": "k3_1470", "kanji": "育てる", "reading": "そだてる", "meaning": "merawat dan membesarkan", "category": "Kata Kerja (Bentuk Kamus)", "level": "N4", "notes": ""},
+    {"id": "k3_1471", "kanji": "育つ", "reading": "そだつ", "meaning": "tumbuh besar", "category": "Kata Kerja (Bentuk Kamus)", "level": "N3", "notes": ""},
+    {"id": "k3_1472", "kanji": "鳴らす", "reading": "ならす", "meaning": "membunyikan", "category": "Kata Kerja (Bentuk Kamus)", "level": "N3", "notes": ""},
+    {"id": "k3_1473", "kanji": "鳴る", "reading": "なる", "meaning": "berbunyi", "category": "Kata Kerja (Bentuk Kamus)", "level": "N4", "notes": ""},
+    {"id": "k3_1474", "kanji": "寝かす／寝かせる", "reading": "ねかす／ねかせる", "meaning": "menidurkan", "category": "Kata Kerja (Bentuk Kamus)", "level": "N3", "notes": ""},
+    {"id": "k3_1475", "kanji": "寝る", "reading": "ねる", "meaning": "tidur", "category": "Kata Kerja (Bentuk Kamus)", "level": "N5", "notes": ""},
+    {"id": "k3_1476", "kanji": "戻す", "reading": "もどす", "meaning": "mengembalikan (ke tempat semula)", "category": "Kata Kerja (Bentuk Kamus)", "level": "N3", "notes": ""},
+    {"id": "k3_1477", "kanji": "戻る", "reading": "もどる", "meaning": "kembali (ke tempat semula)", "category": "Kata Kerja (Bentuk Kamus)", "level": "N4", "notes": ""},
+    {"id": "k3_1478", "kanji": "返す", "reading": "かえす", "meaning": "mengembalikan (ke pemilik)", "category": "Kata Kerja (Bentuk Kamus)", "level": "N5", "notes": ""},
+    {"id": "k3_1479", "kanji": "返る", "reading": "かえる", "meaning": "kembali (ke pemilik)", "category": "Kata Kerja (Bentuk Kamus)", "level": "N3", "notes": ""},
+    {"id": "k3_1480", "kanji": "揺らす", "reading": "ゆらす", "meaning": "menggetarkan / menggoyangkan", "category": "Kata Kerja (Bentuk Kamus)", "level": "N3", "notes": ""},
+    {"id": "k3_1481", "kanji": "揺れる", "reading": "ゆれる", "meaning": "bergetar / bergoyang", "category": "Kata Kerja (Bentuk Kamus)", "level": "N4", "notes": ""},
+    {"id": "k3_1482", "kanji": "掛ける", "reading": "かける", "meaning": "menggantung", "category": "Kata Kerja (Bentuk Kamus)", "level": "N5", "notes": ""},
+    {"id": "k3_1483", "kanji": "掛かる", "reading": "かかる", "meaning": "memerlukan (uang / waktu)", "category": "Kata Kerja (Bentuk Kamus)", "level": "N5", "notes": ""},
+    {"id": "k3_1484", "kanji": "過ごす", "reading": "すごす", "meaning": "menghabiskan waktu / melewati waktu", "category": "Kata Kerja (Bentuk Kamus)", "level": "N3", "notes": ""},
+    {"id": "k3_1485", "kanji": "過ぎる", "reading": "すぎる", "meaning": "lewat (waktu / tempat)", "category": "Kata Kerja (Bentuk Kamus)", "level": "N4", "notes": ""},
+    {"id": "k3_1486", "kanji": "する", "reading": "する", "meaning": "melakukan", "category": "Kata Kerja (Bentuk Kamus)", "level": "N5", "notes": ""},
+    {"id": "k3_1487", "kanji": "なる", "reading": "なる", "meaning": "menjadi", "category": "Kata Kerja (Bentuk Kamus)", "level": "N4", "notes": "Kanji: 成ります (jarang dipakai)"},
+    {"id": "k3_1488", "kanji": "やる", "reading": "やる", "meaning": "melakukan / memberikan", "category": "Kata Kerja (Bentuk Kamus)", "level": "N5", "notes": "Arti \"memberikan\" dipakai oleh orang yang posisinya lebih tinggi， contoh: 社長 ke 社員， 大人 ke 子供， 人間 ke 動物 atau 植物"},
+    {"id": "k3_1489", "kanji": "あげる", "reading": "あげる", "meaning": "memberikan", "category": "Kata Kerja (Bentuk Kamus)", "level": "N5", "notes": ""},
+    {"id": "k3_1490", "kanji": "ある", "reading": "ある", "meaning": "ada", "category": "Kata Kerja (Bentuk Kamus)", "level": "N5", "notes": ""},
+    {"id": "k3_1491", "kanji": "もらう", "reading": "もらう", "meaning": "menerima", "category": "Kata Kerja (Bentuk Kamus)", "level": "N4", "notes": ""},
+    {"id": "k3_1492", "kanji": "くれる", "reading": "くれる", "meaning": "diberikan", "category": "Kata Kerja (Bentuk Kamus)", "level": "N4", "notes": "Bisa juga \"memberikan\" tergantung perspektif siapa. Untuk soal latihan， jawabannya \"diberikan\""},
+    {"id": "k3_1493", "kanji": "いじめる", "reading": "いじめる", "meaning": "membully", "category": "Kata Kerja (Bentuk Kamus)", "level": "N3", "notes": ""},
+    {"id": "k3_1494", "kanji": "気が付く", "reading": "きがつく", "meaning": "tersadar akan sesuatu", "category": "Kata Kerja (Bentuk Kamus)", "level": "N3", "notes": ""},
+    {"id": "k3_1495", "kanji": "気を付ける", "reading": "きをつける", "meaning": "berhati-hati", "category": "Kata Kerja (Bentuk Kamus)", "level": "N4", "notes": ""},
     {"id": "k3_1496", "kanji": "世話をする", "reading": "せわをする", "meaning": "merawat / menjaga", "category": "Kata Kerja (Bentuk Kamus)", "level": "N4", "notes": ""},
-    {"id": "k3_1497", "kanji": "似る", "reading": "にます", "meaning": "mirip", "category": "Kata Kerja (Bentuk Kamus)", "level": "N4", "notes": "Lebih sering digunakan dalam bentuk ている: 似ている， 似ていない"},
-    {"id": "k3_1498", "kanji": "光る", "reading": "ひかります", "meaning": "bersinar", "category": "Kata Kerja (Bentuk Kamus)", "level": "N4", "notes": ""},
-    {"id": "k3_1499", "kanji": "出来る", "reading": "できます", "meaning": "bisa / telah dibangun", "category": "Kata Kerja (Bentuk Kamus)", "level": "N4", "notes": "Bisa juga berarti \"akan dibangun/akan jadi\". Contoh: 駅の近くにスーパーができるらしい (katanya di dekat stasiun akan dibangun supermarket)"},
-    {"id": "k3_1500", "kanji": "別れる", "reading": "わかれます", "meaning": "berpisah", "category": "Kata Kerja (Bentuk Kamus)", "level": "N4", "notes": ""},
-    {"id": "k3_1501", "kanji": "考える", "reading": "かんがえます", "meaning": "berpikir / memikirkan", "category": "Kata Kerja (Bentuk Kamus)", "level": "N4", "notes": ""},
-    {"id": "k3_1502", "kanji": "思う", "reading": "おもいます", "meaning": "berpikir / berpendapat", "category": "Kata Kerja (Bentuk Kamus)", "level": "N4", "notes": ""},
-    {"id": "k3_1503", "kanji": "思い出す", "reading": "おもいだします", "meaning": "mengingat kembali", "category": "Kata Kerja (Bentuk Kamus)", "level": "N4", "notes": ""},
-    {"id": "k3_1504", "kanji": "勝つ", "reading": "かちます", "meaning": "menang", "category": "Kata Kerja (Bentuk Kamus)", "level": "N4", "notes": ""},
-    {"id": "k3_1505", "kanji": "勤める", "reading": "つとめます", "meaning": "bekerja di", "category": "Kata Kerja (Bentuk Kamus)", "level": "N3", "notes": "Digunakan bersama partikel に"},
-    {"id": "k3_1506", "kanji": "泊まる", "reading": "とまります", "meaning": "menginap", "category": "Kata Kerja (Bentuk Kamus)", "level": "N4", "notes": "Digunakan bersama partikel に"},
+    {"id": "k3_1497", "kanji": "似る", "reading": "にる", "meaning": "mirip", "category": "Kata Kerja (Bentuk Kamus)", "level": "N4", "notes": "Lebih sering digunakan dalam bentuk ている: 似ている， 似ていない"},
+    {"id": "k3_1498", "kanji": "光る", "reading": "ひかる", "meaning": "bersinar", "category": "Kata Kerja (Bentuk Kamus)", "level": "N4", "notes": ""},
+    {"id": "k3_1499", "kanji": "出来る", "reading": "でくる", "meaning": "bisa / telah dibangun", "category": "Kata Kerja (Bentuk Kamus)", "level": "N4", "notes": "Bisa juga berarti \"akan dibangun/akan jadi\". Contoh: 駅の近くにスーパーができるらしい (katanya di dekat stasiun akan dibangun supermarket)"},
+    {"id": "k3_1500", "kanji": "別れる", "reading": "わかれる", "meaning": "berpisah", "category": "Kata Kerja (Bentuk Kamus)", "level": "N4", "notes": ""},
+    {"id": "k3_1501", "kanji": "考える", "reading": "かんがえる", "meaning": "berpikir / memikirkan", "category": "Kata Kerja (Bentuk Kamus)", "level": "N4", "notes": ""},
+    {"id": "k3_1502", "kanji": "思う", "reading": "おもう", "meaning": "berpikir / berpendapat", "category": "Kata Kerja (Bentuk Kamus)", "level": "N4", "notes": ""},
+    {"id": "k3_1503", "kanji": "思い出す", "reading": "おもいだす", "meaning": "mengingat kembali", "category": "Kata Kerja (Bentuk Kamus)", "level": "N4", "notes": ""},
+    {"id": "k3_1504", "kanji": "勝つ", "reading": "かつ", "meaning": "menang", "category": "Kata Kerja (Bentuk Kamus)", "level": "N4", "notes": ""},
+    {"id": "k3_1505", "kanji": "勤める", "reading": "つとめる", "meaning": "bekerja di", "category": "Kata Kerja (Bentuk Kamus)", "level": "N3", "notes": "Digunakan bersama partikel に"},
+    {"id": "k3_1506", "kanji": "泊まる", "reading": "とまる", "meaning": "menginap", "category": "Kata Kerja (Bentuk Kamus)", "level": "N4", "notes": "Digunakan bersama partikel に"},
     {"id": "k3_1507", "kanji": "包む", "reading": "つつむ", "meaning": "membungkus", "category": "Kata Kerja (Bentuk Kamus)", "level": "N3", "notes": ""},
-    {"id": "k3_1508", "kanji": "取り替える", "reading": "とりかえます", "meaning": "mengganti dengan yang baru", "category": "Kata Kerja (Bentuk Kamus)", "level": "N4", "notes": ""},
-    {"id": "k3_1509", "kanji": "受ける", "reading": "うけます", "meaning": "menerima", "category": "Kata Kerja (Bentuk Kamus)", "level": "N4", "notes": "Untuk 授業を受ける (menerima pembelajaran) dan 試験を受ける (mengikuti ujian). Untuk \"menerima barang\" umumnya pakai 受け取る（うけとる）: 荷物を受け取る"},
-    {"id": "k3_1510", "kanji": "負ける", "reading": "まけます", "meaning": "kalah", "category": "Kata Kerja (Bentuk Kamus)", "level": "N4", "notes": ""},
-    {"id": "k3_1511", "kanji": "合う", "reading": "あいます", "meaning": "cocok", "category": "Kata Kerja (Bentuk Kamus)", "level": "N4", "notes": ""},
-    {"id": "k3_1512", "kanji": "吹く", "reading": "ふきます", "meaning": "meniup", "category": "Kata Kerja (Bentuk Kamus)", "level": "N5", "notes": ""},
-    {"id": "k3_1513", "kanji": "呼ぶ", "reading": "よびます", "meaning": "memanggil", "category": "Kata Kerja (Bentuk Kamus)", "level": "N5", "notes": ""},
-    {"id": "k3_1514", "kanji": "噛む", "reading": "かみます", "meaning": "menggigit", "category": "Kata Kerja (Bentuk Kamus)", "level": "N3", "notes": ""},
-    {"id": "k3_1515", "kanji": "塗る", "reading": "ぬります", "meaning": "mengecat / mewarnai", "category": "Kata Kerja (Bentuk Kamus)", "level": "N4", "notes": ""},
-    {"id": "k3_1516", "kanji": "痩せる", "reading": "やせます", "meaning": "menjadi kurus", "category": "Kata Kerja (Bentuk Kamus)", "level": "N4", "notes": ""},
-    {"id": "k3_1517", "kanji": "太る", "reading": "ふとります", "meaning": "menjadi gemuk", "category": "Kata Kerja (Bentuk Kamus)", "level": "N4", "notes": ""},
-    {"id": "k3_1518", "kanji": "安心する", "reading": "あんしんします", "meaning": "lega / tidak khawatir", "category": "Kata Kerja (Bentuk Kamus)", "level": "N4", "notes": ""},
-    {"id": "k3_1519", "kanji": "心配する", "reading": "しんぱいします", "meaning": "khawatir", "category": "Kata Kerja (Bentuk Kamus)", "level": "N4", "notes": ""},
-    {"id": "k3_1520", "kanji": "心配をかける", "reading": "しんぱいをかけます", "meaning": "membuat khawatir", "category": "Kata Kerja (Bentuk Kamus)", "level": "N3", "notes": ""},
-    {"id": "k3_1521", "kanji": "寄る", "reading": "よります", "meaning": "mampir", "category": "Kata Kerja (Bentuk Kamus)", "level": "N4", "notes": ""},
-    {"id": "k3_1522", "kanji": "尋ねる", "reading": "たずねます", "meaning": "bertanya", "category": "Kata Kerja (Bentuk Kamus)", "level": "N4", "notes": ""},
-    {"id": "k3_1523", "kanji": "訪ねる", "reading": "たずねます", "meaning": "mengunjungi", "category": "Kata Kerja (Bentuk Kamus)", "level": "N4", "notes": ""},
-    {"id": "k3_1524", "kanji": "差す", "reading": "さします", "meaning": "membuka payung", "category": "Kata Kerja (Bentuk Kamus)", "level": "N5", "notes": ""},
-    {"id": "k3_1525", "kanji": "押す", "reading": "おします", "meaning": "menekan / mendorong", "category": "Kata Kerja (Bentuk Kamus)", "level": "N5", "notes": ""},
-    {"id": "k3_1526", "kanji": "引く", "reading": "ひきます", "meaning": "menarik", "category": "Kata Kerja (Bentuk Kamus)", "level": "N5", "notes": ""},
-    {"id": "k3_1527", "kanji": "引っ越す", "reading": "ひっこします", "meaning": "pindah rumah", "category": "Kata Kerja (Bentuk Kamus)", "level": "N4", "notes": ""},
-    {"id": "k3_1528", "kanji": "役に立つ", "reading": "やくにたちます", "meaning": "berguna", "category": "Kata Kerja (Bentuk Kamus)", "level": "N4", "notes": ""},
-    {"id": "k3_1529", "kanji": "急ぐ", "reading": "いそぎます", "meaning": "buru-buru / bergegas", "category": "Kata Kerja (Bentuk Kamus)", "level": "N4", "notes": ""},
-    {"id": "k3_1530", "kanji": "慣れる", "reading": "なれます", "meaning": "terbiasa", "category": "Kata Kerja (Bentuk Kamus)", "level": "N4", "notes": ""},
-    {"id": "k3_1531", "kanji": "手伝う", "reading": "てつだいます", "meaning": "membantu", "category": "Kata Kerja (Bentuk Kamus)", "level": "N4", "notes": ""},
-    {"id": "k3_1532", "kanji": "打つ", "reading": "うちます", "meaning": "mengetik / memukul", "category": "Kata Kerja (Bentuk Kamus)", "level": "N3", "notes": "打つ biasanya memukul dengan tongkat"},
-    {"id": "k3_1533", "kanji": "払う", "reading": "はらいます", "meaning": "membayar", "category": "Kata Kerja (Bentuk Kamus)", "level": "N4", "notes": ""},
-    {"id": "k3_1534", "kanji": "投げる", "reading": "なげます", "meaning": "melempar", "category": "Kata Kerja (Bentuk Kamus)", "level": "N4", "notes": ""},
-    {"id": "k3_1535", "kanji": "拾う", "reading": "ひろいます", "meaning": "memungut", "category": "Kata Kerja (Bentuk Kamus)", "level": "N4", "notes": ""},
-    {"id": "k3_1536", "kanji": "探す／捜す", "reading": "さがします", "meaning": "mencari", "category": "Kata Kerja (Bentuk Kamus)", "level": "N4", "notes": ""},
-    {"id": "k3_1537", "kanji": "晴れる", "reading": "はれます", "meaning": "cerah", "category": "Kata Kerja (Bentuk Kamus)", "level": "N5", "notes": ""},
-    {"id": "k3_1538", "kanji": "曇る", "reading": "くもります", "meaning": "berawan", "category": "Kata Kerja (Bentuk Kamus)", "level": "N5", "notes": ""},
-    {"id": "k3_1539", "kanji": "暮れる", "reading": "くれます", "meaning": "terbenam / akhir / selesai", "category": "Kata Kerja (Bentuk Kamus)", "level": "N3", "notes": "Contoh: 日が暮れる (matahari terbenam， hari menjadi gelap)"},
-    {"id": "k3_1540", "kanji": "曲がる", "reading": "まがります", "meaning": "belok", "category": "Kata Kerja (Bentuk Kamus)", "level": "N5", "notes": ""},
-    {"id": "k3_1541", "kanji": "植える", "reading": "うえます", "meaning": "menanam", "category": "Kata Kerja (Bentuk Kamus)", "level": "N4", "notes": "Kanji ini dipakai pada kanji 植物（しょくぶつ）tanaman， tumbuhan"},
-    {"id": "k3_1542", "kanji": "登る", "reading": "のぼります", "meaning": "mendaki", "category": "Kata Kerja (Bentuk Kamus)", "level": "N5", "notes": "Bisa menggunakan partikel に ataupun を"},
-    {"id": "k3_1543", "kanji": "比べる", "reading": "くらべます", "meaning": "membandingkan", "category": "Kata Kerja (Bentuk Kamus)", "level": "N4", "notes": ""},
-    {"id": "k3_1544", "kanji": "叱る", "reading": "しかります", "meaning": "memarahi (dengan cara menegur/menceramahi)", "category": "Kata Kerja (Bentuk Kamus)", "level": "N4", "notes": "Berbeda dengan 怒ります yang berfokus pada perasaan marah"},
-    {"id": "k3_1545", "kanji": "楽しむ", "reading": "たのしみます", "meaning": "menikmati", "category": "Kata Kerja (Bentuk Kamus)", "level": "N3", "notes": "楽しい (menyenangkan)， 楽しみ (kesenangan， sesuatu yang dinanti)， 楽しみにしている (menunggu-nunggu sesuatu dengan senang hati)"},
-    {"id": "k3_1546", "kanji": "喜ぶ", "reading": "よろこびます", "meaning": "senang / bahagia", "category": "Kata Kerja (Bentuk Kamus)", "level": "N4", "notes": ""},
-    {"id": "k3_1547", "kanji": "笑う", "reading": "わらいます", "meaning": "tertawa", "category": "Kata Kerja (Bentuk Kamus)", "level": "N4", "notes": ""},
-    {"id": "k3_1548", "kanji": "泣く", "reading": "なきます", "meaning": "menangis", "category": "Kata Kerja (Bentuk Kamus)", "level": "N4", "notes": ""},
-    {"id": "k3_1549", "kanji": "洗う", "reading": "あらいます", "meaning": "mencuci", "category": "Kata Kerja (Bentuk Kamus)", "level": "N5", "notes": ""},
-    {"id": "k3_1550", "kanji": "渇く", "reading": "かわきます", "meaning": "mengering / menjadi kering", "category": "Kata Kerja (Bentuk Kamus)", "level": "N3", "notes": "Umumnya untuk tenggorokan: 喉が渇く（のどがかわく）haus"},
-    {"id": "k3_1551", "kanji": "済む", "reading": "すみます", "meaning": "selesai", "category": "Kata Kerja (Bentuk Kamus)", "level": "N3", "notes": "Sering dipakai dalam bentuk kausatif 済ませる（すませる）menyelesaikan"},
-    {"id": "k3_1552", "kanji": "測る／量る／計る", "reading": "はかります", "meaning": "mengukur", "category": "Kata Kerja (Bentuk Kamus)", "level": "N3", "notes": "Tiap kanji dipakai untuk mengukur hal yang berbeda， tapi belum penting dipelajari sekarang"},
-    {"id": "k3_1553", "kanji": "滑る", "reading": "すべります", "meaning": "licin / tergelincir", "category": "Kata Kerja (Bentuk Kamus)", "level": "N4", "notes": ""},
-    {"id": "k3_1554", "kanji": "生きる", "reading": "いきます", "meaning": "hidup", "category": "Kata Kerja (Bentuk Kamus)", "level": "N4", "notes": ""},
-    {"id": "k3_1555", "kanji": "盗む", "reading": "ぬすみます", "meaning": "mencuri", "category": "Kata Kerja (Bentuk Kamus)", "level": "N4", "notes": ""},
-    {"id": "k3_1556", "kanji": "眠る", "reading": "ねむります", "meaning": "tidur", "category": "Kata Kerja (Bentuk Kamus)", "level": "N4", "notes": ""},
-    {"id": "k3_1557", "kanji": "着く", "reading": "つきます", "meaning": "sampai", "category": "Kata Kerja (Bentuk Kamus)", "level": "N5", "notes": ""},
-    {"id": "k3_1558", "kanji": "着る", "reading": "きます", "meaning": "memakai (pakaian)", "category": "Kata Kerja (Bentuk Kamus)", "level": "N5", "notes": ""},
-    {"id": "k3_1559", "kanji": "被る", "reading": "かぶります", "meaning": "memakai (kepala)", "category": "Kata Kerja (Bentuk Kamus)", "level": "N4", "notes": ""},
-    {"id": "k3_1560", "kanji": "履く", "reading": "はきます", "meaning": "memakai (celana / sepatu)", "category": "Kata Kerja (Bentuk Kamus)", "level": "N5", "notes": ""},
-    {"id": "k3_1561", "kanji": "脱ぐ", "reading": "ぬぎます", "meaning": "melepas pakaian", "category": "Kata Kerja (Bentuk Kamus)", "level": "N5", "notes": ""},
-    {"id": "k3_1562", "kanji": "知り合う", "reading": "しりあいます", "meaning": "mengenal", "category": "Kata Kerja (Bentuk Kamus)", "level": "N3", "notes": ""},
-    {"id": "k3_1563", "kanji": "磨く", "reading": "みがきます", "meaning": "menggosok", "category": "Kata Kerja (Bentuk Kamus)", "level": "N5", "notes": ""},
-    {"id": "k3_1564", "kanji": "拭く", "reading": "ふきます", "meaning": "mengelap", "category": "Kata Kerja (Bentuk Kamus)", "level": "N3", "notes": ""},
-    {"id": "k3_1565", "kanji": "祈る", "reading": "いのります", "meaning": "berdoa", "category": "Kata Kerja (Bentuk Kamus)", "level": "N3", "notes": ""},
-    {"id": "k3_1566", "kanji": "空く", "reading": "すきます", "meaning": "menjadi lapar / sepi", "category": "Kata Kerja (Bentuk Kamus)", "level": "N4", "notes": "Contoh: お腹が空いた（おなかがすいた）perut lapar. お店が空いている / 電車の中が空いている: toko atau kereta sepi"},
-    {"id": "k3_1567", "kanji": "空く", "reading": "あきます", "meaning": "kosong / tidak ada yang menempati", "category": "Kata Kerja (Bentuk Kamus)", "level": "N4", "notes": "Cara baca berubah sesuai konteks. 席が空いている (kursi kosong)， 予定が空いている (ada waktu luang， per hari)， 時間が空いている (ada sedikit waktu luang， jam tertentu)， 予約が空いている (masih bisa booking)"},
-    {"id": "k3_1568", "kanji": "聞こえる", "reading": "きこえます", "meaning": "bisa terdengar", "category": "Kata Kerja (Bentuk Kamus)", "level": "N4", "notes": ""},
-    {"id": "k3_1569", "kanji": "見える", "reading": "みえます", "meaning": "bisa terlihat", "category": "Kata Kerja (Bentuk Kamus)", "level": "N4", "notes": ""},
-    {"id": "k3_1570", "kanji": "腰を掛ける", "reading": "こしをかけます", "meaning": "duduk", "category": "Kata Kerja (Bentuk Kamus)", "level": "N3", "notes": ""},
-    {"id": "k3_1571", "kanji": "褒める", "reading": "ほめます", "meaning": "memuji", "category": "Kata Kerja (Bentuk Kamus)", "level": "N4", "notes": ""},
-    {"id": "k3_1572", "kanji": "要る", "reading": "いります", "meaning": "memerlukan", "category": "Kata Kerja (Bentuk Kamus)", "level": "N5", "notes": ""},
-    {"id": "k3_1573", "kanji": "触る", "reading": "さわります", "meaning": "menyentuh", "category": "Kata Kerja (Bentuk Kamus)", "level": "N3", "notes": ""},
-    {"id": "k3_1574", "kanji": "調べる", "reading": "しらべます", "meaning": "mencari tahu", "category": "Kata Kerja (Bentuk Kamus)", "level": "N4", "notes": ""},
-    {"id": "k3_1575", "kanji": "謝る", "reading": "あやまります", "meaning": "meminta maaf", "category": "Kata Kerja (Bentuk Kamus)", "level": "N4", "notes": ""},
-    {"id": "k3_1576", "kanji": "貼る", "reading": "はります", "meaning": "menempelkan", "category": "Kata Kerja (Bentuk Kamus)", "level": "N5", "notes": ""},
-    {"id": "k3_1577", "kanji": "踊る", "reading": "おどります", "meaning": "menari", "category": "Kata Kerja (Bentuk Kamus)", "level": "N4", "notes": ""},
-    {"id": "k3_1578", "kanji": "踏む", "reading": "ふみます", "meaning": "menginjak", "category": "Kata Kerja (Bentuk Kamus)", "level": "N4", "notes": ""},
-    {"id": "k3_1579", "kanji": "辞める", "reading": "やめます", "meaning": "berhenti (dari pekerjaan)", "category": "Kata Kerja (Bentuk Kamus)", "level": "N4", "notes": ""},
-    {"id": "k3_1580", "kanji": "止む", "reading": "やみます", "meaning": "berhenti (hujan)", "category": "Kata Kerja (Bentuk Kamus)", "level": "N4", "notes": ""},
-    {"id": "k3_1581", "kanji": "向かう", "reading": "むかいます", "meaning": "menuju / menghadap", "category": "Kata Kerja (Bentuk Kamus)", "level": "N4", "notes": ""},
-    {"id": "k3_1582", "kanji": "逃げる", "reading": "にげます", "meaning": "kabur", "category": "Kata Kerja (Bentuk Kamus)", "level": "N4", "notes": ""},
-    {"id": "k3_1583", "kanji": "通う", "reading": "かよいます", "meaning": "pulang pergi", "category": "Kata Kerja (Bentuk Kamus)", "level": "N4", "notes": ""},
-    {"id": "k3_1584", "kanji": "連れて来る", "reading": "つれてきます", "meaning": "mengajak datang", "category": "Kata Kerja (Bentuk Kamus)", "level": "N4", "notes": ""},
-    {"id": "k3_1585", "kanji": "連れて行く", "reading": "つれていきます", "meaning": "mengajak pergi", "category": "Kata Kerja (Bentuk Kamus)", "level": "N4", "notes": ""},
-    {"id": "k3_1586", "kanji": "連れる", "reading": "つれます", "meaning": "mengajak", "category": "Kata Kerja (Bentuk Kamus)", "level": "N3", "notes": ""},
-    {"id": "k3_1587", "kanji": "遅れる", "reading": "おくれます", "meaning": "terlambat", "category": "Kata Kerja (Bentuk Kamus)", "level": "N4", "notes": ""},
-    {"id": "k3_1588", "kanji": "選ぶ", "reading": "えらびます", "meaning": "memilih", "category": "Kata Kerja (Bentuk Kamus)", "level": "N4", "notes": ""},
-    {"id": "k3_1589", "kanji": "釣る", "reading": "つります", "meaning": "memancing", "category": "Kata Kerja (Bentuk Kamus)", "level": "N4", "notes": ""},
-    {"id": "k3_1590", "kanji": "開く", "reading": "ひらきます", "meaning": "membuka / terbuka", "category": "Kata Kerja (Bentuk Kamus)", "level": "N3", "notes": ""},
-    {"id": "k3_1591", "kanji": "閉じる", "reading": "とじます", "meaning": "menutup / tutup", "category": "Kata Kerja (Bentuk Kamus)", "level": "N3", "notes": ""},
-    {"id": "k3_1592", "kanji": "頑張る", "reading": "がんばります", "meaning": "berusaha", "category": "Kata Kerja (Bentuk Kamus)", "level": "N4", "notes": ""},
-    {"id": "k3_1593", "kanji": "頼む", "reading": "たのみます", "meaning": "meminta tolong", "category": "Kata Kerja (Bentuk Kamus)", "level": "N4", "notes": ""},
-    {"id": "k3_1594", "kanji": "飾る", "reading": "かざります", "meaning": "menghias / memajang", "category": "Kata Kerja (Bentuk Kamus)", "level": "N4", "notes": ""},
+    {"id": "k3_1508", "kanji": "取り替える", "reading": "とりかえる", "meaning": "mengganti dengan yang baru", "category": "Kata Kerja (Bentuk Kamus)", "level": "N4", "notes": ""},
+    {"id": "k3_1509", "kanji": "受ける", "reading": "うける", "meaning": "menerima", "category": "Kata Kerja (Bentuk Kamus)", "level": "N4", "notes": "Untuk 授業を受ける (menerima pembelajaran) dan 試験を受ける (mengikuti ujian). Untuk \"menerima barang\" umumnya pakai 受け取る（うけとる）: 荷物を受け取る"},
+    {"id": "k3_1510", "kanji": "負ける", "reading": "まける", "meaning": "kalah", "category": "Kata Kerja (Bentuk Kamus)", "level": "N4", "notes": ""},
+    {"id": "k3_1511", "kanji": "合う", "reading": "あう", "meaning": "cocok", "category": "Kata Kerja (Bentuk Kamus)", "level": "N4", "notes": ""},
+    {"id": "k3_1512", "kanji": "吹く", "reading": "ふく", "meaning": "meniup", "category": "Kata Kerja (Bentuk Kamus)", "level": "N5", "notes": ""},
+    {"id": "k3_1513", "kanji": "呼ぶ", "reading": "よぶ", "meaning": "memanggil", "category": "Kata Kerja (Bentuk Kamus)", "level": "N5", "notes": ""},
+    {"id": "k3_1514", "kanji": "噛む", "reading": "かむ", "meaning": "menggigit", "category": "Kata Kerja (Bentuk Kamus)", "level": "N3", "notes": ""},
+    {"id": "k3_1515", "kanji": "塗る", "reading": "ぬる", "meaning": "mengecat / mewarnai", "category": "Kata Kerja (Bentuk Kamus)", "level": "N4", "notes": ""},
+    {"id": "k3_1516", "kanji": "痩せる", "reading": "やせる", "meaning": "menjadi kurus", "category": "Kata Kerja (Bentuk Kamus)", "level": "N4", "notes": ""},
+    {"id": "k3_1517", "kanji": "太る", "reading": "ふとる", "meaning": "menjadi gemuk", "category": "Kata Kerja (Bentuk Kamus)", "level": "N4", "notes": ""},
+    {"id": "k3_1518", "kanji": "安心する", "reading": "あんしんする", "meaning": "lega / tidak khawatir", "category": "Kata Kerja (Bentuk Kamus)", "level": "N4", "notes": ""},
+    {"id": "k3_1519", "kanji": "心配する", "reading": "しんぱいする", "meaning": "khawatir", "category": "Kata Kerja (Bentuk Kamus)", "level": "N4", "notes": ""},
+    {"id": "k3_1520", "kanji": "心配をかける", "reading": "しんぱいをかける", "meaning": "membuat khawatir", "category": "Kata Kerja (Bentuk Kamus)", "level": "N3", "notes": ""},
+    {"id": "k3_1521", "kanji": "寄る", "reading": "よる", "meaning": "mampir", "category": "Kata Kerja (Bentuk Kamus)", "level": "N4", "notes": ""},
+    {"id": "k3_1522", "kanji": "尋ねる", "reading": "たずねる", "meaning": "bertanya", "category": "Kata Kerja (Bentuk Kamus)", "level": "N4", "notes": ""},
+    {"id": "k3_1523", "kanji": "訪ねる", "reading": "たずねる", "meaning": "mengunjungi", "category": "Kata Kerja (Bentuk Kamus)", "level": "N4", "notes": ""},
+    {"id": "k3_1524", "kanji": "差す", "reading": "さす", "meaning": "membuka payung", "category": "Kata Kerja (Bentuk Kamus)", "level": "N5", "notes": ""},
+    {"id": "k3_1525", "kanji": "押す", "reading": "おす", "meaning": "menekan / mendorong", "category": "Kata Kerja (Bentuk Kamus)", "level": "N5", "notes": ""},
+    {"id": "k3_1526", "kanji": "引く", "reading": "ひく", "meaning": "menarik", "category": "Kata Kerja (Bentuk Kamus)", "level": "N5", "notes": ""},
+    {"id": "k3_1527", "kanji": "引っ越す", "reading": "ひっこす", "meaning": "pindah rumah", "category": "Kata Kerja (Bentuk Kamus)", "level": "N4", "notes": ""},
+    {"id": "k3_1528", "kanji": "役に立つ", "reading": "やくにたつ", "meaning": "berguna", "category": "Kata Kerja (Bentuk Kamus)", "level": "N4", "notes": ""},
+    {"id": "k3_1529", "kanji": "急ぐ", "reading": "いそぐ", "meaning": "buru-buru / bergegas", "category": "Kata Kerja (Bentuk Kamus)", "level": "N4", "notes": ""},
+    {"id": "k3_1530", "kanji": "慣れる", "reading": "なれる", "meaning": "terbiasa", "category": "Kata Kerja (Bentuk Kamus)", "level": "N4", "notes": ""},
+    {"id": "k3_1531", "kanji": "手伝う", "reading": "てつだう", "meaning": "membantu", "category": "Kata Kerja (Bentuk Kamus)", "level": "N4", "notes": ""},
+    {"id": "k3_1532", "kanji": "打つ", "reading": "うつ", "meaning": "mengetik / memukul", "category": "Kata Kerja (Bentuk Kamus)", "level": "N3", "notes": "打つ biasanya memukul dengan tongkat"},
+    {"id": "k3_1533", "kanji": "払う", "reading": "はらう", "meaning": "membayar", "category": "Kata Kerja (Bentuk Kamus)", "level": "N4", "notes": ""},
+    {"id": "k3_1534", "kanji": "投げる", "reading": "なげる", "meaning": "melempar", "category": "Kata Kerja (Bentuk Kamus)", "level": "N4", "notes": ""},
+    {"id": "k3_1535", "kanji": "拾う", "reading": "ひろう", "meaning": "memungut", "category": "Kata Kerja (Bentuk Kamus)", "level": "N4", "notes": ""},
+    {"id": "k3_1536", "kanji": "探す／捜す", "reading": "さがす", "meaning": "mencari", "category": "Kata Kerja (Bentuk Kamus)", "level": "N4", "notes": ""},
+    {"id": "k3_1537", "kanji": "晴れる", "reading": "はれる", "meaning": "cerah", "category": "Kata Kerja (Bentuk Kamus)", "level": "N5", "notes": ""},
+    {"id": "k3_1538", "kanji": "曇る", "reading": "くもる", "meaning": "berawan", "category": "Kata Kerja (Bentuk Kamus)", "level": "N5", "notes": ""},
+    {"id": "k3_1539", "kanji": "暮れる", "reading": "くれる", "meaning": "terbenam / akhir / selesai", "category": "Kata Kerja (Bentuk Kamus)", "level": "N3", "notes": "Contoh: 日が暮れる (matahari terbenam， hari menjadi gelap)"},
+    {"id": "k3_1540", "kanji": "曲がる", "reading": "まがる", "meaning": "belok", "category": "Kata Kerja (Bentuk Kamus)", "level": "N5", "notes": ""},
+    {"id": "k3_1541", "kanji": "植える", "reading": "うえる", "meaning": "menanam", "category": "Kata Kerja (Bentuk Kamus)", "level": "N4", "notes": "Kanji ini dipakai pada kanji 植物（しょくぶつ）tanaman， tumbuhan"},
+    {"id": "k3_1542", "kanji": "登る", "reading": "のぼる", "meaning": "mendaki", "category": "Kata Kerja (Bentuk Kamus)", "level": "N5", "notes": "Bisa menggunakan partikel に ataupun を"},
+    {"id": "k3_1543", "kanji": "比べる", "reading": "くらべる", "meaning": "membandingkan", "category": "Kata Kerja (Bentuk Kamus)", "level": "N4", "notes": ""},
+    {"id": "k3_1544", "kanji": "叱る", "reading": "しかる", "meaning": "memarahi (dengan cara menegur/menceramahi)", "category": "Kata Kerja (Bentuk Kamus)", "level": "N4", "notes": "Berbeda dengan 怒ります yang berfokus pada perasaan marah"},
+    {"id": "k3_1545", "kanji": "楽しむ", "reading": "たのしむ", "meaning": "menikmati", "category": "Kata Kerja (Bentuk Kamus)", "level": "N3", "notes": "楽しい (menyenangkan)， 楽しみ (kesenangan， sesuatu yang dinanti)， 楽しみにしている (menunggu-nunggu sesuatu dengan senang hati)"},
+    {"id": "k3_1546", "kanji": "喜ぶ", "reading": "よろこぶ", "meaning": "senang / bahagia", "category": "Kata Kerja (Bentuk Kamus)", "level": "N4", "notes": ""},
+    {"id": "k3_1547", "kanji": "笑う", "reading": "わらう", "meaning": "tertawa", "category": "Kata Kerja (Bentuk Kamus)", "level": "N4", "notes": ""},
+    {"id": "k3_1548", "kanji": "泣く", "reading": "なく", "meaning": "menangis", "category": "Kata Kerja (Bentuk Kamus)", "level": "N4", "notes": ""},
+    {"id": "k3_1549", "kanji": "洗う", "reading": "あらう", "meaning": "mencuci", "category": "Kata Kerja (Bentuk Kamus)", "level": "N5", "notes": ""},
+    {"id": "k3_1550", "kanji": "渇く", "reading": "かわく", "meaning": "mengering / menjadi kering", "category": "Kata Kerja (Bentuk Kamus)", "level": "N3", "notes": "Umumnya untuk tenggorokan: 喉が渇く（のどがかわく）haus"},
+    {"id": "k3_1551", "kanji": "済む", "reading": "すむ", "meaning": "selesai", "category": "Kata Kerja (Bentuk Kamus)", "level": "N3", "notes": "Sering dipakai dalam bentuk kausatif 済ませる（すませる）menyelesaikan"},
+    {"id": "k3_1552", "kanji": "測る／量る／計る", "reading": "はかる", "meaning": "mengukur", "category": "Kata Kerja (Bentuk Kamus)", "level": "N3", "notes": "Tiap kanji dipakai untuk mengukur hal yang berbeda， tapi belum penting dipelajari sekarang"},
+    {"id": "k3_1553", "kanji": "滑る", "reading": "すべる", "meaning": "licin / tergelincir", "category": "Kata Kerja (Bentuk Kamus)", "level": "N4", "notes": ""},
+    {"id": "k3_1554", "kanji": "生きる", "reading": "いきる", "meaning": "hidup", "category": "Kata Kerja (Bentuk Kamus)", "level": "N4", "notes": ""},
+    {"id": "k3_1555", "kanji": "盗む", "reading": "ぬすむ", "meaning": "mencuri", "category": "Kata Kerja (Bentuk Kamus)", "level": "N4", "notes": ""},
+    {"id": "k3_1556", "kanji": "眠る", "reading": "ねむる", "meaning": "tidur", "category": "Kata Kerja (Bentuk Kamus)", "level": "N4", "notes": ""},
+    {"id": "k3_1557", "kanji": "着く", "reading": "つく", "meaning": "sampai", "category": "Kata Kerja (Bentuk Kamus)", "level": "N5", "notes": ""},
+    {"id": "k3_1558", "kanji": "着る", "reading": "きる", "meaning": "memakai (pakaian)", "category": "Kata Kerja (Bentuk Kamus)", "level": "N5", "notes": ""},
+    {"id": "k3_1559", "kanji": "被る", "reading": "かぶる", "meaning": "memakai (kepala)", "category": "Kata Kerja (Bentuk Kamus)", "level": "N4", "notes": ""},
+    {"id": "k3_1560", "kanji": "履く", "reading": "はく", "meaning": "memakai (celana / sepatu)", "category": "Kata Kerja (Bentuk Kamus)", "level": "N5", "notes": ""},
+    {"id": "k3_1561", "kanji": "脱ぐ", "reading": "ぬぐ", "meaning": "melepas pakaian", "category": "Kata Kerja (Bentuk Kamus)", "level": "N5", "notes": ""},
+    {"id": "k3_1562", "kanji": "知り合う", "reading": "しりあう", "meaning": "mengenal", "category": "Kata Kerja (Bentuk Kamus)", "level": "N3", "notes": ""},
+    {"id": "k3_1563", "kanji": "磨く", "reading": "みがく", "meaning": "menggosok", "category": "Kata Kerja (Bentuk Kamus)", "level": "N5", "notes": ""},
+    {"id": "k3_1564", "kanji": "拭く", "reading": "ふく", "meaning": "mengelap", "category": "Kata Kerja (Bentuk Kamus)", "level": "N3", "notes": ""},
+    {"id": "k3_1565", "kanji": "祈る", "reading": "いのる", "meaning": "berdoa", "category": "Kata Kerja (Bentuk Kamus)", "level": "N3", "notes": ""},
+    {"id": "k3_1566", "kanji": "空く", "reading": "すく", "meaning": "menjadi lapar / sepi", "category": "Kata Kerja (Bentuk Kamus)", "level": "N4", "notes": "Contoh: お腹が空いた（おなかがすいた）perut lapar. お店が空いている / 電車の中が空いている: toko atau kereta sepi"},
+    {"id": "k3_1567", "kanji": "空く", "reading": "あく", "meaning": "kosong / tidak ada yang menempati", "category": "Kata Kerja (Bentuk Kamus)", "level": "N4", "notes": "Cara baca berubah sesuai konteks. 席が空いている (kursi kosong)， 予定が空いている (ada waktu luang， per hari)， 時間が空いている (ada sedikit waktu luang， jam tertentu)， 予約が空いている (masih bisa booking)"},
+    {"id": "k3_1568", "kanji": "聞こえる", "reading": "きこえる", "meaning": "bisa terdengar", "category": "Kata Kerja (Bentuk Kamus)", "level": "N4", "notes": ""},
+    {"id": "k3_1569", "kanji": "見える", "reading": "みえる", "meaning": "bisa terlihat", "category": "Kata Kerja (Bentuk Kamus)", "level": "N4", "notes": ""},
+    {"id": "k3_1570", "kanji": "腰を掛ける", "reading": "こしをかける", "meaning": "duduk", "category": "Kata Kerja (Bentuk Kamus)", "level": "N3", "notes": ""},
+    {"id": "k3_1571", "kanji": "褒める", "reading": "ほめる", "meaning": "memuji", "category": "Kata Kerja (Bentuk Kamus)", "level": "N4", "notes": ""},
+    {"id": "k3_1572", "kanji": "要る", "reading": "いる", "meaning": "memerlukan", "category": "Kata Kerja (Bentuk Kamus)", "level": "N5", "notes": ""},
+    {"id": "k3_1573", "kanji": "触る", "reading": "さわる", "meaning": "menyentuh", "category": "Kata Kerja (Bentuk Kamus)", "level": "N3", "notes": ""},
+    {"id": "k3_1574", "kanji": "調べる", "reading": "しらべる", "meaning": "mencari tahu", "category": "Kata Kerja (Bentuk Kamus)", "level": "N4", "notes": ""},
+    {"id": "k3_1575", "kanji": "謝る", "reading": "あやまる", "meaning": "meminta maaf", "category": "Kata Kerja (Bentuk Kamus)", "level": "N4", "notes": ""},
+    {"id": "k3_1576", "kanji": "貼る", "reading": "はる", "meaning": "menempelkan", "category": "Kata Kerja (Bentuk Kamus)", "level": "N5", "notes": ""},
+    {"id": "k3_1577", "kanji": "踊る", "reading": "おどる", "meaning": "menari", "category": "Kata Kerja (Bentuk Kamus)", "level": "N4", "notes": ""},
+    {"id": "k3_1578", "kanji": "踏む", "reading": "ふむ", "meaning": "menginjak", "category": "Kata Kerja (Bentuk Kamus)", "level": "N4", "notes": ""},
+    {"id": "k3_1579", "kanji": "辞める", "reading": "やめる", "meaning": "berhenti (dari pekerjaan)", "category": "Kata Kerja (Bentuk Kamus)", "level": "N4", "notes": ""},
+    {"id": "k3_1580", "kanji": "止む", "reading": "やむ", "meaning": "berhenti (hujan)", "category": "Kata Kerja (Bentuk Kamus)", "level": "N4", "notes": ""},
+    {"id": "k3_1581", "kanji": "向かう", "reading": "むかう", "meaning": "menuju / menghadap", "category": "Kata Kerja (Bentuk Kamus)", "level": "N4", "notes": ""},
+    {"id": "k3_1582", "kanji": "逃げる", "reading": "にげる", "meaning": "kabur", "category": "Kata Kerja (Bentuk Kamus)", "level": "N4", "notes": ""},
+    {"id": "k3_1583", "kanji": "通う", "reading": "かよう", "meaning": "pulang pergi", "category": "Kata Kerja (Bentuk Kamus)", "level": "N4", "notes": ""},
+    {"id": "k3_1584", "kanji": "連れて来る", "reading": "つれてくる", "meaning": "mengajak datang", "category": "Kata Kerja (Bentuk Kamus)", "level": "N4", "notes": ""},
+    {"id": "k3_1585", "kanji": "連れて行く", "reading": "つれていく", "meaning": "mengajak pergi", "category": "Kata Kerja (Bentuk Kamus)", "level": "N4", "notes": ""},
+    {"id": "k3_1586", "kanji": "連れる", "reading": "つれる", "meaning": "mengajak", "category": "Kata Kerja (Bentuk Kamus)", "level": "N3", "notes": ""},
+    {"id": "k3_1587", "kanji": "遅れる", "reading": "おくれる", "meaning": "terlambat", "category": "Kata Kerja (Bentuk Kamus)", "level": "N4", "notes": ""},
+    {"id": "k3_1588", "kanji": "選ぶ", "reading": "えらぶ", "meaning": "memilih", "category": "Kata Kerja (Bentuk Kamus)", "level": "N4", "notes": ""},
+    {"id": "k3_1589", "kanji": "釣る", "reading": "つる", "meaning": "memancing", "category": "Kata Kerja (Bentuk Kamus)", "level": "N4", "notes": ""},
+    {"id": "k3_1590", "kanji": "開く", "reading": "ひらく", "meaning": "membuka / terbuka", "category": "Kata Kerja (Bentuk Kamus)", "level": "N3", "notes": ""},
+    {"id": "k3_1591", "kanji": "閉じる", "reading": "とじる", "meaning": "menutup / tutup", "category": "Kata Kerja (Bentuk Kamus)", "level": "N3", "notes": ""},
+    {"id": "k3_1592", "kanji": "頑張る", "reading": "がんばる", "meaning": "berusaha", "category": "Kata Kerja (Bentuk Kamus)", "level": "N4", "notes": ""},
+    {"id": "k3_1593", "kanji": "頼む", "reading": "たのむ", "meaning": "meminta tolong", "category": "Kata Kerja (Bentuk Kamus)", "level": "N4", "notes": ""},
+    {"id": "k3_1594", "kanji": "飾る", "reading": "かざる", "meaning": "menghias / memajang", "category": "Kata Kerja (Bentuk Kamus)", "level": "N4", "notes": ""},
     {"id": "k3_1595", "kanji": "鳴く", "reading": "なく", "meaning": "bersuara (binatang)", "category": "Kata Kerja (Bentuk Kamus)", "level": "N4", "notes": ""},
     {"id": "k3_1596", "kanji": "冷凍する", "reading": "れいとうする", "meaning": "membekukan", "category": "Kata Kerja", "level": "N4", "notes": ""},
     {"id": "k3_1597", "kanji": "残る", "reading": "のこる", "meaning": "tersisa", "category": "Kata Kerja", "level": "N4", "notes": ""},
@@ -3648,12 +3705,22 @@
     });
   }
 
+  // Data lama di browser: bacaan bentuk kamus yang masih ます disamakan dengan daftar bawaan
+  function perbaikiBentuk(words) {
+    const bawaan = new Map(DEFAULT_WORDS.map(w => [w.id, w]));
+    (words || []).forEach(w => {
+      const d = bawaan.get(w.id);
+      if (d && d.kanji === w.kanji && /ます$/.test(w.reading) && !/ます$/.test(d.reading)) w.reading = d.reading;
+    });
+  }
+
   function loadState() {
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
       if (!raw) return createDefaultState();
       const parsed = gantiNamaTema(JSON.parse(raw));
       const base = createDefaultState();
+      perbaikiBentuk(parsed.words);
       if (parsed.wordSet !== WORDSET) {
         try { localStorage.setItem(STORAGE_KEY + '_sebelum_ganti', raw); } catch (e) {}
         gantiDaftarKata(parsed);
@@ -3761,6 +3828,23 @@
     if (st === 'weak') return '<span class="pill pill-danger">💪 Lemah</span>';
     return '<span class="pill">🌱 Baru</span>';
   }
+  function perbaruiJam() {
+    const jam = zona => new Intl.DateTimeFormat('en-GB', { timeZone: zona, hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).format(new Date());
+    const wib = jam('Asia/Jakarta');
+    $('jamId').textContent = wib;
+    $('jamJp').textContent = jam('Asia/Tokyo');
+    // Sapaan sekali per malam, pukul 22.00 sampai 04.00 WIB
+    const h = Number(wib.slice(0, 2));
+    if (h < 22 && h >= 4) return;
+    const malam = new Date(Date.now() + 3 * 3600000).toISOString().slice(0, 10);
+    try {
+      if (localStorage.getItem('sapaanMalam') === malam) return;
+      localStorage.setItem('sapaanMalam', malam);
+    } catch (e) {}
+    toast('🌙 Ini dia jagoan kita yang malem-malem masih mau revieww!!! お前は最強ですね 💪', 7000);
+  }
+  setTimeout(() => { perbaruiJam(); setInterval(perbaruiJam, 10000); }, 300);
+
   function toast(msg, ms = 2600) {
     const el = $('toast');
     el.textContent = msg;
@@ -3870,7 +3954,7 @@
     document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
     window.scrollTo({ top: 0, behavior: 'instant' });
     if (tab === 'beranda') renderHome();
-    if (tab === 'kuis') { refreshCategoryChips(); updateAvailablePool(); }
+    if (tab === 'kuis') { refreshCategoryChips(); updateAvailablePool(); renderBelajar(); }
     if (tab === 'set') { renderSchedule(); renderWordTable(); }
     if (tab === 'statistik') renderStats();
   }
@@ -3998,7 +4082,6 @@
     renderNotif();
     const today = new Date();
     const todayKey = localDateKey(today);
-    $('studyWindowChip').textContent = state.settings.studyWindow || '09:00–15:00';
     $('todayDateText').textContent = `${DAY_NAMES[today.getDay()]}, ${today.getDate()} ${MONTH_NAMES[today.getMonth()]} ${today.getFullYear()}`;
 
     const todayRec = state.daily[todayKey] || { activeSec: 0, answered: 0, words: [] };
@@ -4015,7 +4098,7 @@
     $('almostText').textContent = `✍️ Latihan hari ini: ${(todayRec.words || []).length} kata` +
       (almost.length ? (readyNow ? ` · 📖 ${readyNow} kata tinggal 1 Fast lagi` : ` · 📖 ${almost.length} kata lanjut besok`) : '');
 
-    $('streakBadge').textContent = `🔥 Streak: ${getStreakDays()} hari`;
+    $('streakNum').textContent = getStreakDays();
 
     // Mastery counts
     let mCount = 0, lCount = 0, wCount = 0;
@@ -4036,9 +4119,11 @@
 
     const todaySched = state.schedule.find(s => s.day === today.getDay());
     if (todaySched) {
-      $('todayScheduleHint').textContent = `Jadwal ${todaySched.label}: ${todaySched.category} · ${todaySched.mode === 'typing' ? 'Ketik Hiragana' : 'Pilihan Ganda'} · ${todaySched.count} kata (jendela ${state.settings.studyWindow}).`;
+      $('todayScheduleHint').innerHTML = [`Jadwal ${todaySched.label}: ${todaySched.category}`, todaySched.mode === 'typing' ? 'Ketik Hiragana' : 'Pilihan Ganda', `${todaySched.count} kata`, `Jendela ${state.settings.studyWindow}`]
+        .map(t => `<span style="white-space:nowrap">${esc(t)}</span>`).join(' · ');
     }
 
+    renderBelajar();
     renderHeatmap();
     renderDayDetail(selectedDateKey);
     renderSessionTable('recentSessionsWrap', state.sessions.filter(s => s.total > 5).slice(0, 6));
@@ -4321,16 +4406,134 @@
     launchQuiz({ mode: 'mc', category: 'Semua', status: 'weak', count: Math.max(7, Math.ceil(weakCount / 7) * 7) });
   });
 
+  // ================= MODE BELAJAR (menghafal) =================
+  // state.belajar = { on, kenal: { id: { d: tanggal ditemui, r: tanggal direview } }, batch: { date, ids } }
+  const BATAS_BELAJAR = 35;
+  const belajarAktif = () => !!(state.belajar && state.belajar.on);
+  function mingguTerakhir() {
+    const d = new Date();
+    d.setDate(d.getDate() - d.getDay()); // hari Minggu terakhir (hari ini kalau Minggu)
+    return localDateKey(d);
+  }
+  // Status review dan jatah kata baru hari ini
+  function statusBelajar() {
+    const b = state.belajar, hari = localDateKey(), minggu = mingguTerakhir(), isMinggu = hari === minggu;
+    const ada = new Set(state.words.map(w => w.id));
+    const lama = Object.entries(b.kenal).filter(([id, k]) => ada.has(id) && k.d < minggu && (!k.r || k.r >= minggu));
+    const sisa = lama.filter(([, k]) => !k.r).map(([id]) => id);
+    let jatah = sisa.length, sesi = 0;
+    if (isMinggu) {
+      const jam = new Date().getHours();
+      sesi = jam < 5 ? 0 : jam < 11 ? 1 : jam < 18 ? 2 : 3;
+      jatah = Math.max(0, Math.ceil(lama.length * sesi / 3) - (lama.length - sisa.length));
+    }
+    const bolehBaru = !sisa.length && !(isMinggu && lama.length);
+    if (bolehBaru && (!b.batch || b.batch.date !== hari)) {
+      // kata yang belum ditemui, urut dari daftar kotoba; yang kemarin belum selesai otomatis ikut
+      b.batch = { date: hari, ids: state.words.filter(w => !b.kenal[w.id]).slice(0, BATAS_BELAJAR).map(w => w.id) };
+      saveState();
+    }
+    const ids = bolehBaru ? b.batch.ids.filter(id => ada.has(id)) : [];
+    return { isMinggu, sesi, total: lama.length, sisa, jatah, bolehBaru, ids, selesai: ids.filter(id => b.kenal[id]).length };
+  }
+  function teksBelajar(st) {
+    if (st.sisa.length) {
+      const sudah = `${st.total - st.sisa.length}/${st.total} kata sudah direview`;
+      if (!st.isMinggu) return `🔒 Review minggu lalu belum selesai (${sudah}). Kata baru terbuka setelah selesai.`;
+      if (st.jatah) return `🔁 Review Minggu: ${st.jatah} kata untuk sesi ini (${sudah}).`;
+      return `⏳ ${sudah}. ${['Sesi pagi mulai 05.00', 'Sesi siang mulai 11.00', 'Sesi malam mulai 18.00'][st.sesi]}.`;
+    }
+    if (!st.bolehBaru) return '🎉 Review minggu ini selesai. Kata baru lanjut hari Senin.';
+    if (!st.ids.length) return '🏆 Semua kata di daftar sudah ditemui!';
+    return `📘 Kata hari ini: ${st.selesai}/${st.ids.length} sudah ditemui. Boleh diulang sepuasnya.`;
+  }
+  // Semua kuis di Mode Belajar lewat sini: review dulu, kalau tidak ada baru 35 kata hari ini
+  function susunBelajar(opts) {
+    const b = state.belajar, st = statusBelajar();
+    const byId = new Map(state.words.map(w => [w.id, w]));
+    const minta = opts.count === 'all' ? BATAS_BELAJAR : Math.min(BATAS_BELAJAR, Number(opts.count) || 7);
+    if (opts.retry && opts.customWords && opts.customWords.every(w => b.kenal[w.id])) return { kata: shuffle(opts.customWords), label: 'Mode Belajar · Ulangi' };
+    if (st.sisa.length) {
+      if (!st.jatah) { toast(teksBelajar(st), 4000); return null; }
+      return { kata: shuffle(st.sisa).slice(0, Math.min(st.jatah, BATAS_BELAJAR)).map(id => byId.get(id)), label: 'Review Mingguan', review: true };
+    }
+    if (!st.ids.length) { toast(teksBelajar(st), 4000); return null; }
+    const baru = st.ids.filter(id => !b.kenal[id]);
+    const ulang = shuffle(st.ids.filter(id => b.kenal[id]));
+    return { kata: [...baru, ...ulang].slice(0, minta).map(id => byId.get(id)), label: 'Mode Belajar' };
+  }
+  function catatBelajar(id) {
+    if (!belajarAktif()) return;
+    const k = state.belajar.kenal[id];
+    if (!k) state.belajar.kenal[id] = { d: localDateKey(), r: null };
+    else if (!k.r && k.d < mingguTerakhir()) k.r = localDateKey();
+  }
+  function renderBelajar() {
+    const on = belajarAktif();
+    document.body.classList.toggle('mode-belajar', on);
+    $('belajarToggle').checked = on;
+    $('belajarPulihkan').hidden = !state.cadangan;
+    const st = on ? statusBelajar() : null;
+    $('belajarStatus').textContent = on ? teksBelajar(st) : 'Mati: bebas belajar apa saja.';
+    $('belajarNote').textContent = on ? `📘 Mode Belajar aktif. ${teksBelajar(st)}` : '';
+    $('quickStart7').textContent = !on ? '🚀 Mulai Sesi 7 Kata' : st.sisa.length ? '🔁 Mulai Review' : '📘 Belajar 7 Kata';
+    if (!on) return;
+    $('dailyProgressLabel').textContent = st.sisa.length || !st.bolehBaru
+      ? `🔁 Review: ${st.total - st.sisa.length} / ${st.total} kata` : `📘 ${st.selesai} / ${st.ids.length} kata baru hari ini`;
+    const bagi = st.sisa.length || !st.bolehBaru ? [st.total - st.sisa.length, st.total] : [st.selesai, st.ids.length];
+    $('dailyProgressBar').style.width = `${bagi[1] ? Math.round(bagi[0] / bagi[1] * 100) : 100}%`;
+    $('todayScheduleHint').textContent = teksBelajar(st);
+  }
+  function nyalakanBelajar() {
+    const lama = { dailyTarget: state.settings.dailyTarget, studyWindow: state.settings.studyWindow, weeklyMasterGoal: state.settings.weeklyMasterGoal };
+    // cadangan progres lama; cadangan yang sudah ada tidak ditimpa
+    const cadangan = { ...state.progress, ...(state.cadangan || {}) };
+    if (Object.keys(cadangan).length) state.cadangan = cadangan;
+    state.progress = {};
+    state.belajar = { on: true, kenal: {}, batch: null, setelanLama: lama };
+    Object.assign(state.settings, { dailyTarget: BATAS_BELAJAR, studyWindow: '09:00–15:00', weeklyMasterGoal: BATAS_BELAJAR * 6 });
+    saveState(); refreshAll();
+    toast('📘 Mode Belajar aktif. Mulai dari kata pertama, semangat!', 4000);
+  }
+  function matikanBelajar() {
+    Object.assign(state.settings, state.belajar.setelanLama || {});
+    state.belajar.on = false;
+    saveState(); refreshAll();
+  }
+  $('belajarToggle').addEventListener('change', e => {
+    const mau = e.target.checked;
+    e.target.checked = belajarAktif(); // baru berubah setelah dikonfirmasi
+    if (quiz.active) { toast('Selesaikan atau keluar dari kuis dulu.'); return; }
+    if (!mau) { matikanBelajar(); toast('Mode Belajar dimatikan.'); return; }
+    showConfirm('Nyalakan Mode Belajar?', 'Ini mode menghafal dari nol: 35 kata baru per hari sesuai urutan daftar, hari Minggu khusus review, dan target serta jam belajar dikunci.', () => {
+      setTimeout(() => showConfirm('⚠️ Progres kata akan direset', 'Status semua kata kembali ke 0. Heatmap dan riwayat tetap ada, dan progres lama dicadangkan supaya bisa dipulihkan.', nyalakanBelajar), 0);
+    });
+  });
+  $('belajarPulihkan').addEventListener('click', () => {
+    if (quiz.active) { toast('Selesaikan atau keluar dari kuis dulu.'); return; }
+    showConfirm('Pulihkan Progres Lama?', 'Status kata sebelum Mode Belajar dikembalikan, dan Mode Belajar dimatikan.', () => {
+      const lama = state.cadangan || {};
+      delete state.cadangan;
+      if (belajarAktif()) matikanBelajar();
+      Object.assign(state.progress, lama);
+      saveState(); refreshAll();
+      toast('Progres lama dipulihkan.');
+    });
+  });
+
   // ================= QUIZ CONFIG & RUNNER =================
   const quizCfg = { mode: 'mc', category: 'Semua', size: '7' };
 
   function refreshCategoryChips() {
     const cats = ['Semua', ...allCategories()];
-    if (!cats.includes(quizCfg.category)) quizCfg.category = 'Semua';
+    if (quizCfg.category !== 'Semua') {
+      const sisa = [].concat(quizCfg.category).filter(c => c !== 'Semua' && cats.includes(c));
+      quizCfg.category = sisa.length ? sisa : 'Semua';
+    }
     const box = $('categoryChips');
     const posisi = box.scrollTop;
     box.innerHTML = cats.map(c => {
-      const aktif = c === quizCfg.category;
+      const aktif = [].concat(quizCfg.category).includes(c);
       const jumlah = c === 'Semua' ? state.words.length : state.words.filter(w => w.category === c).length;
       return `<button type="button" class="tema-item${aktif ? ' active' : ''}" data-cat="${esc(c)}" aria-pressed="${aktif}">
         ${c === 'Semua' ? '<strong>Semua</strong>' : `<span ${pillTema(c)}>${esc(c)}</span>`}
@@ -4339,7 +4542,10 @@
     box.scrollTop = posisi;
     box.querySelectorAll('.tema-item').forEach(btn => {
       btn.addEventListener('click', () => {
-        quizCfg.category = btn.dataset.cat;
+        const c = btn.dataset.cat;
+        const pilih = [].concat(quizCfg.category).filter(x => x !== 'Semua');
+        const baru = pilih.includes(c) ? pilih.filter(x => x !== c) : [...pilih, c];
+        quizCfg.category = c === 'Semua' || !baru.length ? 'Semua' : baru;
         refreshCategoryChips();
         updateAvailablePool();
       });
@@ -4357,7 +4563,7 @@
   }
 
   function getFilteredPool(category, statusFilter) {
-    let pool = state.words.filter(w => category === 'Semua' || w.category === category);
+    let pool = state.words.filter(w => [].concat(category).some(c => c === 'Semua' || c === w.category));
     if (statusFilter === 'smart') pool = pool.filter(w => getWordProg(w.id).status !== 'mastered' || isDue(getWordProg(w.id)));
     else if (statusFilter === 'unmastered') pool = pool.filter(w => getWordProg(w.id).status !== 'mastered');
     else if (statusFilter === 'weak') pool = pool.filter(w => getWordProg(w.id).status === 'weak');
@@ -4372,10 +4578,13 @@
   const isReadingQuiz = mode => mode === 'mc' && $('cfgDirection').value === 'ja_kana';
 
   // Pengecoh yang mirip: utamakan akhiran sama dan panjang berdekatan
+  // Bentuk kata: 'masu', 'kamus' (kata kerja bentuk kamus), atau 'lain'
+  const bentukKata = w => /ます$/.test(w.kanji) ? 'masu' : /Kata Kerja/.test(w.category || '') ? 'kamus' : 'lain';
+
   function readingDistractors(w) {
     const suffix = (a, b) => { let n = 0; while (n < a.length && n < b.length && a[a.length - 1 - n] === b[b.length - 1 - n]) n++; return n; };
     const used = new Set([normalizeKana(w.reading)]);
-    return state.words.filter(x => x.id !== w.id && x.kanji !== w.kanji)
+    return state.words.filter(x => x.id !== w.id && x.kanji !== w.kanji && bentukKata(x) === bentukKata(w))
       .map(x => ({ x, score: suffix(x.reading, w.reading) * 3 - Math.abs(x.reading.length - w.reading.length) + (x.category === w.category ? 1 : 0) + Math.random() * 2 }))
       .sort((a, b) => b.score - a.score)
       .map(o => o.x)
@@ -4498,12 +4707,17 @@
 
   function launchQuiz(opts) {
     const mode = opts.mode || quizCfg.mode;
-    const category = opts.category || quizCfg.category;
+    let category = opts.category || quizCfg.category;
     const statusFilter = opts.status || $('cfgStatus').value;
     const customWords = opts.customWords || null;
 
-    let selected;
-    if (customWords && customWords.length) {
+    let selected, belajar = null;
+    if (belajarAktif()) {
+      belajar = susunBelajar(opts);
+      if (!belajar) return;
+      selected = belajar.kata;
+      category = belajar.label;
+    } else if (customWords && customWords.length) {
       selected = shuffle(isReadingQuiz(mode) ? customWords.filter(hasKanjiReading) : customWords);
     } else {
       let pool = getFilteredPool(category, statusFilter);
@@ -4521,16 +4735,17 @@
     quiz.active = true;
     quiz.sessionId = 'sess_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7);
     quiz.mode = mode;
-    quiz.category = category;
+    quiz.categoryFilter = category;
+    quiz.category = [].concat(category).join(', ');
     quiz.statusFilter = statusFilter;
-    quiz.isReview = statusFilter === 'seen' && !(customWords && customWords.length);
-    quiz.direction = $('cfgDirection').value;
+    quiz.isReview = belajar ? !!belajar.review : statusFilter === 'seen' && !(customWords && customWords.length);
+    quiz.direction = belajar && $('cfgDirection').value === 'ja_kana' ? 'ja_id' : $('cfgDirection').value;
     quiz.typingPrompt = $('cfgTypingPrompt').value;
     quiz.showFurigana = $('cfgFurigana').value === 'show';
-    const smart = statusFilter === 'smart' && !(customWords && customWords.length);
+    const smart = !belajar && statusFilter === 'smart' && !(customWords && customWords.length);
     const rank = w => ({ weak: 0, new: 1, learning: 2 })[getWordProg(w.id).status] ?? 3;
     quiz.items = [...new Map(selected.map(w => [w.id, w])).values()]
-      .sort((a, b) => (smart ? rank(a) - rank(b) : 0) || levelRank(a) - levelRank(b));
+      .sort((a, b) => belajar ? 0 : (smart ? rank(a) - rank(b) : 0) || levelRank(a) - levelRank(b));
     quiz.index = 0;
     quiz.results = [];
     quiz.answered = false;
@@ -4651,7 +4866,8 @@
     $('qStatusPill').className = `pill ${prog.status === 'mastered' ? 'pill-ok' : prog.status === 'learning' ? 'pill-primary' : prog.status === 'weak' ? 'pill-danger' : ''}`;
 
     const th = getThresholds(quiz.mode, w.reading);
-    $('qThresholdHint').textContent = `Target Fast ≤ ${th.fast.toFixed(1)}s · Medium ≤ ${th.med.toFixed(1)}s · Petunjuk di ${HINT_SEC}s · Maks ${ACTIVE_CAP_SEC}s/soal`;
+    $('qNote').classList.add('hidden');
+    $('quizActions').classList.add('hidden');
 
     const voiceReady = hasJapaneseVoice();
     $('speakBtn').classList.toggle('hidden', !voiceReady || quiz.mode === 'typing');
@@ -4678,8 +4894,8 @@
       }
 
       // Build 3 distractors preferring same category
-      const sameCat = state.words.filter(x => x.id !== w.id && x.category === w.category && x.meaning !== w.meaning);
-      const others = state.words.filter(x => x.id !== w.id && x.category !== w.category && x.meaning !== w.meaning);
+      const sameCat = state.words.filter(x => x.id !== w.id && x.category === w.category && x.meaning !== w.meaning && bentukKata(x) === bentukKata(w));
+      const others = state.words.filter(x => x.id !== w.id && x.category !== w.category && x.meaning !== w.meaning && bentukKata(x) === bentukKata(w));
       const distractors = quiz.currentDir === 'ja_kana' ? readingDistractors(w) : [...shuffle(sameCat), ...shuffle(others)].filter((x, i, a) => a.findIndex(y => y.meaning === x.meaning) === i).slice(0, 3);
       quiz.currentOptions = shuffle([w, ...distractors]);
 
@@ -4717,6 +4933,21 @@
     }
 
     startTimerLoop(th);
+  }
+
+  const EJEKAN = {
+    fastBenar: ['Wih ngebut, bener lagi. Sombong dikit boleh lah 😏', 'Cepet amat, nyontek ya? 🤨', 'Oke oke, yang ini emang jago 😒👏', 'Kilat! Tapi jangan geer dulu ye 😜'],
+    medBenar: ['Bener sih, tapi mikirnya kayak milih menu 🤭', 'Lumayan lah, nggak malu-maluin 😌', 'Bener, cuma agak loading dikit ya 🐌', 'Aman, tapi masih bisa lebih sat set 😏'],
+    slowBenar: ['Asek pelan pelan, ngasal kah? Ketebak wkwk 🤪', 'Bener sih... setelah semedi dulu 🧘😂', 'Lama bener, kirain ketiduran 😴', 'Hoki apa hafal nih? Curiga aku 🤨'],
+    fastSalah: ['Kenceng doang, jawab salah ye wkwkwk 🤣', 'Buru-buru amat, mau ke mana? Salah tuh 😝', 'Jarinya lebih cepet dari otaknya 🤪', 'Pede banget mencetnya, padahal salah 😂'],
+    lamaSalah: ['Udah lama mikir, salah juga wkwk 🤣', 'Mikirnya panjang, hasilnya zonk 🫠', 'Sia-sia semedinya bestie 😭😂', 'Kotobanya sampe bosen nungguin, eh salah 🙄'],
+    skip: ['Halo? Masih hidup? Waktunya abis 👻', 'Diem aja, lagi ngelamunin siapa? 😏', 'Soalnya dianggurin doang wkwk 🥱', 'Nyerah nih ceritanya? 🤭']
+  };
+  let ejekanTerakhir = '';
+  function ejek(rating, elapsedSec, fastSec) {
+    const jenis = rating === 'skip' ? 'skip' : rating === 'wrong' ? (elapsedSec <= fastSec ? 'fastSalah' : 'lamaSalah') : rating + 'Benar';
+    const pool = EJEKAN[jenis].filter(t => t !== ejekanTerakhir);
+    return (ejekanTerakhir = pool[Math.floor(Math.random() * pool.length)]);
   }
 
   function recordAnswer(word, isCorrect, elapsedSec, userInputLabel) {
@@ -4804,6 +5035,7 @@
     if (!Array.isArray(dRec.words)) dRec.words = [];
     if (!skipped && !dRec.words.includes(word.id)) dRec.words.push(word.id);
 
+    catatBelajar(word.id);
     saveState();
 
     quiz.results.push({
@@ -4825,14 +5057,21 @@
     };
     $('fbStatus').textContent = labels[rating];
     $('fbTimeBadge').textContent = `${elapsedSec.toFixed(2)}s (Fast ≤${th.fast.toFixed(1)}s)`;
-    $('fbAnswerLine').textContent = `${word.kanji}${word.kanji !== word.reading ? `（${word.reading}）` : ''} — ${word.meaning}`;
-    $('fbNoteLine').innerHTML = `${word.notes ? esc(word.notes) + ' · ' : ''}<strong>${esc(masteryNote)}</strong>`;
+    // Jawaban tampil langsung di tempat soal: furigana di atas, arti + contoh di bawah
+    $('qMainText').className = 'quiz-word';
+    $('qMainText').innerHTML = word.kanji !== word.reading ? `<ruby>${esc(word.kanji)}<rt>${esc(word.reading)}</rt></ruby>` : esc(word.kanji);
+    $('qSubText').textContent = word.meaning;
+    $('qNote').textContent = word.notes || '';
+    $('qNote').classList.toggle('hidden', !word.notes);
+    $('qHint').classList.add('hidden');
+    $('fbNoteLine').innerHTML = `<strong>${esc(ejek(rating, elapsedSec, th.fast))}</strong>${masteryNote.startsWith('🎉') ? '<br>' + esc(masteryNote) : ''}`;
+    $('quizActions').classList.remove('hidden');
     $('nextQuestionBtn').textContent = (quiz.index + 1 >= quiz.items.length) ? 'Lihat Ringkasan (Enter)' : 'Lanjut (Enter) →';
     if (quiz.mode === 'typing' && hasJapaneseVoice()) {
       $('speakBtn').classList.remove('hidden');
       speakJa(word.reading || word.kanji);
     }
-    $('nextQuestionBtn').focus();
+    $('nextQuestionBtn').focus({ preventScroll: true });
   }
 
   function handleMCAnswer(idx) {
@@ -5002,11 +5241,11 @@
 
     const retryWords = results.filter(r => r.rating !== 'fast' && r.rating !== 'med').map(r => r.word);
     $('sumRetryWeakBtn').disabled = retryWords.length === 0;
-    $('sumRetryWeakBtn').onclick = () => launchQuiz({ mode: quiz.mode, category: quiz.category, customWords: retryWords });
+    $('sumRetryWeakBtn').onclick = () => launchQuiz({ mode: quiz.mode, category: quiz.categoryFilter, customWords: retryWords, retry: true });
     $('sumNextBatchBtn').onclick = () => {
       $('quizSummaryView').classList.add('hidden');
       $('quizConfigView').classList.remove('hidden');
-      launchQuiz({ mode: quiz.mode, category: quiz.category, status: quiz.statusFilter === 'seen' ? 'seen' : 'smart', count: Math.max(7, Math.ceil(total / 7) * 7) });
+      launchQuiz({ mode: quiz.mode, category: quiz.categoryFilter, status: quiz.statusFilter === 'seen' ? 'seen' : 'smart', count: Math.max(7, Math.ceil(total / 7) * 7) });
     };
     $('sumBackHomeBtn').onclick = () => {
       $('quizSummaryView').classList.add('hidden');
@@ -5073,6 +5312,7 @@
       </div>`;
     }).join('');
 
+    renderBelajar();
     $('weekScheduleGrid').querySelectorAll('[data-edit-sched]').forEach(btn => {
       btn.addEventListener('click', () => openDaySchedModal(Number(btn.dataset.editSched)));
     });
@@ -5103,7 +5343,7 @@
     const windowText = $('studyWindowInput').value.trim();
     const windowOk = !!parseStudyWindow(windowText);
     if (windowOk) state.settings.studyWindow = windowText;
-    $('studyWindowChip').textContent = state.settings.studyWindow;
+    
     state.settings.weeklyMasterGoal = Math.min(999, Math.max(1, parseInt($('weeklyGoalInput').value, 10) || 35));
     saveState();
     renderSchedule();
@@ -5253,6 +5493,13 @@
     });
   });
 
+  let kataBuka = false;
+  const KATA_RINGKAS = 200;
+  $('wordMoreBtn').addEventListener('click', () => {
+    const ubah = () => { kataBuka = !kataBuka; renderWordTable(); };
+    if (window.ubahHalus) window.ubahHalus($('wordMoreBtn').closest('.card'), ubah); else ubah();
+  });
+
   function renderWordTable() {
     $('totalWordsCountTab').textContent = state.words.length;
     renderWordFilter();
@@ -5260,10 +5507,14 @@
 
     const list = getFilteredTableWords();
     // hanya kata yang sedang tampil yang boleh tetap terpilih
-    const tampil = new Set(list.map(w => w.id));
+    const baris = kataBuka ? list : list.slice(0, KATA_RINGKAS);
+    const tampil = new Set(baris.map(w => w.id));
+    $('wordMoreBtn').hidden = list.length <= KATA_RINGKAS;
+    $('wordMoreBtn').setAttribute('aria-expanded', String(kataBuka));
+    $('wordMoreBtn').textContent = kataBuka ? 'Tampilkan sedikit ▲' : `Lihat semua (${list.length}) ▼`;
     [...terpilih].forEach(id => { if (!tampil.has(id)) terpilih.delete(id); });
-    $('wordTableCount').textContent = `Menampilkan ${list.length} dari ${state.words.length} kata`;
-    $('wordTableBody').innerHTML = list.map(w => {
+    $('wordTableCount').textContent = `Menampilkan ${kataBuka ? list.length : Math.min(list.length, KATA_RINGKAS)} dari ${state.words.length} kata`;
+    $('wordTableBody').innerHTML = baris.map(w => {
       const p = getWordProg(w.id);
       return `<tr>
         <td class="jp-cell"><label class="pilih-kata"><input type="checkbox" data-pilih="${esc(w.id)}"${terpilih.has(w.id) ? ' checked' : ''}>${esc(w.kanji)}</label></td>
@@ -5412,14 +5663,14 @@
     [state.words, state.schedule, state.sessions].forEach(list => list.forEach(x => {
       if ((x.category || '').trim() === oldName) x.category = name;
     }));
-    if (quizCfg.category === oldName) quizCfg.category = name;
+    if (quizCfg.category !== 'Semua') quizCfg.category = [].concat(quizCfg.category).map(c => c === oldName ? name : c);
     commitThemes(`Tema diubah menjadi "${name}".`);
   }
   function removeTheme(name) {
     if (state.words.some(w => (w.category || '').trim() === name)) return;
     state.categories = allCategories().filter(c => c !== name);
     state.schedule.forEach(s => { if (s.category === name) s.category = 'Semua'; });
-    if (quizCfg.category === name) quizCfg.category = 'Semua';
+    if (quizCfg.category !== 'Semua') quizCfg.category = [].concat(quizCfg.category).filter(c => c !== name);
     commitThemes(`Tema "${name}" dihapus.`);
   }
   function addTheme() {
@@ -5729,6 +5980,8 @@
   $('resetProgressBtn').addEventListener('click', () => {
     showConfirm('Reset Progres Belajar?', 'Daftar kosakata tetap disimpan, tetapi heatmap, statistik, sesi, dan status fastStreak akan dikosongkan.', () => {
       state.progress = {}; state.daily = {}; state.sessions = [];
+      if (state.belajar) Object.assign(state.belajar, { kenal: {}, batch: null });
+      delete state.cadangan;
       saveState(); refreshAll();
       toast('Progres belajar telah direset.');
     });
@@ -5976,9 +6229,9 @@
     });
   }, true);
 
-  // Buka tutup Penguasaan per Tema
-  const det = document.getElementById('catDetails');
-  const kartu = det.closest('.card');
+  // Buka tutup Penguasaan per Tema dan Aturan Main
+  document.querySelectorAll('#catDetails, details.aturan').forEach(det => {
+    const kartu = det.closest('.card') && det.id === 'catDetails' ? det.closest('.card') : det;
   let tujuan = det.open;
   det.querySelector('summary').addEventListener('click', e => {
     if (diam.matches) { tujuan = !det.open; return; }
@@ -5986,6 +6239,7 @@
     const dari = tinggi(kartu);
     kartu.getAnimations().forEach(a => a.cancel());
     tujuan = !tujuan;
+    det.classList.toggle('menutup', !tujuan);
     det.open = tujuan;
     const ke = tinggi(kartu);
     if (tujuan) {
@@ -5997,10 +6251,12 @@
       [...det.children].slice(1).forEach(el => el.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 220, fill: 'forwards' }));
       a.addEventListener('finish', () => {
         det.open = false;
+        det.classList.remove('menutup');
         [...det.children].slice(1).forEach(el => el.getAnimations().forEach(x => x.cancel()));
         a.cancel();
       });
     }
+  });
   });
 })();
 </script>

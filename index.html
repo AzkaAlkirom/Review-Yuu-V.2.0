@@ -438,6 +438,9 @@
   .quiz-wrap { max-width: 720px; margin: 0 auto; }
   #todayScheduleHint { text-align: center; text-wrap: balance; }
   .mode-belajar .hanya-bebas, .mode-belajar #setEditBtn, .mode-belajar #setForm { display: none !important; }
+  .hanya-belajar { display: none; }
+  .mode-belajar li.hanya-belajar { display: list-item; }
+  .mode-belajar #sizeChips, .mode-belajar div:has(> .row-gap > #cfgCountCustom) { display: none !important; }
   .belajar-box { border: 2px solid var(--primary); border-radius: 14px; padding: 12px 14px; margin-bottom: 12px; }
   .belajar-saklar { display: flex; align-items: center; justify-content: space-between; gap: 12px; cursor: pointer; }
   .belajar-saklar small { display: block; color: var(--muted); }
@@ -465,6 +468,17 @@
   .streak-hero .api { font-size: 2.2rem; animation: nyala 1.4s ease-in-out infinite alternate; }
   @keyframes nyala { to { transform: scale(1.18) rotate(-4deg); } }
   @media (prefers-reduced-motion: reduce) { .streak-hero .api { animation: none; } }
+  .row-between:has(> #streakBadge) { flex-wrap: nowrap; }
+  .row-between > div:has(+ #streakBadge) { min-width: 0; }
+  #streakBadge { flex-shrink: 0; }
+  @media (max-width: 480px) {
+    .row-between:has(> #streakBadge) { gap: 8px; }
+    .row-between > div:has(+ #streakBadge) .section-title { font-size: clamp(0.95rem, 4.6vw, 1.2rem); }
+    #todayDateText { font-size: 0.8rem; }
+    #streakBadge { gap: 5px; padding: 6px 9px; border-radius: 12px; font-size: 0.7rem; }
+    #streakBadge b { font-size: 1.7rem; }
+    #streakBadge .api { font-size: 1.35rem; }
+  }
   .quick-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 1fr; gap: 10px; }
   .quick-grid .btn { width: 100%; min-height: 52px; justify-content: center; text-align: center; }
   .sum-head { display: flex; flex-direction: column; align-items: center; text-align: center; }
@@ -1265,7 +1279,7 @@
       <div class="card-header">
         <div>
           <h2 class="card-title">🗓️ Heatmap Waktu Belajar Aktif</h2>
-          <p class="card-sub">Waktu aktif, maks. 15 detik per soal.</p>
+          <p class="card-sub">Waktu aktif, maks. 15 detik per soal (Mode Belajar 18).</p>
         </div>
         <div class="row-gap">
           <div class="chip-group">
@@ -1409,12 +1423,13 @@
             </tbody>
           </table>
           <h4>Batas waktu</h4>
-          <ul><li><b>10s</b>: petunjuk muncul</li><li><b>15s</b>: Tidak terjawab (bukan Salah), masuk Kata Lemah</li></ul>
+          <ul><li><b>10s</b>: petunjuk muncul</li><li><b>15s</b>: Tidak terjawab (bukan Salah), masuk Kata Lemah</li><li class="hanya-belajar">📘 <b>Mode Belajar</b>: semua batas +3s (Pilihan Ganda Fast ≤ 5,5s, Medium ≤ 8s, petunjuk 13s, waktu habis 18s)</li></ul>
           <h4>Status kata</h4>
           <ul>
-            <li>🎓 <b>Mastered</b>: 2× Fast di hari berbeda</li>
+            <li class="hanya-bebas">🎓 <b>Mastered</b>: 6× Fast di hari yang sama</li>
+            <li class="hanya-belajar">🎓 <b>Mastered</b>: 2× Fast di hari berbeda</li>
             <li>💪 <b>Slow / Salah</b>: hitungan Fast jadi 0, masuk Kata Lemah</li>
-            <li>🔁 <b>Ulangan</b> (Prioritas Cerdas): 7 hari setelah Mastered, lalu tiap 30 hari</li>
+            <li class="hanya-bebas">🔁 <b>Cek ulang</b> (Prioritas Cerdas): besoknya, lalu 7 hari, lalu tiap 30 hari. Fast menambah streak, Medium tidak</li>
           </ul>
         </details>
 
@@ -1550,7 +1565,7 @@
         </div>
 
         <div class="belajar-box">
-          <label class="belajar-saklar"><span><strong>📘 Mode Belajar</strong><small>Mode menghafal dari nol, 35 kata per hari. Target dan jam belajar dikunci.</small></span><input type="checkbox" id="belajarToggle" role="switch"></label>
+          <label class="belajar-saklar"><span><strong>📘 Mode Belajar</strong><small>Mode menghafal dari nol, 35 kata per hari, 7 per sesi. Target dan jam belajar dikunci.</small></span><input type="checkbox" id="belajarToggle" role="switch"></label>
           <p class="text-muted" id="belajarStatus"></p>
           <button type="button" class="btn btn-outline btn-sm" id="belajarPulihkan" hidden>↩️ Pulihkan progres lama</button>
         </div>
@@ -3885,12 +3900,21 @@
     const clean = t => normalizeKana(t).replace(/[〜～]/g, '');
     return [reading, ...String(reading).split(/[／・,、（）()]/)].map(clean).filter(Boolean);
   }
+  const TARGET_FAST = 6;
+  const modeBelajar = () => !!(state.belajar && state.belajar.on);
+  const tambahan = () => modeBelajar() ? 3 : 0; // Mode Belajar dapat waktu ekstra
+  const batasWaktu = () => ACTIVE_CAP_SEC + tambahan();
+  const fastHariIni = p => fastDay(p) === localDateKey() ? (p.fastStreak || 0) : 0;
+  // Streak kata Mastered; data lama mengikuti jadwal ulangannya (7 atau 30 hari)
+  const streakKata = p => p.streak ?? (p.reviewedOk ? 3 : 2);
+  const labelStreak = p => modeBelajar() ? `${p.fastStreak || 0}/2` : p.status === 'mastered' ? `🔥${streakKata(p)}` : `${fastHariIni(p)}/${TARGET_FAST}`;
   function getThresholds(mode, reading) {
-    if (mode === 'mc') return { fast: 2.5, med: 5.0 };
+    const t = tambahan();
+    if (mode === 'mc') return { fast: 2.5 + t, med: 5.0 + t };
     const len = Math.max(1, normalizeKana(reading).length);
     const fast = +(2.0 + 0.4 * len).toFixed(1);
     const med = +(fast * 1.8).toFixed(1);
-    return { fast, med };
+    return { fast: +(fast + t).toFixed(1), med: +(med + t).toFixed(1) };
   }
   function getWeeklyMasteredCount() {
     const now = new Date();
@@ -4093,10 +4117,10 @@
     const ago = flashKey ? daysSince(flashKey) : null;
     $('quickFlash').textContent = !flashKey ? '🃏 Flashcard' : ago === 0 ? '🃏 Flashcard hari ini' : ago === 1 ? '🃏 Flashcard kemarin' : `🃏 Flashcard ${ago} hari lalu`;
     $('dailyProgressBar').style.width = `${pct}%`;
-    const almost = state.words.map(w => getWordProg(w.id)).filter(p => p.status === 'learning' && p.fastStreak === 1);
+    const almost = state.words.map(w => getWordProg(w.id)).filter(p => p.status === 'learning' && (modeBelajar() ? p.fastStreak === 1 : fastHariIni(p) > 0));
     const readyNow = almost.filter(p => fastDay(p) !== todayKey).length;
     $('almostText').textContent = `✍️ Latihan hari ini: ${(todayRec.words || []).length} kata` +
-      (almost.length ? (readyNow ? ` · 📖 ${readyNow} kata tinggal 1 Fast lagi` : ` · 📖 ${almost.length} kata lanjut besok`) : '');
+      (almost.length ? (!modeBelajar() ? ` · 📖 ${almost.length} kata lagi dikejar ke ${TARGET_FAST}× Fast` : readyNow ? ` · 📖 ${readyNow} kata tinggal 1 Fast lagi` : ` · 📖 ${almost.length} kata lanjut besok`) : '');
 
     $('streakNum').textContent = getStreakDays();
 
@@ -4409,6 +4433,7 @@
   // ================= MODE BELAJAR (menghafal) =================
   // state.belajar = { on, kenal: { id: { d: tanggal ditemui, r: tanggal direview } }, batch: { date, ids } }
   const BATAS_BELAJAR = 35;
+  const PER_SESI_BELAJAR = 7;
   const belajarAktif = () => !!(state.belajar && state.belajar.on);
   function mingguTerakhir() {
     const d = new Date();
@@ -4440,27 +4465,36 @@
     if (st.sisa.length) {
       const sudah = `${st.total - st.sisa.length}/${st.total} kata sudah direview`;
       if (!st.isMinggu) return `🔒 Review minggu lalu belum selesai (${sudah}). Kata baru terbuka setelah selesai.`;
-      if (st.jatah) return `🔁 Review Minggu: ${st.jatah} kata untuk sesi ini (${sudah}).`;
+      if (st.jatah) return `🔁 Review Minggu: ${st.jatah} kata untuk jatah waktu ini, 7 per sesi (${sudah}).`;
       return `⏳ ${sudah}. ${['Sesi pagi mulai 05.00', 'Sesi siang mulai 11.00', 'Sesi malam mulai 18.00'][st.sesi]}.`;
     }
     if (!st.bolehBaru) return '🎉 Review minggu ini selesai. Kata baru lanjut hari Senin.';
     if (!st.ids.length) return '🏆 Semua kata di daftar sudah ditemui!';
-    return `📘 Kata hari ini: ${st.selesai}/${st.ids.length} sudah ditemui. Boleh diulang sepuasnya.`;
+    if (st.selesai === st.ids.length) return `📘 ${st.ids.length} kata hari ini sudah kelar. Kuis berikutnya juga memakai kata hari sebelumnya, kalau ada.`;
+    return `📘 Kata hari ini: ${st.selesai}/${st.ids.length} sudah ditemui, 7 kata per sesi.`;
   }
-  // Semua kuis di Mode Belajar lewat sini: review dulu, kalau tidak ada baru 35 kata hari ini
+  // Semua kuis Mode Belajar lewat sini, 7 kata per sesi: review, lalu 35 kata hari ini, lalu kata sebelumnya
   function susunBelajar(opts) {
     const b = state.belajar, st = statusBelajar();
     const byId = new Map(state.words.map(w => [w.id, w]));
-    const minta = opts.count === 'all' ? BATAS_BELAJAR : Math.min(BATAS_BELAJAR, Number(opts.count) || 7);
-    if (opts.retry && opts.customWords && opts.customWords.every(w => b.kenal[w.id])) return { kata: shuffle(opts.customWords), label: 'Mode Belajar · Ulangi' };
+    if (opts.retry && opts.customWords && opts.customWords.every(w => b.kenal[w.id])) return { kata: shuffle(opts.customWords).slice(0, PER_SESI_BELAJAR), label: 'Mode Belajar · Ulangi' };
     if (st.sisa.length) {
       if (!st.jatah) { toast(teksBelajar(st), 4000); return null; }
-      return { kata: shuffle(st.sisa).slice(0, Math.min(st.jatah, BATAS_BELAJAR)).map(id => byId.get(id)), label: 'Review Mingguan', review: true };
+      return { kata: shuffle(st.sisa).slice(0, Math.min(st.jatah, PER_SESI_BELAJAR)).map(id => byId.get(id)), label: 'Review Mingguan', review: true };
     }
     if (!st.ids.length) { toast(teksBelajar(st), 4000); return null; }
     const baru = st.ids.filter(id => !b.kenal[id]);
-    const ulang = shuffle(st.ids.filter(id => b.kenal[id]));
-    return { kata: [...baru, ...ulang].slice(0, minta).map(id => byId.get(id)), label: 'Mode Belajar' };
+    let urutan = [...baru, ...shuffle(st.ids.filter(id => b.kenal[id]))];
+    if (!baru.length) {
+      // 35 kata sudah kelar: kata hari sebelumnya yang lemah, lalu yang belum Fast hari ini (terbaru dulu)
+      const hari = localDateKey();
+      const lama = shuffle(Object.keys(b.kenal).filter(id => byId.has(id) && b.kenal[id].d < hari));
+      const lemah = lama.filter(id => getWordProg(id).status === 'weak');
+      const belum = lama.filter(id => getWordProg(id).status === 'learning' && fastDay(getWordProg(id)) !== hari)
+        .sort((x, y) => b.kenal[y].d.localeCompare(b.kenal[x].d));
+      urutan = [...new Set([...lemah, ...belum, ...shuffle([...lama, ...st.ids])])];
+    }
+    return { kata: urutan.slice(0, PER_SESI_BELAJAR).map(id => byId.get(id)), label: 'Mode Belajar' };
   }
   function catatBelajar(id) {
     if (!belajarAktif()) return;
@@ -4505,7 +4539,7 @@
     e.target.checked = belajarAktif(); // baru berubah setelah dikonfirmasi
     if (quiz.active) { toast('Selesaikan atau keluar dari kuis dulu.'); return; }
     if (!mau) { matikanBelajar(); toast('Mode Belajar dimatikan.'); return; }
-    showConfirm('Nyalakan Mode Belajar?', 'Ini mode menghafal dari nol: 35 kata baru per hari sesuai urutan daftar, hari Minggu khusus review, dan target serta jam belajar dikunci.', () => {
+    showConfirm('Nyalakan Mode Belajar?', 'Ini mode menghafal dari nol: 35 kata baru per hari (7 per sesi) sesuai urutan daftar, hari Minggu khusus review, dan target serta jam belajar dikunci.', () => {
       setTimeout(() => showConfirm('⚠️ Progres kata akan direset', 'Status semua kata kembali ke 0. Heatmap dan riwayat tetap ada, dan progres lama dicadangkan supaya bisa dipulihkan.', nyalakanBelajar), 0);
     });
   });
@@ -4557,9 +4591,11 @@
     const ms = Number(String(p.lastFastSessionId || '').split('_')[1]);
     return p.lastFastDate || (ms ? localDateKey(new Date(ms)) : null);
   }
-  // Kata Mastered muncul lagi setelah 7 hari, lalu tiap 30 hari kalau lolos ulasan
+  // Kata Mastered dicek lagi besoknya, lalu 7 hari, lalu tiap 30 hari
   function isDue(p) {
-    return p.status === 'mastered' && !!p.lastSeen && daysSince(localDateKey(new Date(p.lastSeen))) >= (p.reviewedOk ? 30 : 7);
+    if (p.status !== 'mastered' || !p.lastSeen) return false;
+    const s = streakKata(p);
+    return daysSince(localDateKey(new Date(p.lastSeen))) >= (s <= 1 ? 1 : s === 2 ? 7 : 30);
   }
 
   function getFilteredPool(category, statusFilter) {
@@ -4685,22 +4721,21 @@
 
   function selectQuizWords(pool, statusFilter, count) {
     if (statusFilter === 'smart') {
-      const weak = shuffle(pool.filter(w => getWordProg(w.id).status === 'weak'));
-      const fresh = shuffle(pool.filter(w => getWordProg(w.id).status === 'new'));
-      const learning = shuffle(pool.filter(w => getWordProg(w.id).status === 'learning'));
-      const ready = learning.filter(w => fastDay(getWordProg(w.id)) !== localDateKey());
-      const later = learning.filter(w => !ready.includes(w));
-      const due = shuffle(pool.filter(w => isDue(getWordProg(w.id))));
-      // Jatah per 7 kata: 1 ulasan, 2 kata baru, sisanya lemah lalu 1/2; slot kosong diisi bucket lain
-      const dueQuota = count >= 7 ? Math.ceil(count / 7) : 0;
-      const freshQuota = count >= 3 ? Math.ceil(count * 2 / 7) : 0;
-      const priorityQuota = Math.max(0, count - dueQuota - freshQuota);
-      const reserved = [
-        ...[...weak, ...ready].slice(0, priorityQuota),
-        ...fresh.slice(0, freshQuota),
-        ...due.slice(0, dueQuota)
-      ];
-      return [...new Set([...reserved, ...weak, ...ready, ...fresh, ...due, ...later])].slice(0, count);
+      const prog = w => getWordProg(w.id);
+      const hariIni = w => !!prog(w).lastSeen && localDateKey(new Date(prog(w).lastSeen)) === localDateKey();
+      const proses = w => ['weak', 'learning'].includes(prog(w).status);
+      // Kata hari ini yang belum Mastered diulang dulu (paling dekat ke 6× Fast di depan)
+      const kejar = shuffle(pool.filter(w => proses(w) && hariIni(w))).sort((a, b) => fastHariIni(prog(b)) - fastHariIni(prog(a)));
+      const weak = shuffle(pool.filter(w => prog(w).status === 'weak' && !hariIni(w)));
+      const learning = shuffle(pool.filter(w => prog(w).status === 'learning' && !hariIni(w)));
+      const fresh = shuffle(pool.filter(w => prog(w).status === 'new'));
+      const due = shuffle(pool.filter(w => isDue(prog(w))));
+      const ulasan = due.slice(0, count >= 7 ? Math.ceil(count * 2 / 7) : 0);
+      const utama = kejar.slice(0, count - ulasan.length);
+      const sisa = count - ulasan.length - utama.length;
+      const freshQuota = Math.min(sisa, Math.ceil(count * 2 / 7));
+      const reserved = [...ulasan, ...utama, ...[...weak, ...learning].slice(0, sisa - freshQuota), ...fresh.slice(0, freshQuota)];
+      return [...new Set([...reserved, ...weak, ...learning, ...fresh, ...due, ...kejar])].slice(0, count);
     }
     return shuffle(pool).slice(0, count);
   }
@@ -4802,7 +4837,7 @@
       $('typingInput').disabled = true;
       $('submitTypingBtn').disabled = true;
     }
-    recordAnswer(w, null, ACTIVE_CAP_SEC, '');
+    recordAnswer(w, null, batasWaktu(), '');
   }
 
   function stopTimer() {
@@ -4823,8 +4858,8 @@
       const sec = getCurrentElapsedSec();
       const disp = $('timerDisplay');
       disp.textContent = `${sec.toFixed(1)}s`;
-      if (sec >= HINT_SEC && !quiz.hinted) showHint();
-      if (sec >= ACTIVE_CAP_SEC) { timeUp(); return; }
+      if (sec >= HINT_SEC + tambahan() && !quiz.hinted) showHint();
+      if (sec >= batasWaktu()) { timeUp(); return; }
 
       const barPct = Math.min(100, (sec / (th.med * 1.25)) * 100);
       const fill = $('timerBarFill');
@@ -4862,7 +4897,7 @@
     const warna = pillTema(w.category || 'Umum').match(/style="([^"]*)"/)[1];
     $('qCategoryPill').style.cssText = warna;
     $('qLevelPill').textContent = w.level || 'N3';
-    $('qStatusPill').textContent = prog.status === 'mastered' ? 'Mastered' : prog.status === 'learning' ? `Belajar (${prog.fastStreak}/2)` : prog.status === 'weak' ? 'Lemah' : 'Baru';
+    $('qStatusPill').textContent = prog.status === 'mastered' ? (modeBelajar() ? 'Mastered' : `Mastered ${labelStreak(prog)}`) : prog.status === 'learning' ? `Belajar (${labelStreak(prog)})` : prog.status === 'weak' ? 'Lemah' : 'Baru';
     $('qStatusPill').className = `pill ${prog.status === 'mastered' ? 'pill-ok' : prog.status === 'learning' ? 'pill-primary' : prog.status === 'weak' ? 'pill-danger' : ''}`;
 
     const th = getThresholds(quiz.mode, w.reading);
@@ -4963,11 +4998,12 @@
     else if (elapsedSec <= th.med) rating = 'med';
     else rating = 'slow';
 
-    const activeSec = Math.min(ACTIVE_CAP_SEC, Math.max(0.2, elapsedSec));
+    const activeSec = Math.min(batasWaktu(), Math.max(0.2, elapsedSec));
 
     // Update word progress using fastStreak cross-session rule
     const p = ensureWordProg(word.id);
     const prevStatus = p.status;
+    const streakLama = streakKata(p);
     const wasDue = isDue(p);
     if (wasDue && (rating === 'fast' || rating === 'med')) p.reviewedOk = true;
     else if (rating !== 'fast' && rating !== 'med') p.reviewedOk = false;
@@ -4981,24 +5017,33 @@
     if (rating === 'fast') {
       p.correct += 1;
       p.fastCount += 1;
-      if (!p.fastStreak || fastDay(p) !== localDateKey()) {
-        p.fastStreak = (p.fastStreak || 0) + 1;
-        p.lastFastSessionId = quiz.sessionId;
-        p.lastFastDate = localDateKey();
+      const hariBaru = fastDay(p) !== localDateKey();
+      const target = modeBelajar() ? 2 : TARGET_FAST;
+      if (modeBelajar()) {
+        if (!p.fastStreak || hariBaru) p.fastStreak = (p.fastStreak || 0) + 1;
+      } else if (prevStatus !== 'mastered') {
+        p.fastStreak = hariBaru ? 1 : (p.fastStreak || 0) + 1;
+      } else if (hariBaru) {
+        p.streak = streakLama + 1;
       }
-      if (p.fastStreak >= 2) {
+      p.lastFastSessionId = quiz.sessionId;
+      p.lastFastDate = localDateKey();
+      if (prevStatus === 'mastered' || p.fastStreak >= target) {
         p.status = 'mastered';
-        if (prevStatus !== 'mastered') p.masteredAt = localDateKey();
+        if (prevStatus !== 'mastered') {
+          p.masteredAt = localDateKey();
+          if (!modeBelajar()) p.streak = 1;
+        }
         masteryNote = prevStatus !== 'mastered' ? '🎉 Naik ke Mastered!' : 'Tetap Mastered';
       } else {
         p.status = 'learning';
-        masteryNote = `Fast Streak ${p.fastStreak}/2 (perlu 1 Fast di hari berbeda)`;
+        masteryNote = `Fast ${p.fastStreak}/${target}`;
       }
     } else if (rating === 'med') {
       p.correct += 1;
       p.mediumCount += 1;
       if (p.status !== 'mastered') p.status = 'learning';
-      masteryNote = `Medium — fastStreak dipertahankan (${p.fastStreak}/2)`;
+      masteryNote = `Medium — streak tidak bertambah (${labelStreak(p)})`;
     } else if (rating === 'slow') {
       p.correct += 1;
       p.slowCount += 1;
@@ -5077,7 +5122,7 @@
   function handleMCAnswer(idx) {
     if (!quiz.active || quiz.answered) return;
     const elapsedSec = getCurrentElapsedSec();
-    if (elapsedSec >= ACTIVE_CAP_SEC) { timeUp(); return; }
+    if (elapsedSec >= batasWaktu()) { timeUp(); return; }
 
     const w = quiz.items[quiz.index];
     const picked = quiz.currentOptions[idx];
@@ -5100,7 +5145,7 @@
     const raw = inp.value.trim();
     if (!raw) { inp.focus(); return; }
     const elapsedSec = getCurrentElapsedSec();
-    if (elapsedSec >= ACTIVE_CAP_SEC) { timeUp(); return; }
+    if (elapsedSec >= batasWaktu()) { timeUp(); return; }
 
     const w = quiz.items[quiz.index];
     const userNorm = normalizeKana(raw);
@@ -5523,7 +5568,7 @@
         <td><span ${pillTema(w.category)}>${esc(w.category)}</span></td>
         <td>${esc(w.level || 'N3')}</td>
         <td>${statusBadge(p.status)}</td>
-        <td class="mono">${p.fastStreak || 0}/2</td>
+        <td class="mono">${labelStreak(p)}</td>
         <td>
           <div class="row-gap" style="flex-wrap:nowrap;">
             <button class="btn btn-outline btn-sm" data-edit-word="${esc(w.id)}" title="Edit">Edit</button>
@@ -5935,7 +5980,7 @@
       ids.add(w.id);
     });
     Object.entries(d.progress).forEach(([id, p]) => {
-      if (!obj(p) || !['new', 'learning', 'weak', 'mastered'].includes(p.status) || !nums(p, ['fastStreak', 'attempts', 'correct', 'fastCount', 'mediumCount', 'slowCount', 'wrongCount', 'skipCount', 'totalMs'])) fail(`Progres kata "${id}" tidak valid.`);
+      if (!obj(p) || !['new', 'learning', 'weak', 'mastered'].includes(p.status) || !nums(p, ['fastStreak', 'streak', 'attempts', 'correct', 'fastCount', 'mediumCount', 'slowCount', 'wrongCount', 'skipCount', 'totalMs'])) fail(`Progres kata "${id}" tidak valid.`);
     });
     Object.entries(d.daily).forEach(([k, r]) => {
       if (!/^\d{4}-\d{2}-\d{2}$/.test(k) || !obj(r) || !nums(r, ['activeSec', 'answered', 'correct', 'fast', 'sessions']) || (r.words !== undefined && !Array.isArray(r.words))) fail(`Statistik tanggal "${k}" tidak valid.`);

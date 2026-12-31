@@ -482,7 +482,6 @@
   .quick-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 1fr; gap: 10px; }
   .quick-grid .btn { width: 100%; min-height: 52px; justify-content: center; text-align: center; }
   .sum-head { display: flex; flex-direction: column; align-items: center; text-align: center; }
-  #sumAccuracyPill { margin: 10px 0 4px; padding: 10px 28px; font-size: 1.7rem; font-weight: 800; border: 2px solid currentColor; }
   .sum-actions { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 10px; }
   .sum-actions .btn { width: 100%; min-height: 46px; justify-content: center; text-align: center; }
   @media (max-width: 600px) { .sum-actions { grid-auto-flow: row; grid-template-columns: minmax(0, 1fr); } }
@@ -893,8 +892,6 @@
   #quizSummaryView .grid-4 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
   @media (max-width: 760px) {
     #quizSummaryView .grid-4 { grid-template-columns: repeat(6, minmax(0, 1fr)); }
-    #quizSummaryView .grid-4 > .kpi { grid-column: span 2; text-align: center; }
-    #quizSummaryView .grid-4 > .kpi:nth-child(4) { grid-column: 2 / span 2; }
   }
 
   @media (max-width: 760px) {
@@ -1193,6 +1190,27 @@
 .g-waktu{white-space:nowrap}
 
 /* ===== Perapian ===== */
+#quizSummaryView .card { padding-bottom: 20px; }
+.skor { text-align: center; margin: 16px 0; padding: 18px 14px; border-radius: var(--radius); background: var(--surface-2); }
+.skor-persen { display: block; font-size: 3rem; line-height: 1.1; font-weight: 800; }
+.skor.bagus .skor-persen { color: var(--ok); }
+.skor.sedang .skor-persen { color: var(--warn); }
+.skor.kurang .skor-persen { color: var(--danger); }
+.skor-angka, .sum-laju { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.skor-angka > div { background: var(--surface); border-radius: var(--radius-sm); padding: 10px 4px; }
+.skor-angka b { font-size: 1.4rem; margin-left: 6px; }
+.skor-angka small { display: block; color: var(--muted); }
+.skor-rekor { margin-top: 12px; font-weight: 700; }
+#quizSummaryView .reaction { margin: 16px 0 20px; }
+#quizSummaryView .reaction img { max-height: 230px; }
+.sum-laju { border-block: 1px solid var(--border); padding: 12px 0; text-align: center; }
+.sum-laju span { display: block; font-size: 0.76rem; color: var(--muted); }
+.sum-laju b { font-size: 1.25rem; }
+.sum-waktu { text-align: center; font-size: 0.8rem; color: var(--muted); margin: 8px 0 14px; }
+.sum-rinci { border: 1px solid var(--border); border-radius: var(--radius-sm); overflow: hidden; }
+.sum-rinci summary { cursor: pointer; padding: 12px 14px; font-weight: 700; }
+.sum-rinci td { padding: 10px 14px; border-top: 1px solid var(--border); border-bottom: 0; white-space: normal; overflow-wrap: anywhere; vertical-align: middle; }
+.sum-rinci td:last-child { text-align: right; white-space: nowrap; width: 1%; }
 .status-belajar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 14px; border: 2px solid; border-radius: var(--radius-sm); }
 .status-belajar[hidden] { display: none; }
 .status-belajar strong { display: block; color: var(--text); font-size: 0.95rem; }
@@ -1570,30 +1588,22 @@ details.aturan { margin-bottom: 12px; }
         <div class="sum-head">
           <h2 class="section-title" style="margin-bottom:2px;">🎉 Sesi Selesai!</h2>
           <p class="text-muted" id="sumSubtitle">—</p>
-          <span class="pill pill-ok" id="sumAccuracyPill">0%</span><div id="gHasil"></div>
         </div>
+        <div id="gHasil"></div>
 
         <div class="reaction"><img id="reactionImg" alt="Foto reaksi"><p id="reactionText"></p></div>
 
-        <div class="grid grid-4 mt-2">
-          <div class="kpi"><div class="kpi-label">Fast ⚡</div><div class="kpi-value" id="sumFast" style="color:var(--ok);">0</div></div>
-          <div class="kpi"><div class="kpi-label">👍 Medium</div><div class="kpi-value" id="sumMed" style="color:var(--warn);">0</div></div>
-          <div class="kpi"><div class="kpi-label">Slow 🐢</div><div class="kpi-value" id="sumSlow" style="color:#f97316;">0</div></div>
-          <div class="kpi"><div class="kpi-label">❌ Salah</div><div class="kpi-value" id="sumWrong" style="color:var(--danger);">0</div></div>
-          <div class="kpi"><div class="kpi-label">⏱️ Tidak terjawab</div><div class="kpi-value" id="sumSkip">0</div></div>
-
+        <div class="sum-laju">
+          <div><span>⚡ Fast</span><b id="sumFast" style="color:var(--ok);">0</b></div>
+          <div><span>👍 Medium</span><b id="sumMed" style="color:var(--warn);">0</b></div>
+          <div><span>🐢 Slow</span><b id="sumSlow" style="color:#f97316;">0</b></div>
         </div>
+        <p class="sum-waktu" id="sumMetaLine"></p>
 
-        <div class="row-between mt-2 text-muted" id="sumMetaLine"></div>
-
-        <div class="table-wrap mt-2">
-          <table>
-            <thead>
-              <tr><th>Kosakata</th><th>Reading</th><th>Arti</th><th>Hasil</th><th>Waktu</th><th>Status Baru</th></tr>
-            </thead>
-            <tbody id="sumTableBody"></tbody>
-          </table>
-        </div>
+        <details class="sum-rinci" id="sumRinci">
+          <summary>📋 Rincian jawaban (<span id="sumJumlah">0</span>)</summary>
+          <table><tbody id="sumTableBody"></tbody></table>
+        </details>
 
         <div class="sum-actions mt-3">
           <button class="btn btn-primary" id="sumRetryWeakBtn">🔁 Ulangi Salah / Lambat</button>
@@ -5356,32 +5366,22 @@ details.aturan { margin-bottom: 12px; }
 
     // Render summary
     $('quizSummaryView').classList.remove('hidden');
-    $('sumSubtitle').textContent = `${quiz.mode === 'typing' ? 'Ketik Hiragana' : 'Pilihan Ganda'} · ${quiz.category} · ${total} soal${earlyExit ? ' (diakhiri lebih awal)' : ''}`;
-    $('sumAccuracyPill').textContent = answered ? `Akurasi ${acc}%` : 'Akurasi —';
-    $('sumAccuracyPill').className = `pill ${!answered ? '' : acc >= 80 ? 'pill-ok' : acc >= 55 ? 'pill-warn' : 'pill-danger'}`;
+    $('sumSubtitle').textContent = `${quiz.game ? '' : (quiz.mode === 'typing' ? 'Ketik Hiragana' : 'Pilihan Ganda') + ' · '}${quiz.category} · ${total} soal${earlyExit ? ' (diakhiri lebih awal)' : ''}`;
     showReaction(correct, total);
     tampilHasil(correct, total);
     requestAnimationFrame(() => window.scrollTo(0, 0)); // mulai dari judul & foto
     $('sumFast').textContent = fast;
     $('sumMed').textContent = med;
     $('sumSlow').textContent = slow;
-    $('sumWrong').textContent = wrong;
-    $('sumSkip').textContent = skip;
-    $('sumMetaLine').innerHTML = `<span>Waktu aktif tercatat: <strong>${fmtActive(activeSec)}</strong></span><span>Rata-rata mentah: <strong>${avgSec.toFixed(1)}s/soal</strong></span>`;
+    $('sumMetaLine').textContent = `Waktu aktif ${fmtActive(activeSec)} · rata-rata ${avgSec.toFixed(1)}s per soal`;
+    $('sumJumlah').textContent = total;
+    $('sumRinci').open = false;
 
     $('sumTableBody').innerHTML = results.map(r => {
-      const resBadge = r.rating === 'fast' ? '<span class="pill pill-ok">Fast</span>'
-        : r.rating === 'med' ? '<span class="pill pill-warn">Medium</span>'
-        : r.rating === 'slow' ? '<span class="pill pill-warn">Slow</span>'
-        : r.rating === 'skip' ? '<span class="pill">Tidak terjawab</span>'
-        : '<span class="pill pill-danger">Salah</span>';
+      const [kelas, teks] = { fast: ['pill-ok', '⚡ Fast'], med: ['pill-warn', '👍 Medium'], slow: ['pill-warn', '🐢 Slow'], skip: ['', '⏱️ Habis'], wrong: ['pill-danger', '❌ Salah'] }[r.rating];
       return `<tr>
-        <td class="jp-cell">${esc(r.word.kanji)}</td>
-        <td>${esc(r.word.reading)}</td>
-        <td>${esc(r.word.meaning)}</td>
-        <td>${resBadge}</td>
-        <td class="mono">${r.elapsedSec.toFixed(1)}s</td>
-        <td>${statusBadge(r.newStatus)}</td>
+        <td><strong>${esc(r.word.kanji)}</strong> <span class="text-muted">${esc(r.word.reading)}</span><br>${esc(r.word.meaning)}</td>
+        <td><span class="pill ${kelas}">${teks}</span><br><span class="text-muted mono">${r.elapsedSec.toFixed(1)}s</span></td>
       </tr>`;
     }).join('');
 
@@ -5534,18 +5534,25 @@ details.aturan { margin-bottom: 12px; }
   }
   function tampilHasil(benar, total) {
     const g = quiz.game;
-    $('gHasil').innerHTML = '';
-    if (!g) return;
-    clearInterval(g.tick); clearTimeout(g.next);
-    const r = (state.records ||= {}), k = kunciRekor(g.type), baru = g.score > (r[k] || 0);
-    if (baru) { r[k] = g.score; saveState(); }
-    tampilRekor();
     const pb = Math.round(benar / total * 100);
     const habis = quiz.results.filter(x => x.rating === 'skip').length;
-    $('gHasil').innerHTML = `<div class="g-persen"><i style="width:${pb}%"></i></div><div class="g-angka">
-      <div><b style="color:var(--ok)">${pb}%</b><span title="Benar">✅ ${benar}</span></div>
-      <div><b style="color:var(--danger)">${100 - pb}%</b><span title="Salah">❌ ${total - benar - habis}</span>&emsp;<span title="Tidak terjawab">⏱️ ${habis}</span></div></div>
-      <p class="text-muted">${g.type === 'time' ? `⭐ ${Math.floor(g.score / 10)} bintang · ` : ''}${baru ? '🏆 Rekor baru!' : `Rekor ${r[k] || 0}`}</p>`;
+    let rekor = '';
+    if (g) {
+      clearInterval(g.tick); clearTimeout(g.next);
+      const r = (state.records ||= {}), k = kunciRekor(g.type), baru = g.score > (r[k] || 0);
+      if (baru) { r[k] = g.score; saveState(); }
+      tampilRekor();
+      rekor = `<p class="skor-rekor">${g.type === 'time' ? `⭐ ${Math.floor(g.score / 10)} bintang · ` : ''}${baru ? '🏆 Rekor baru!' : `Rekor ${r[k] || 0}`}</p>`;
+    }
+    $('gHasil').innerHTML = `<div class="skor ${pb >= 80 ? 'bagus' : pb >= 55 ? 'sedang' : 'kurang'}">
+      <b class="skor-persen">${pb}%</b><span class="text-muted">jawaban benar</span>
+      <div class="g-persen"><i style="width:${pb}%"></i></div>
+      <div class="skor-angka">
+        <div><span>✅</span><b>${benar}</b><small>Benar</small></div>
+        <div><span>❌</span><b>${total - benar - habis}</b><small>Salah</small></div>
+        <div><span>⏱️</span><b>${habis}</b><small>Habis</small></div>
+      </div>${rekor}
+    </div>`;
   }
   // Satu ikon besar di tengah + serpihan berkelip menyebar
   function efek(el, besar, serpih) {

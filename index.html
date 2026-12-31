@@ -437,7 +437,7 @@
   /* Quiz Runner */
   .quiz-wrap { max-width: 720px; margin: 0 auto; }
   #todayScheduleHint { text-align: center; text-wrap: balance; }
-  .mode-belajar .hanya-bebas, .mode-belajar #setEditBtn, .mode-belajar #setForm { display: none !important; }
+  .mode-belajar .hanya-bebas, .mode-belajar #setHint, .mode-belajar #setForm { display: none !important; }
   .hanya-belajar { display: none; }
   .mode-belajar li.hanya-belajar { display: list-item; }
   .mode-belajar #sizeChips, .mode-belajar div:has(> .row-gap > #cfgCountCustom) { display: none !important; }
@@ -1173,6 +1173,58 @@
     .mass-bar .select { width: 100%; }
     .mass-bar[hidden], .mass-bar.sembunyi { display: none; }
   }
+.mode-body{display:grid;grid-template-rows:0fr;opacity:0;visibility:hidden;transition:grid-template-rows .45s cubic-bezier(.25,.8,.25,1),opacity .3s,visibility .45s}
+.mode-body>div{overflow:hidden;min-height:0}
+.mode-card.open .mode-body{grid-template-rows:1fr;opacity:1;visibility:visible}
+.panah{display:inline-block;transition:transform .45s}
+.mode-card.open .panah{transform:rotate(180deg)}
+@media (prefers-reduced-motion:reduce){.mode-body,.panah{transition:none}}
+.g-persen{height:12px;border-radius:99px;overflow:hidden;background:var(--danger);margin:12px 0}
+.g-persen i{display:block;height:100%;background:var(--ok)}
+.g-angka{display:flex;justify-content:space-around;gap:8px;text-align:center;margin-bottom:12px}
+.g-angka b{display:block;font-size:1.8rem}
+.mode-head{all:unset;cursor:pointer;display:block;width:100%}
+.mode-head:focus-visible{outline:2px solid var(--primary)}
+.g-bar{height:12px;border-radius:99px;background:rgba(128,128,128,.25);overflow:hidden;margin-bottom:12px}
+.g-bar i{display:block;height:100%}
+.fx{position:fixed;z-index:9999;pointer-events:none;font-size:22px;filter:drop-shadow(0 0 6px gold)}
+.g-row{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-top:1px solid rgba(128,128,128,.25)}
+.g-waktu{white-space:nowrap}
+
+/* ===== Perapian ===== */
+.status-belajar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 14px; border: 2px solid; border-radius: var(--radius-sm); }
+.status-belajar[hidden] { display: none; }
+.status-belajar strong { display: block; color: var(--text); font-size: 0.95rem; }
+.status-belajar small { display: block; color: var(--muted); }
+.status-belajar b { flex-shrink: 0; min-width: 76px; text-align: center; padding: 6px 14px; border-radius: 99px; color: #fff; font-size: 0.95rem; letter-spacing: 0.04em; }
+.status-belajar.nyala { border-color: #15803d; background: rgba(21, 128, 61, 0.12); }
+.status-belajar.nyala b { background: #15803d; }
+.status-belajar.mati { border-color: #dc2626; background: rgba(220, 38, 38, 0.08); }
+.status-belajar.mati b { background: #dc2626; }
+@media (hover: none) and (pointer: coarse) { .hint-keyboard { display: none !important; } }
+details.aturan { margin-bottom: 12px; }
+#wordFilterPanel label { min-width: 0; }
+#wordFilterPanel .pill { white-space: normal; min-width: 0; overflow-wrap: anywhere; }
+@media (max-width: 340px) {
+  .topbar-inner { padding: 0 8px; gap: 6px; }
+  .brand { font-size: 0.88rem; }
+  .top-actions { gap: 4px; }
+  .icon-btn { width: 30px; height: 30px; }
+  #clockChip { gap: 3px; }
+  #clockChip .pill { padding: 3px 4px; gap: 3px; font-size: 0.66rem; }
+}
+/* Daftar kotoba jadi kartu di HP, tanpa geser samping */
+@media (max-width: 600px) {
+  table:has(> #wordTableBody) { display: block; width: 100%; min-width: 0; }
+  table:has(> #wordTableBody) thead { display: none; }
+  #wordTableBody { display: block; }
+  #wordTableBody tr { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; padding: 10px 12px; border-bottom: 1px solid var(--border); }
+  #wordTableBody td, #wordTableBody td:nth-child(3) { display: block; border: 0; padding: 0; min-width: 0; max-width: 100%; white-space: normal; overflow-wrap: anywhere; }
+  #wordTableBody td:nth-child(1) .pilih-kata { max-width: 100%; }
+  #wordTableBody td:nth-child(3) { flex-basis: 100%; }
+  #wordTableBody td:nth-child(8) { margin-left: auto; }
+  #wordTableBody td[colspan] { flex-basis: 100%; }
+}
 </style>
 </head>
 <body>
@@ -1334,9 +1386,10 @@
   <section id="tab-kuis" class="tab-panel">
     <!-- Config View -->
     <div id="quizConfigView" class="quiz-wrap">
-      <div class="card">
-        <h1 class="section-title">🎯 Mulai Kuis Kotoba</h1>
-        <p class="section-sub">Pilih mode, tema, dan jumlah kata.</p>
+      <div class="card mode-card">
+        <h1 class="section-title"><button type="button" class="mode-head" aria-expanded="false">🎯 Mulai Kuis Kotoba <span class="panah">▾</span></button></h1>
+        <p class="section-sub">Latihan santai: pilih mode, tema, dan jumlah kata.</p>
+        <div class="mode-body"><div>
 
         <div class="mb-2">
           <label class="label">🎮 Mode Latihan</label>
@@ -1433,14 +1486,23 @@
           </ul>
         </details>
 
-        <div class="row-between mt-3">
-          <div class="text-muted" style="font-size:0.8rem;">
+        <div class="text-muted hint-keyboard" style="font-size:0.8rem;">
             Pintasan: <span class="kbd">1</span>–<span class="kbd">4</span> pilih jawaban · <span class="kbd">Enter</span> lanjut / kirim · <span class="kbd">Esc</span> keluar
           </div>
+</div></div>
+        <div class="row-between mt-3">
           <button class="btn btn-primary" id="startQuizBtn" style="min-width:168px;">▶️ Mulai Sesi Sekarang</button>
         </div>
       </div>
-    </div>
+    <div class="card mode-card"><h2 class="section-title"><button type="button" class="mode-head" aria-expanded="false">❤️ Death Match <span class="panah">▾</span></button></h2>
+<p class="section-sub">Bertahan selama nyawa masih ada. Rekor: <b id="rec_death">0</b></p>
+<div class="mode-body mb-2"><div><div id="set_death"></div><p class="text-muted">3 nyawa, 10 detik per soal (Ketik Hiragana 15 detik). Salah atau waktu habis −1 nyawa, 10 benar beruntun +1 (maks. 5).</p></div></div>
+<button class="btn btn-primary" data-game="death">▶️ Mulai Sesi</button></div>
+<div class="card mode-card"><h2 class="section-title"><button type="button" class="mode-head" aria-expanded="false">⏱️ Kejar Waktu <span class="panah">▾</span></button></h2>
+<p class="section-sub">Kumpulkan bintang sebelum waktu habis. Rekor: <b id="rec_time">0</b></p>
+<div class="mode-body mb-2"><div><div id="set_time"></div><p class="text-muted">Tiap 10 jawaban benar dapat ⭐. Salah memotong waktu 5 detik.</p></div></div>
+<button class="btn btn-primary" data-game="time">▶️ Mulai Sesi</button></div>
+</div>
 
     <!-- Active Runner View -->
     <div id="quizRunnerView" class="quiz-wrap hidden">
@@ -1482,7 +1544,7 @@
           <input type="text" class="typing-input" id="typingInput" lang="ja" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="Ketik dalam hiragana...">
           <div class="row-between">
             <button class="btn btn-outline btn-sm" id="toggleKanaPadBtn" type="button">Bantuan Hiragana</button>
-            <button class="btn btn-primary" id="submitTypingBtn" type="button">Periksa (Enter)</button>
+            <button class="btn btn-primary" id="submitTypingBtn" type="button">Periksa <span class="hint-keyboard">(Enter)</span></button>
           </div>
           <div class="kana-pad hidden" id="kanaPad"></div>
         </div>
@@ -1497,7 +1559,7 @@
           </div>
           <div class="fb-note" id="fbNoteLine"></div>
         </div>
-        <button class="btn btn-primary btn-sm" id="nextQuestionBtn">Lanjut (Enter) →</button>
+        <button class="btn btn-primary btn-sm" id="nextQuestionBtn">Lanjut <span class="hint-keyboard">(Enter)</span> →</button>
       </div>
     </div>
 
@@ -1507,7 +1569,7 @@
         <div class="sum-head">
           <h2 class="section-title" style="margin-bottom:2px;">🎉 Sesi Selesai!</h2>
           <p class="text-muted" id="sumSubtitle">—</p>
-          <span class="pill pill-ok" id="sumAccuracyPill">0%</span>
+          <span class="pill pill-ok" id="sumAccuracyPill">0%</span><div id="gHasil"></div>
         </div>
 
         <div class="reaction"><img id="reactionImg" alt="Foto reaksi"><p id="reactionText"></p></div>
@@ -1561,15 +1623,16 @@
             <h2 class="card-title">⚙️ Pengaturan Target &amp; Jendela Belajar</h2>
             <p class="card-sub" id="setHint" hidden>Target harian kelipatan 7.</p>
           </div>
-          <button type="button" class="btn btn-outline btn-sm" id="setEditBtn" aria-expanded="false">✏️ Edit</button>
+          
         </div>
 
-        <div class="belajar-box">
+        <p class="text-muted" id="belajarRingkas" style="margin:0 0 8px"></p>
+        <div class="set-ringkas" id="setSummary"></div>
+                <div class="belajar-box" id="belajarBox" hidden>
           <label class="belajar-saklar"><span><strong>📘 Mode Belajar</strong><small>Mode menghafal dari nol, 35 kata per hari, 7 per sesi. Target dan jam belajar dikunci.</small></span><input type="checkbox" id="belajarToggle" role="switch"></label>
           <p class="text-muted" id="belajarStatus"></p>
           <button type="button" class="btn btn-outline btn-sm" id="belajarPulihkan" hidden>↩️ Pulihkan progres lama</button>
         </div>
-        <div class="set-ringkas" id="setSummary"></div>
         <div class="row-gap set-form mt-2" id="setForm" hidden>
             <label class="label" style="margin:0;">Target/Hari:</label>
             <select class="select" id="dailyTargetSelect" style="width:auto;">
@@ -1593,7 +1656,8 @@
           </div>
           <div class="progress-track"><div class="progress-fill" id="weeklyReviewBar" style="width:0%"></div></div>
         </div>
-      </div>
+      <button type="button" class="btn btn-outline btn-sm mt-2" id="setEditBtn" aria-expanded="false" style="width:100%">✏️ Edit</button>
+</div>
 
       <div class="card hanya-bebas">
         <div class="card-header">
@@ -2842,7 +2906,7 @@
     {"id": "k3_0826", "kanji": "下着", "reading": "したぎ", "meaning": "bawahan / pakaian dalam", "category": "Pakaian & Aksesori", "level": "N4", "notes": ""},
     {"id": "k3_0827", "kanji": "ジャケット", "reading": "ジャケット", "meaning": "jaket", "category": "Pakaian & Aksesori", "level": "N4", "notes": ""},
     {"id": "k3_0828", "kanji": "シャツ", "reading": "シャツ", "meaning": "kemeja", "category": "Pakaian & Aksesori", "level": "N5", "notes": ""},
-    {"id": "k3_0829", "kanji": "Tシャツ", "reading": "Tシャツ", "meaning": "baju kaos / T-shirt", "category": "Pakaian & Aksesori", "level": "N5", "notes": ""},
+    {"id": "k3_0829", "kanji": "Tシャツ", "reading": "ティーシャツ", "meaning": "baju kaos / T-shirt", "category": "Pakaian & Aksesori", "level": "N5", "notes": ""},
     {"id": "k3_0830", "kanji": "スーツ", "reading": "スーツ", "meaning": "baju jas (setelan)", "category": "Pakaian & Aksesori", "level": "N5", "notes": ""},
     {"id": "k3_0831", "kanji": "ベルト", "reading": "ベルト", "meaning": "sabuk", "category": "Pakaian & Aksesori", "level": "N4", "notes": ""},
     {"id": "k3_0832", "kanji": "パンツ", "reading": "パンツ", "meaning": "celana / celana dalam", "category": "Pakaian & Aksesori", "level": "N5", "notes": ""},
@@ -3724,6 +3788,7 @@
   function perbaikiBentuk(words) {
     const bawaan = new Map(DEFAULT_WORDS.map(w => [w.id, w]));
     (words || []).forEach(w => {
+      if (w.reading === 'Tシャツ') w.reading = 'ティーシャツ';
       const d = bawaan.get(w.id);
       if (d && d.kanji === w.kanji && /ます$/.test(w.reading) && !/ます$/.test(d.reading)) w.reading = d.reading;
     });
@@ -3881,6 +3946,16 @@
     $('confirmCancelBtn').onclick = cleanup;
     $('confirmOkBtn').onclick = () => { cleanup(); onOk(); };
   }
+  // Esc menutup jendela yang terbuka (flashcard punya penanganan sendiri)
+  document.addEventListener('keydown', e => {
+    if (e.key !== 'Escape') return;
+    const jendela = [['confirmModal', 'confirmCancelBtn'], ['notifModal', 'closeNotifBtn'], ['wordModal', 'closeWordModal'], ['daySchedModal', 'closeDsModal'], ['themeModal', 'closeThemeModal']]
+      .find(([id]) => $(id).classList.contains('open'));
+    if (!jendela) return;
+    e.preventDefault();
+    e.stopImmediatePropagation();
+    $(jendela[1]).click();
+  }, true);
   function shuffle(arr) {
     const a = arr.slice();
     for (let i = a.length - 1; i > 0; i--) {
@@ -3926,15 +4001,17 @@
   }
   const getWeeklyGoal = () => state.settings.weeklyMasterGoal || 35;
 
+  const STREAK_MIN_SEC = 300;
+  const hariStreak = rec => !!rec && (rec.activeSec || 0) > STREAK_MIN_SEC;
   function getStreakDays() {
     let streak = 0;
     const now = new Date();
     const todayKey = localDateKey(now);
-    const startOffset = (state.daily[todayKey] && state.daily[todayKey].answered > 0) ? 0 : 1;
+    const startOffset = hariStreak(state.daily[todayKey]) ? 0 : 1;
     for (let i = startOffset; i < 365; i++) {
       const d = new Date(now.getFullYear(), now.getMonth(), now.getDate() - i);
       const rec = state.daily[localDateKey(d)];
-      if (rec && rec.answered > 0) streak++;
+      if (hariStreak(rec)) streak++;
       else break;
     }
     return streak;
@@ -4425,9 +4502,11 @@
   $('quickStart7').addEventListener('click', () => launchQuiz({ mode: 'mc', category: 'Semua', status: 'smart', count: 7 }));
   $('quickStartTyping').addEventListener('click', () => launchQuiz({ mode: 'typing', category: 'Semua', status: 'smart', count: 7 }));
   $('quickStartWeak').addEventListener('click', () => {
-    const weakCount = state.words.filter(w => getWordProg(w.id).status === 'weak').length;
+    const lemah = state.words.filter(w => getWordProg(w.id).status === 'weak');
+    const weakCount = lemah.length;
     if (!weakCount) { toast('Belum ada Kata Lemah! Coba mulai sesi 7 kata dulu.'); return; }
-    launchQuiz({ mode: 'mc', category: 'Semua', status: 'weak', count: Math.max(7, Math.ceil(weakCount / 7) * 7) });
+    if (belajarAktif()) { launchQuiz({ mode: 'mc', category: 'Semua', customWords: lemah }); return; }
+    launchQuiz({ mode: 'mc', category: 'Semua', status: 'weak', count: Math.min(49, Math.max(7, Math.ceil(weakCount / 7) * 7)) });
   });
 
   // ================= MODE BELAJAR (menghafal) =================
@@ -4477,7 +4556,12 @@
   function susunBelajar(opts) {
     const b = state.belajar, st = statusBelajar();
     const byId = new Map(state.words.map(w => [w.id, w]));
-    if (opts.retry && opts.customWords && opts.customWords.every(w => b.kenal[w.id])) return { kata: shuffle(opts.customWords).slice(0, PER_SESI_BELAJAR), label: 'Mode Belajar · Ulangi' };
+    // latihan pilihan (ulangi, kata lemah, filter): hanya kata yang sudah ditemui atau jatah hari ini
+    if (opts.customWords && (opts.retry || !st.sisa.length)) {
+      const kata = opts.customWords.filter(w => b.kenal[w.id] || st.ids.includes(w.id));
+      if (kata.length) return { kata: shuffle(kata).slice(0, PER_SESI_BELAJAR), label: opts.retry ? 'Mode Belajar · Ulangi' : 'Mode Belajar · Pilihan' };
+      if (!opts.retry) { toast('Di Mode Belajar, latihan hanya untuk kata yang sudah ditemui atau jatah hari ini.', 4000); return null; }
+    }
     if (st.sisa.length) {
       if (!st.jatah) { toast(teksBelajar(st), 4000); return null; }
       return { kata: shuffle(st.sisa).slice(0, Math.min(st.jatah, PER_SESI_BELAJAR)).map(id => byId.get(id)), label: 'Review Mingguan', review: true };
@@ -4506,6 +4590,8 @@
     const on = belajarAktif();
     document.body.classList.toggle('mode-belajar', on);
     $('belajarToggle').checked = on;
+    $('belajarRingkas').className = `status-belajar ${on ? 'nyala' : 'mati'}`;
+    $('belajarRingkas').innerHTML = `<span><strong>📘 Mode Belajar</strong><small>${on ? 'Sedang aktif' : 'Sedang mati'}</small></span><b>${on ? '✓ ON' : '✕ OFF'}</b>`;
     $('belajarPulihkan').hidden = !state.cadangan;
     const st = on ? statusBelajar() : null;
     $('belajarStatus').textContent = on ? teksBelajar(st) : 'Mati: bebas belajar apa saja.';
@@ -4558,16 +4644,16 @@
   // ================= QUIZ CONFIG & RUNNER =================
   const quizCfg = { mode: 'mc', category: 'Semua', size: '7' };
 
-  function refreshCategoryChips() {
+  function refreshCategoryChips(box = $('categoryChips'), cfg = quizCfg) {
     const cats = ['Semua', ...allCategories()];
-    if (quizCfg.category !== 'Semua') {
-      const sisa = [].concat(quizCfg.category).filter(c => c !== 'Semua' && cats.includes(c));
-      quizCfg.category = sisa.length ? sisa : 'Semua';
+    if (cfg.category !== 'Semua') {
+      const sisa = [].concat(cfg.category).filter(c => c !== 'Semua' && cats.includes(c));
+      cfg.category = sisa.length ? sisa : 'Semua';
     }
-    const box = $('categoryChips');
+    
     const posisi = box.scrollTop;
     box.innerHTML = cats.map(c => {
-      const aktif = [].concat(quizCfg.category).includes(c);
+      const aktif = [].concat(cfg.category).includes(c);
       const jumlah = c === 'Semua' ? state.words.length : state.words.filter(w => w.category === c).length;
       return `<button type="button" class="tema-item${aktif ? ' active' : ''}" data-cat="${esc(c)}" aria-pressed="${aktif}">
         ${c === 'Semua' ? '<strong>Semua</strong>' : `<span ${pillTema(c)}>${esc(c)}</span>`}
@@ -4577,10 +4663,10 @@
     box.querySelectorAll('.tema-item').forEach(btn => {
       btn.addEventListener('click', () => {
         const c = btn.dataset.cat;
-        const pilih = [].concat(quizCfg.category).filter(x => x !== 'Semua');
+        const pilih = [].concat(cfg.category).filter(x => x !== 'Semua');
         const baru = pilih.includes(c) ? pilih.filter(x => x !== c) : [...pilih, c];
-        quizCfg.category = c === 'Semua' || !baru.length ? 'Semua' : baru;
-        refreshCategoryChips();
+        cfg.category = c === 'Semua' || !baru.length ? 'Semua' : baru;
+        refreshCategoryChips(box, cfg);
         updateAvailablePool();
       });
     });
@@ -4672,7 +4758,7 @@
     'る','れ','ろ','わ','を','ん','が','ぎ','ぐ','げ',
     'ご','ざ','じ','ず','ぜ','ぞ','だ','ぢ','づ','で',
     'ど','ば','び','ぶ','べ','ぼ','ぱ','ぴ','ぷ','ぺ',
-    'ぽ','ゃ','ゅ','ょ','っ','ー','⌫'
+    'ぽ','ぁ','ぃ','ぅ','ぇ','ぉ','ゃ','ゅ','ょ','っ','ー','⌫'
   ];
   $('kanaPad').innerHTML = KANA_CHARS.map(ch =>
     `<button type="button" class="kana-key" data-k="${ch}">${ch}</button>`
@@ -4741,6 +4827,7 @@
   }
 
   function launchQuiz(opts) {
+    quiz.game = null;
     const mode = opts.mode || quizCfg.mode;
     let category = opts.category || quizCfg.category;
     const statusFilter = opts.status || $('cfgStatus').value;
@@ -4859,7 +4946,7 @@
       const disp = $('timerDisplay');
       disp.textContent = `${sec.toFixed(1)}s`;
       if (sec >= HINT_SEC + tambahan() && !quiz.hinted) showHint();
-      if (sec >= batasWaktu()) { timeUp(); return; }
+      if (sec >= (quiz.game?.type === 'death' && quiz.mode === 'mc' ? 10 : batasWaktu())) { timeUp(); return; }
 
       const barPct = Math.min(100, (sec / (th.med * 1.25)) * 100);
       const fill = $('timerBarFill');
@@ -4890,6 +4977,7 @@
     $('qHint').classList.add('hidden');
     $('quizCounter').textContent = `${quiz.index + 1} / ${quiz.items.length}`;
     $('quizProgressFill').style.width = `${(quiz.index / quiz.items.length) * 100}%`;
+    if (quiz.game) gameHud(); else { $('quizProgressFill').style.background = ''; $('quizProgressFill').parentElement.style.height = '6px'; }
     $('quizCard').className = 'quiz-card';
     $('feedbackBox').className = 'feedback-box';
     $('qCategoryPill').textContent = w.category || 'Umum';
@@ -5080,12 +5168,13 @@
     if (!Array.isArray(dRec.words)) dRec.words = [];
     if (!skipped && !dRec.words.includes(word.id)) dRec.words.push(word.id);
 
-    catatBelajar(word.id);
+    if (!skipped) catatBelajar(word.id); // waktu habis: belum dihitung ditemui / direview
     saveState();
 
     quiz.results.push({
       word, isCorrect, rating, elapsedSec, activeSec, userInputLabel, newStatus: p.status
     });
+    if (quiz.game) gameAfter(rating);
 
     // Show feedback UI
     const card = $('quizCard');
@@ -5101,7 +5190,7 @@
 
     };
     $('fbStatus').textContent = labels[rating];
-    $('fbTimeBadge').textContent = `${elapsedSec.toFixed(2)}s (Fast ≤${th.fast.toFixed(1)}s)`;
+    $('fbTimeBadge').textContent = `${elapsedSec.toFixed(2)}s`;
     // Jawaban tampil langsung di tempat soal: furigana di atas, arti + contoh di bawah
     $('qMainText').className = 'quiz-word';
     $('qMainText').innerHTML = word.kanji !== word.reading ? `<ruby>${esc(word.kanji)}<rt>${esc(word.reading)}</rt></ruby>` : esc(word.kanji);
@@ -5111,7 +5200,7 @@
     $('qHint').classList.add('hidden');
     $('fbNoteLine').innerHTML = `<strong>${esc(ejek(rating, elapsedSec, th.fast))}</strong>${masteryNote.startsWith('🎉') ? '<br>' + esc(masteryNote) : ''}`;
     $('quizActions').classList.remove('hidden');
-    $('nextQuestionBtn').textContent = (quiz.index + 1 >= quiz.items.length) ? 'Lihat Ringkasan (Enter)' : 'Lanjut (Enter) →';
+    $('nextQuestionBtn').innerHTML = (quiz.index + 1 >= quiz.items.length) ? 'Lihat Ringkasan <span class="hint-keyboard">(Enter)</span>' : 'Lanjut <span class="hint-keyboard">(Enter)</span> →';
     if (quiz.mode === 'typing' && hasJapaneseVoice()) {
       $('speakBtn').classList.remove('hidden');
       speakJa(word.reading || word.kanji);
@@ -5149,7 +5238,10 @@
 
     const w = quiz.items[quiz.index];
     const userNorm = normalizeKana(raw);
-    const isCorrect = acceptedReadings(w.reading).includes(userNorm.replace(/[〜～]/g, ''));
+    // Soal dari arti: semua kata dengan arti dan tema yang sama dianggap benar
+    const dariArti = $('qMainText').classList.contains('meaning-prompt');
+    const sah = [w, ...(dariArti ? state.words.filter(x => x.meaning === w.meaning && x.category === w.category) : [])];
+    const isCorrect = sah.some(x => acceptedReadings(x.reading).includes(userNorm.replace(/[〜～]/g, '')));
 
     inp.disabled = true;
     $('submitTypingBtn').disabled = true;
@@ -5173,6 +5265,12 @@
     try { window.speechSynthesis.cancel(); } catch (e) {}
   }
   function advanceQuestion() {
+    if (quiz.game && quiz.active) {
+      if (!quiz.answered) return;
+      clearTimeout(quiz.game.next);
+      if (quiz.game.type === 'death' && quiz.game.lives <= 0) return finishQuiz(false);
+      if (quiz.index + 1 >= quiz.items.length) quiz.items.push(...shuffle(quiz.game.pool));
+    }
     if (!quiz.active || !quiz.answered) return;
     stopSpeak();
     if (quiz.index + 1 >= quiz.items.length) finishQuiz(false);
@@ -5214,11 +5312,12 @@
     stopSpeak();
     stopTimer();
     const results = quiz.results;
-    const completed = results.length === quiz.items.length;
+    const completed = quiz.game ? !earlyExit : results.length === quiz.items.length;
     quiz.active = false;
     $('quizRunnerView').classList.add('hidden');
 
     if (!results.length) {
+      if (quiz.game && !earlyExit) toast('Waktu habis, belum ada soal yang dijawab.');
       $('quizConfigView').classList.remove('hidden');
       return;
     }
@@ -5238,7 +5337,7 @@
     // Save session log
     const tKey = localDateKey();
     if (!state.daily[tKey]) state.daily[tKey] = { activeSec: 0, answered: 0, correct: 0, fast: 0, sessions: 0, words: [] };
-    if (total > 5) {
+    if (quiz.game ? total > 10 : total > 5) {
       state.daily[tKey].sessions = (state.daily[tKey].sessions || 0) + 1;
       state.sessions.unshift({
       id: quiz.sessionId,
@@ -5260,6 +5359,7 @@
     $('sumAccuracyPill').textContent = answered ? `Akurasi ${acc}%` : 'Akurasi —';
     $('sumAccuracyPill').className = `pill ${!answered ? '' : acc >= 80 ? 'pill-ok' : acc >= 55 ? 'pill-warn' : 'pill-danger'}`;
     showReaction(correct, total);
+    tampilHasil(correct, total);
     requestAnimationFrame(() => window.scrollTo(0, 0)); // mulai dari judul & foto
     $('sumFast').textContent = fast;
     $('sumMed').textContent = med;
@@ -5285,12 +5385,19 @@
     }).join('');
 
     const retryWords = results.filter(r => r.rating !== 'fast' && r.rating !== 'med').map(r => r.word);
-    $('sumRetryWeakBtn').disabled = retryWords.length === 0;
-    $('sumRetryWeakBtn').onclick = () => launchQuiz({ mode: quiz.mode, category: quiz.categoryFilter, customWords: retryWords, retry: true });
+    const jenisGame = quiz.game && quiz.game.type;
+    $('sumRetryWeakBtn').textContent = jenisGame ? '🔁 Main Lagi' : '🔁 Ulangi Salah / Lambat';
+    $('sumRetryWeakBtn').disabled = !jenisGame && retryWords.length === 0;
+    $('sumRetryWeakBtn').onclick = jenisGame
+      ? () => startGame(jenisGame)
+      : () => launchQuiz({ mode: quiz.mode, category: quiz.categoryFilter, customWords: retryWords, retry: true });
+    const sesiGame = !!quiz.game;
+    $('sumNextBatchBtn').textContent = sesiGame ? '⚙️ Atur Sesi' : '⏭️ Sesi Berikutnya';
     $('sumNextBatchBtn').onclick = () => {
       $('quizSummaryView').classList.add('hidden');
       $('quizConfigView').classList.remove('hidden');
-      launchQuiz({ mode: quiz.mode, category: quiz.categoryFilter, status: quiz.statusFilter === 'seen' ? 'seen' : 'smart', count: Math.max(7, Math.ceil(total / 7) * 7) });
+      if (sesiGame) { window.scrollTo(0, 0); return; }
+      launchQuiz({ mode: quiz.mode, category: quiz.categoryFilter, status: quiz.statusFilter, count: Math.max(7, Math.ceil(total / 7) * 7) });
     };
     $('sumBackHomeBtn').onclick = () => {
       $('quizSummaryView').classList.add('hidden');
@@ -5326,6 +5433,143 @@
     }
   });
 
+  // ===== Death Match & Kejar Waktu (memakai mesin Kuis Kotoba) =====
+  const gameCfg = { death: { mode: 'mc', category: 'Semua' }, time: { mode: 'mc', category: 'Semua' } };
+  const nilai = (g, k) => $('set_' + g).querySelector(`[data-k="${k}"]`)?.value;
+  const menit = () => Math.min(60, Math.max(1, parseInt(nilai('time', 'menit'), 10) || 5));
+  const kunciRekor = g => g === 'death' || menit() === 5 ? g : g + menit();
+  const tampilRekor = () => ['death', 'time'].forEach(g => $('rec_' + g).textContent = state.records?.[kunciRekor(g)] || 0);
+
+  function buatSetelan(g) {
+    const box = $('set_' + g), cfg = gameCfg[g];
+    const pilih = (k, label, isi, kelas = '') => `<div class="mb-2 ${kelas}"><label class="label">${label}</label><select class="select" data-k="${k}">${isi}</select></div>`;
+    box.innerHTML = `<label class="label">🎮 Mode Latihan</label><div class="chip-group mb-2"><button type="button" class="chip active" data-mode="mc">🔘 Pilihan Ganda</button><button type="button" class="chip" data-mode="typing">⌨️ Ketik Hiragana</button></div>`
+      + pilih('direction', '🧭 Arah Pertanyaan', $('cfgDirection').innerHTML, 'untuk-mc')
+      + pilih('typingPrompt', '💡 Petunjuk (Ketik Hiragana)', $('cfgTypingPrompt').innerHTML, 'untuk-ketik hidden')
+      + pilih('furigana', '👓 Tampilan Bacaan', $('cfgFurigana').innerHTML)
+      + (g === 'time' ? '<div class="mb-2"><label class="label">⏱️ Durasi (menit)</label><input type="number" class="input" data-k="menit" min="1" max="60" value="5"></div>' : '')
+      + pilih('status', '🎯 Filter Status', $('cfgStatus').innerHTML, 'hanya-bebas')
+      + '<div class="mb-2 hanya-bebas"><label class="label">🏷️ Tema / Kategori</label><div class="tema-list"></div></div>';
+    box.querySelector('[data-k="status"]').value = 'all';
+    box.querySelectorAll('[data-mode]').forEach(b => b.addEventListener('click', () => {
+      cfg.mode = b.dataset.mode;
+      box.querySelectorAll('[data-mode]').forEach(x => x.classList.toggle('active', x === b));
+      box.querySelector('.untuk-mc').classList.toggle('hidden', cfg.mode !== 'mc');
+      box.querySelector('.untuk-ketik').classList.toggle('hidden', cfg.mode !== 'typing');
+    }));
+    box.addEventListener('input', tampilRekor);
+  }
+  ['death', 'time'].forEach(buatSetelan);
+  tampilRekor();
+  document.querySelectorAll('.mode-head').forEach(h => h.addEventListener('click', () => {
+    const card = h.closest('.mode-card'), buka = !card.classList.contains('open');
+    const g = card.querySelector('[data-game]')?.dataset.game;
+    if (buka && g) refreshCategoryChips($('set_' + g).querySelector('.tema-list'), gameCfg[g]);
+    document.querySelectorAll('.mode-card').forEach(x => {
+      x.classList.toggle('open', x === card && buka);
+      x.querySelector('.mode-head').setAttribute('aria-expanded', x === card && buka);
+    });
+  }));
+
+  function startGame(type) {
+    if (quiz.active) return;
+    const cfg = gameCfg[type], mode = cfg.mode, belajar = belajarAktif();
+    let direction = nilai(type, 'direction');
+    if (belajar && direction === 'ja_kana') direction = 'ja_id';
+    const typingPrompt = nilai(type, 'typingPrompt');
+    let pool;
+    if (belajar) { // hanya kata Mode Belajar yang sedang berjalan
+      const st = statusBelajar(), ids = new Set(st.sisa.length ? st.sisa : st.ids);
+      pool = state.words.filter(w => ids.has(w.id));
+    } else pool = getFilteredPool(cfg.category, nilai(type, 'status'));
+    if (mode === 'typing' ? typingPrompt !== 'meaning_only' : direction === 'ja_kana') pool = pool.filter(hasKanjiReading);
+    if (!pool.length) { toast('Tidak ada kosakata yang cocok dengan pengaturan ini.'); return; }
+    const nama = type === 'death' ? '❤️ Death Match' : `⏱️ Kejar Waktu ${menit()} mnt`;
+    const g = { type, pool, lives: 3, run: 0, score: 0, total: menit() * 60000, left: menit() * 60000, last: performance.now() };
+    Object.assign(quiz, {
+      active: true, game: g, sessionId: `sess_${Date.now()}_${type}`, mode, direction, typingPrompt,
+      showFurigana: nilai(type, 'furigana') === 'show', categoryFilter: cfg.category,
+      category: `${nama} · ${belajar ? 'Mode Belajar' : [].concat(cfg.category).join(', ')}`,
+      statusFilter: nilai(type, 'status'), isReview: false, items: shuffle(pool), index: 0, results: [], answered: false
+    });
+    switchTab('kuis');
+    $('quizConfigView').classList.add('hidden');
+    $('quizSummaryView').classList.add('hidden');
+    $('quizRunnerView').classList.remove('hidden');
+    $('quizModePill').textContent = mode === 'typing' ? 'Ketik Hiragana' : 'Pilihan Ganda';
+    renderQuestion();
+    if (type === 'time') g.tick = setInterval(() => {
+      const now = performance.now(), dt = Math.min(250, now - g.last);
+      g.last = now;
+      if (!quiz.active || quiz.game !== g) return clearInterval(g.tick);
+      if (document.hidden || document.querySelector('.modal-backdrop.open')) return;
+      g.left -= dt;
+      gameHud();
+      if (g.left <= 0) finishQuiz(false);
+    }, 100);
+    window.scrollTo(0, 0);
+  }
+  function gameHud() {
+    const g = quiz.game, fill = $('quizProgressFill'), death = g.type === 'death';
+    const s = Math.max(0, Math.ceil(g.left / 1000)), sisa = Math.max(0, g.left / g.total * 100);
+    $('quizCounter').textContent = death ? `${'❤️'.repeat(Math.max(0, g.lives)) || '💀'} · ${g.score}`
+      : `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')} · ⭐ ${Math.floor(g.score / 10)}`;
+    fill.parentElement.style.height = death ? '6px' : '12px';
+    fill.style.width = death ? '0%' : `${sisa}%`;
+    fill.style.background = sisa > 50 ? 'var(--ok)' : sisa > 20 ? 'var(--warn)' : 'var(--danger)';
+  }
+  function gameAfter(rating) {
+    const g = quiz.game, ok = ['fast', 'med', 'slow'].includes(rating);
+    if (ok) {
+      g.score++; g.run++;
+      if (g.type === 'death' && g.run % 10 === 0 && g.lives < 5) { g.lives++; toast('❤️ Nyawa bertambah!'); }
+      if (g.type === 'time' && g.score % 10 === 0) efek($('quizCard'), '⭐', ['✨', '🌟', '⭐']);
+    } else {
+      g.run = 0;
+      if (g.type === 'death') { g.lives--; efek($('quizCounter'), '💥', ['💔', '🔥', '💥']); } else g.left -= 5000;
+    }
+    gameHud();
+    g.next = setTimeout(() => { if (quiz.active && quiz.game === g) advanceQuestion(); }, ok ? 700 : 1800);
+  }
+  function tampilHasil(benar, total) {
+    const g = quiz.game;
+    $('gHasil').innerHTML = '';
+    if (!g) return;
+    clearInterval(g.tick); clearTimeout(g.next);
+    const r = (state.records ||= {}), k = kunciRekor(g.type), baru = g.score > (r[k] || 0);
+    if (baru) { r[k] = g.score; saveState(); }
+    tampilRekor();
+    const pb = Math.round(benar / total * 100);
+    const habis = quiz.results.filter(x => x.rating === 'skip').length;
+    $('gHasil').innerHTML = `<div class="g-persen"><i style="width:${pb}%"></i></div><div class="g-angka">
+      <div><b style="color:var(--ok)">${pb}%</b>Benar (${benar})</div>
+      <div><b style="color:var(--danger)">${100 - pb}%</b>Salah (${total - benar - habis}) · Habis waktu (${habis})</div></div>
+      <p class="text-muted">${g.type === 'time' ? `⭐ ${Math.floor(g.score / 10)} bintang · ` : ''}${baru ? '🏆 Rekor baru!' : `Rekor ${r[k] || 0}`}</p>`;
+  }
+  // Satu ikon besar di tengah + serpihan berkelip menyebar
+  function efek(el, besar, serpih) {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const r = el.getBoundingClientRect();
+    for (let i = 0; i <= 18; i++) {
+      const p = document.createElement('span');
+      p.className = 'fx';
+      p.textContent = i ? serpih[i % serpih.length] : besar;
+      p.style.left = `${r.left + r.width / 2}px`;
+      p.style.top = `${r.top + r.height / 2}px`;
+      document.body.appendChild(p);
+      const sudut = i / 18 * 2 * Math.PI, jarak = i ? 60 + Math.random() * 90 : 0;
+      const pos = (k, skala) => `translate(-50%,-50%) translate(${Math.cos(sudut) * jarak * k}px,${Math.sin(sudut) * jarak * k}px) scale(${skala})`;
+      p.animate([
+        { transform: pos(0, .2), opacity: 0 },
+        { transform: pos(.5, i ? 1.3 : 4), opacity: 1 },
+        { transform: pos(.75, i ? .7 : 3.2), opacity: .3 },
+        { transform: pos(.9, i ? 1.2 : 3.6), opacity: 1 },
+        { transform: pos(1, i ? .4 : 4.5), opacity: 0 }
+      ], { duration: 1100, easing: 'ease-out' }).onfinish = () => p.remove();
+    }
+  }
+  document.querySelectorAll('[data-game]').forEach(b => b.addEventListener('click', () => startGame(b.dataset.game)));
+
   // ================= SET & JADWAL MINGGUAN =================
   function renderSchedule() {
     $('dailyTargetSelect').value = String(state.settings.dailyTarget);
@@ -5346,7 +5590,7 @@
       return `<div class="day-card${isToday ? ' today' : ''}${done ? ' done' : ''}">
         <div class="day-card-head">
           <span>${esc(s.label)}</span>
-          <span>${isToday ? '<span class="pill pill-hariini">📍 Hari ini</span>' : ''}${done ? ' <span class="pill pill-ok">✓ Latihan</span>' : ''}</span>
+          <span>${done ? ' <span class="pill pill-ok">✓ Latihan</span>' : ''}</span>
         </div>
         <div style="font-weight:700;color:var(--primary);">${s.category === 'Semua' ? 'Semua' : `<span ${pillTema(s.category)}>${esc(s.category)}</span>`}</div>
         <div class="text-muted" style="font-size:0.75rem;">${s.mode === 'typing' ? 'Ketik Hiragana' : 'Pilihan Ganda'} · <strong>${s.count} kata</strong></div>
@@ -5372,6 +5616,7 @@
   function bukaPengaturan(buka) {
     const ubah = () => {
       $('setForm').hidden = !buka; $('setHint').hidden = !buka; $('setSummary').hidden = buka;
+      $('belajarBox').hidden = !buka; $('belajarRingkas').hidden = buka;
       $('setEditBtn').textContent = buka ? 'Batal' : '✏️ Edit';
       $('setEditBtn').setAttribute('aria-expanded', String(buka));
     };
@@ -5558,7 +5803,10 @@
     $('wordMoreBtn').setAttribute('aria-expanded', String(kataBuka));
     $('wordMoreBtn').textContent = kataBuka ? 'Tampilkan sedikit ▲' : `Lihat semua (${list.length}) ▼`;
     [...terpilih].forEach(id => { if (!tampil.has(id)) terpilih.delete(id); });
-    $('wordTableCount').textContent = `Menampilkan ${kataBuka ? list.length : Math.min(list.length, KATA_RINGKAS)} dari ${state.words.length} kata`;
+    const jumlahTampil = kataBuka ? list.length : Math.min(list.length, KATA_RINGKAS);
+    $('wordTableCount').textContent = list.length === state.words.length
+      ? `Menampilkan ${jumlahTampil} dari ${list.length} kata`
+      : `Menampilkan ${jumlahTampil} dari ${list.length} kata yang cocok (total ${state.words.length})`;
     $('wordTableBody').innerHTML = baris.map(w => {
       const p = getWordProg(w.id);
       return `<tr>
@@ -5621,9 +5869,9 @@
   function launchCapped(mode, category, list) {
     const eligible = isReadingQuiz(mode) ? list.filter(hasKanjiReading) : list;
     if (!eligible.length) { toast('Tidak ada kata berkanji untuk kuis cara baca.'); return; }
-    const used = eligible.slice(0, 49);
+    const used = belajarAktif() ? eligible : eligible.slice(0, 49); // Mode Belajar menyaring dan membatasi sendiri
     launchQuiz({ mode, category, customWords: used });
-    if (list.length > 49) {
+    if (!belajarAktif() && list.length > 49) {
       const kana = list.length - eligible.length;
       toast(`Batas 49 kata per sesi: memakai ${used.length} dari ${list.length} kata (${list.length - used.length} sisanya belum masuk sesi ini${kana ? `, termasuk ${kana} kata tanpa kanji` : ''}).`, 5000);
     }
@@ -5988,6 +6236,7 @@
     if (!d.sessions.every(x => obj(x) && nums(x, ['total', 'correct', 'fast', 'med', 'slow', 'wrong', 'skip', 'activeSec']))) fail('Riwayat sesi tidak valid.');
     if (d.schedule !== undefined && !(Array.isArray(d.schedule) && d.schedule.length === 7 && d.schedule.every(x => obj(x) && Number.isInteger(x.day) && typeof x.category === 'string' && ['mc', 'typing'].includes(x.mode) && typeof x.status === 'string' && Number(x.count) > 0))) fail('Jadwal mingguan tidak valid (harus 7 hari).');
     if (d.categories !== undefined && !(Array.isArray(d.categories) && d.categories.every(c => typeof c === 'string'))) fail('Daftar tema tidak valid.');
+    perbaikiBentuk(d.words);
     const base = createDefaultState();
     return { ...base, ...d, version: DATA_VERSION, settings: { ...base.settings, ...(obj(d.settings) ? d.settings : {}) } };
   }
